@@ -355,7 +355,7 @@ stary 0,6s. Opis niżej jest historyczny tam, gdzie się z tym nie zgadza.
    nigdzie indziej na `index.html` się teraz nie pojawia (formularz na
    `kontakt.html` nadal go pokazuje jako fallback błędu wysyłki).
 7. Atuty (`.atuty`) — pasek 4 punktów (Bezpłatna konsultacja / Cała Polska, zdalnie /
-   2 rundy poprawek w cenie / Trenerzy, instruktorzy, coache), bez panelu, akcent
+   2 rundy poprawek w cenie [historyczne, od 27.11.2026 jedna runda] / Trenerzy, instruktorzy, coache), bez panelu, akcent
    punktowo tylko na pierwszej ikonie.
 8. CTA (domykające, `.cta-closing`) — „Gotowy zacząć?” + krótki podtekst +
    ten sam `.btn.btn--primary` co w hero/nav, wyśrodkowane, bez panelu (Flat
@@ -840,12 +840,28 @@ wspólnego id) — `errorIdFor()` w `script.js` rozróżnia oba przypadki.
 **`proces.html`** (przebudowana 20.10.2026) — „Jak powstaje Twoja strona”.
 Nagłówek `.hero--cover.hero--proces`: rozmyty kolaż miniatur szablonów
 (`images/proces-hero*.webp/jpg`, 800 i 1600px, z preload) pod zieloną
-warstwą 0.78 (min. 5.7:1). Oś czasu `.os` / `.etap` z 5 etapami (Bezpłatna
-rozmowa, Plan i materiały, Projekt, Budowa i testy, Publikacja; czas,
-„Co robię ja”, „Co robisz Ty”), na telefonie pionowa, od 900px naprzemienna
-wokół linii na środku. Sekcja „Co przygotować” (lista z hairline'ami) i CTA
+warstwą 0.78 (min. 5.7:1). Oś czasu `.os` / `.etap` z 5 etapami (od
+27.11.2026: Rozmowa i wycena, Zaliczka i brief, Podgląd strony, Jedna runda
+poprawek, Publikacja; czas, „Co robię ja”, „Co robisz Ty”), na telefonie
+pionowa, od 900px naprzemienna wokół linii na środku. Sekcja „Co musisz
+przygotować” (cennik, 3-6 opinii, zdjęcia w oryginalnej jakości, domena; lista
+z hairline'ami) i CTA
 `.cta-closing` z przyciskami do kontaktu i cennika. Te same 5 etapów w
 pasku „Jak pracuję” na stronie głównej. Wejście: „Proces” w nav i stopce.
+
+**Harmonogram współpracy (od 27.11.2026, jedno źródło prawdy).** Podgląd
+strony: Start i Trener w 7 dni, Online w 14 dni, zawsze od dnia, w którym
+brief jest kompletny. Potem 7 dni na jedną listę poprawek przez formularz
+(brak odpowiedzi = akceptacja), potem do 7 dni na wdrożenie i publikację.
+Łącznie Start/Trener do 21 dni, Online do 28. Płatność 50% zaliczki na
+start (po niej klient dostaje brief), 50% przed publikacją. Teksty piszę ja
+z odpowiedzi w briefie, ale zdjęcia i cennik muszą być w briefie przed
+startem. Te terminy powtarzają się w: `proces.html` (oś + hero + meta),
+`cennik.html` (karty, FAQ, JSON-LD Offer), `faq.html`, `index.html` (pasek
+„Jak pracuję”, karty cennika, CTA „Zaczynamy?”), podstronach ofertowych
+(„Co dostajesz”, skrót procesu, FAQ), FAQ artykułów `strona-dla-dietetyka`
+i `strona-dla-studia-fitness`, `jakie-zdjecia-tresci-przygotowac` i
+`llms.txt`. Zmiana terminów = zmiana we wszystkich tych miejscach.
 
 **`szablony.html` (od 19.10.2026)** — „Wybierz styl swojej strony”, 5 kart (piąta od 20.11.2026)
 (miniatura WebP/JPG z `images/szablony/<slug>-400|800`, nazwa, opis,

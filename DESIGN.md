@@ -388,7 +388,7 @@ the faux-bold there is the least noticeable instance if it needs revisiting.
   side from the left as before; the centering only affects the 1-2 card
   case. Process (`proces.html`) is a five-stage timeline, not a card grid: a
   vertical line with numbered dots on phones, centred and alternating from
-  900px; the home page repeats the same five stages as a compact strip. "O nas" is a centered flex column → row at 900px; the
+  900px; the home page repeats the same five stages as a compact strip. Since 27.11.2026 the stages are Rozmowa i wycena / Zaliczka i brief / Podgląd strony / Jedna runda poprawek / Publikacja, with time labels counted from a complete brief (preview up to 7 days, Online up to 14; launch up to 21, Online up to 28); the offer subpages show the same five in their compact process strip. "O nas" is a centered flex column → row at 900px; the
   terminal panel that replaced the phone mockup here (22.09.2026) caps at
   `420px` at both tiers, not two different widths — see Components →
   Terminal panel for its shape and colors.
@@ -668,7 +668,7 @@ than becoming a general license for ambient motion elsewhere.
 
 ### Trust icons (atuty)
 Four short facts in a row — Bezpłatna konsultacja / Cała Polska, zdalnie / 2 rundy
-poprawek w cenie / Trenerzy, instruktorzy, coache — near the bottom of the
+poprawek w cenie (historyczne: od 27.11.2026 proces ma jedną rundę poprawek) / Trenerzy, instruktorzy, coache — near the bottom of the
 homepage, the last section before the footer. No panel; the block sits directly on the
 canvas, like the hero.
 - **Icon:** `44px` circle, `1px` hairline border, a `24px`-viewBox stroke SVG

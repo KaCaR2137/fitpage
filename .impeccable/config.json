@@ -859,6 +859,24 @@
         ],
         "createdAt": "2026-10-22T16:40:00.000Z",
         "reason": "Udokumentowana 'Flat Canvas Rule' w DESIGN.md, ten sam kremowy #F7F3EA co kazda inna strona serwisu od poczatku projektu."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "cennik.html"
+        ],
+        "createdAt": "2026-11-27T19:42:46.794Z",
+        "reason": "user confirmed 27.11.2026: kremowe tło --canvas #F7F3EA to świadomy styl FitPage (DESIGN.md, The Morning Session)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "cennik.html"
+        ],
+        "createdAt": "2026-11-27T19:42:46.810Z",
+        "reason": "user confirmed 27.11.2026: cień wyróżnionej karty pakietu Trener (#1f3d2b) to świadomy styl FitPage"
       }
     ]
   }

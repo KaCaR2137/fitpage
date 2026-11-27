@@ -35,8 +35,10 @@ FitPage earns repeatable paid commissions from the sport and nutrition niche.
 
 Not a generic "cheap website" shop: a **repeatable standard for one niche**. A fixed
 section structure, trainer-specific copy patterns, and a GDPR checklist derived from
-analysis of ~20 real trainer websites, plus a defined five-step delivery process in about 7-21 days (by package)
-(Bezpłatna rozmowa → Plan i materiały → Projekt → Budowa i testy → Publikacja),
+analysis of ~20 real trainer websites, plus a defined five-step delivery process (Rozmowa i wycena → Zaliczka i brief → Podgląd strony →
+Jedna runda poprawek → Publikacja): preview in 7 days from a complete brief (Online package: 14),
+then 7 days for one list of corrections (no reply = acceptance), then up to 7 days to apply them
+and launch, so up to 21 days in total (Online: up to 28); payment 50% upfront, 50% before launch,
 described on `proces.html` and in the "Jak pracuję" strip on the home page. The standard is
 modular and adapts to the client's sub-niche (e.g. seniors, motor preparation,
 online coaching, dietetics). A neighbouring freelancer competing on
