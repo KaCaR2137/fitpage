@@ -46,10 +46,7 @@ typography:
     lineHeight: 1.5
     letterSpacing: "normal"
 rounded:
-  xs: "6px"
-  sm: "10px"
-  md: "14px"
-  pill: "999px"
+  ui: "4px"
   circle: "50%"
 spacing:
   xs: "6px"
@@ -63,29 +60,29 @@ components:
   button-primary:
     backgroundColor: "{colors.bottle-green}"
     textColor: "{colors.ivory}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.ui}"
     padding: "14px 28px"
   button-primary-hover:
     backgroundColor: "{colors.leaf-green}"
   nav-cta:
     backgroundColor: "{colors.bottle-green}"
     textColor: "{colors.ivory}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.ui}"
     padding: "9px 18px"
   card:
     backgroundColor: "{colors.surface-card}"
     textColor: "{colors.text-muted}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.ui}"
     padding: "24px"
   step-card:
     backgroundColor: "{colors.surface-card}"
     textColor: "{colors.text-muted}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.ui}"
     padding: "28px 24px"
   input:
     backgroundColor: "{colors.surface-card}"
     textColor: "{colors.text-primary}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.ui}"
     padding: "12px 14px"
 ---
 
@@ -124,7 +121,7 @@ image are the loudest thing on screen.
   per-section repaint.
 - Section rhythm is padding/margin only; no card, border, or box ever separates
   one section from the next.
-- Full 999px pills for actions; a 6 / 10 / 14px radius ladder for everything else.
+- One small `4px` radius for every UI box (buttons, badges, fields, cards, images); circles stay round.
 - Fraunces headings against an Inter body — a deliberately contrasting pair
   (wonky display serif vs. neutral UI grotesque), not the system-font stack
   this bullet used to claim; see Typography below for the switch. (Caught
@@ -477,11 +474,19 @@ overwriting `box-shadow` every frame.
 
 ## Shapes
 
-- **Radius ladder:** `6px` (consent checkbox) · `10px` (inputs, RODO
-  box) · `14px` (`--radius`; portfolio and step cards) · `999px` pills (primary
-  button, nav CTA) · `50%` (the 40px circular step-number badge, the 44px atuty
-  icon circles). Corners are always soft; no sharp edges anywhere. Sections
-  themselves have no radius — nothing to round, there's no box.
+- **Radius (since 27.11.2026, variant B of the `radius-test` branch):** every
+  UI box takes `4px` from one of five tokens in `:root` (`style.css`):
+  `--r-btn` (buttons, nav CTA, skip link, link-buttons), `--r-badge` (category
+  tags, "Polecam trenerom" badge, chips), `--r-field` (inputs, selects,
+  checkboxes, dropdown options), `--r-card` (pricing, article, opinion and
+  illustration cards, RODO box, process strip) and `--r-img` (covers,
+  thumbnails, portrait). All five are `4px`; change a token, never a single
+  rule. Circles stay round: `50%` on step-number badges, dots, radio dots and
+  icon circles. Phone frames and everything inside the phone mockups keep
+  their own device-like radii (`15% / 7.5%`, `11cqi`, pills inside the mock
+  screen), and the dark section arcs (`50% / 56px`) are shapes, not corners.
+  Focus outlines keep their own small radii. Sections themselves have no
+  radius — nothing to round, there's no box.
   **Documented micro-exception:** the inline error-icon glyph (an SVG
   data-URI circle-with-exclamation-mark on invalid form fields and the
   unchecked-required consent box, see Inputs/Fields below) uses its own
@@ -497,15 +502,17 @@ overwriting `box-shadow` every frame.
   round caps and joins (e.g. the card "open in new tab" arrow, the atuty icons).
 
 ### Named Rules
-**The Full Pill Rule.** Action elements (buttons, nav CTA) are full `999px` pills.
-Everything else uses the 6 / 10 / 14px ladder. Do not mix radii within one
-component and do not give an action a boxy radius.
+**The One Radius Rule.** Buttons, badges, fields, cards and images all use the
+same `4px` corner through the `--r-*` tokens. Circles are the only round shapes,
+and only where the element is a circle by meaning (a number badge, a dot). Do not
+reintroduce `999px` pills or a second card radius. (Replaced the earlier Full Pill
+Rule with its 6 / 10 / 14px ladder on 27.11.2026.)
 
 ## Components
 
 ### Buttons
-- **Character:** tactile and confident — pills that lift on hover, no bounce.
-- **Shape:** full pill (`999px`).
+- **Character:** tactile and confident — buttons that lift on hover, no bounce.
+- **Shape:** `4px` radius (`--r-btn`).
 - **Primary:** Bottle Green fill, Ivory (`#FBF8F0`) text, `14px 28px` padding,
   weight 600.
 - **Hover / Focus:** background → Leaf Green, `translateY(-2px)`, green-tinted
@@ -516,7 +523,7 @@ component and do not give an action a boxy radius.
   `index.html` closing CTA additionally carry an ambient `box-shadow` pulse
   at rest — see The CTA Pulse under Elevation & Depth → Named Rules for the
   full exception writeup. Paused on hover/focus; absent under reduced motion.
-- **Nav CTA:** same fill and text, smaller pill (`9px 18px`), always full opacity
+- **Nav CTA:** same fill and text, smaller button (`9px 18px`, `4px` radius), always full opacity
   among the dimmed (0.85) nav links. Previously had no dedicated hover state;
   now mirrors the primary button's hover (Leaf Green background,
   `translateY(-2px)`, same directional shadow) so it isn't the one "Umów
@@ -549,12 +556,12 @@ motion under `prefers-reduced-motion`.
 - **Sections themselves are not containers.** `.section > .container` carries no
   fill, border, blur, or radius — only the internal padding that spaces its
   content from the section edge. It is a spacing wrapper, not a surface.
-- **Portfolio card:** Surface Card fill, hairline border, `14px` radius, resting
+- **Portfolio card:** Surface Card fill, hairline border, `4px` radius, resting
   shadow `0 14px 40px rgba(31,45,36,0.16)`, `overflow: hidden`, `24px` body padding.
-- **Step card (`.krok`):** Surface Card fill, hairline border, `14px` radius,
+- **Step card (`.krok`):** Surface Card fill, hairline border, `4px` radius,
   `28px 24px` padding, no resting shadow. A `40px` circular Bottle Green badge
   with Ivory text numbers it. On `:target`: Bottle Green border + `0 0 0 1px` ring.
-- **Article card (`.artykul-card`):** Surface Card fill, hairline border, `14px`
+- **Article card (`.artykul-card`):** Surface Card fill, hairline border, `4px`
   radius — flat at rest like the step card, *not* the portfolio card's
   resting-shadow exception. On hover/focus-within: `translateY(-2px)` + the
   card-rest shadow token (`--shadow`) as a lift, border shifts to Bottle
@@ -567,7 +574,7 @@ motion under `prefers-reduced-motion`.
   label exists any more — the teaser sentence itself is the visible action,
   Leaf Green on hover, `position: relative; z-index: 1` so it wins over the
   title's full-card `::after` instead of being swallowed by it. Deliberately
-  **not** a filled `.btn` pill: with 2-3 of these sitting side by side, three
+  **not** a filled `.btn` button: with 2-3 of these sitting side by side, three
   solid Bottle Green buttons in one glance would spend the accent's whole
   scarcity budget on a single row — the text-link-as-action treatment is the
   same one every other secondary link on the site already uses (`Zobacz
@@ -584,7 +591,7 @@ motion under `prefers-reduced-motion`.
   `1.65` — nothing about the desktop/tablet card changed.
 
 ### Inputs / Fields
-- **Style:** Surface Card fill, hairline border, `10px` radius, `12px 14px`
+- **Style:** Surface Card fill, hairline border, `4px` radius, `12px 14px`
   padding, inherits body font at Text Primary.
 - **Focus:** `outline: 2px solid #1F3D2B`, `outline-offset: 1px`, border goes
   transparent.
@@ -593,13 +600,13 @@ motion under `prefers-reduced-motion`.
   error isn't color-only (WCAG 1.4.1): an invalid text field/textarea and an
   unchecked required consent checkbox additionally get a small SVG
   data-URI icon (a circle with an exclamation mark, Error red on Ivory,
-  `2px` radius — see the Shapes radius-ladder note above), the same
+  `2px` radius — see the Shapes radius note above), the same
   drawing technique as the checkbox's own tick mark.
 - **Autofill:** forced to match the field's own light fill —
   `-webkit-box-shadow: 0 0 0 1000px #F1EEE2 inset` — instead of the browser's
   native (usually yellowish) autofill highlight; text fill stays Text Primary.
 - **Custom consent checkbox:** native input hidden but focusable and hit-testable;
-  a drawn `22px` box (`6px` radius, hairline border). Checked = Bottle Green fill
+  a drawn `22px` box (`4px` radius, hairline border). Checked = Bottle Green fill
   + Ivory SVG tick scaling in + a `consent-pop` scale keyframe (1 → 1.22 → 0.94 → 1).
   Hover = Bottle Green border. `:focus-visible` = 2px Bottle Green outline.
   Animations drop under reduced motion.
@@ -607,7 +614,7 @@ motion under `prefers-reduced-motion`.
 ### Navigation
 - **Skip link (22.09.2026):** the first focusable element in every `<body>`,
   invisible until keyboard focus lands on it (WCAG 2.4.1) — "Przejdź do
-  treści", styled as a full `999px` pill in the standard Bottle
+  treści", styled as a `4px`-radius button in the standard Bottle
   Green/Ivory button language (not a new shape), fixed-positioned above
   the splash overlay (`z-index: 1000`, one above the splash's `999`), so a
   keyboard user tabbing in immediately sees it even before the splash's own
@@ -630,17 +637,17 @@ motion under `prefers-reduced-motion`.
 - **Style:** sticky, `64px` min-height, Nav Scrim (canvas-tinted) + `blur(8px)`,
   hairline-faint bottom border.
 - **Links:** Text Primary at `0.85` opacity → `1` on hover, `0.95rem`. The CTA is
-  a solid Bottle Green pill at opacity 1.
+  a solid Bottle Green button at opacity 1.
 - **Mobile (< 700px):** a hamburger of three `2px` Text-Primary bars toggles
   `.is-open` and `aria-expanded`; text links become a full-width stacked
   dropdown on `rgba(247,243,234,0.98)` with hairline dividers; the menu
-  closes on link click. **The CTA pill does not collapse into the
+  closes on link click. **The CTA button does not collapse into the
   dropdown** — `.nav__right` wraps links + CTA + hamburger as one group so
   `.nav__inner` always has exactly two flex children (logo, `.nav__right`)
   regardless of breakpoint; only `.nav__links` inside that group hides.
   The CTA stays visible in the always-sticky nav bar at every width, sized
   down slightly (`11px 14px` padding — corrected here 22.09.2026, this line
-  had said `10px 14px`; `11px` gives the pill a full `44px` touch target,
+  had said `10px 14px`; `11px` gives the button a full `44px` touch target,
   WCAG 2.5.5/2.5.8 — `0.85rem`) to sit beside the `44px` hamburger without
   wrapping. Fixed via `/impeccable adapt` after a critique flagged that
   hiding the primary conversion action behind a hamburger tap was a real
@@ -899,10 +906,10 @@ place that does not reuse the standard link color.
 
 ### Style templates page (`szablony.html`) and modal preview
 The page itself follows this system unchanged: compact hero, cards on the
-Canvas with a hairline-bordered `16 / 10` thumbnail (`14px` radius), Fraunces
+Canvas with a hairline-bordered `16 / 10` thumbnail (`4px` radius), Fraunces
 names, a `.btn--secondary` "Podgląd" next to a `.btn--primary` "Chcę w tym
 stylu". The preview is a native `<dialog class="podglad">`: Canvas fill,
-hairline bar on top, segmented Telefon / Komputer toggle (pill, Bottle Green
+hairline bar on top, segmented Telefon / Komputer toggle (`4px` radius, Bottle Green
 for the pressed state), Pine Black backdrop at `0.6`. On phones it fills the
 screen; from `900px` it is inset `24px` with the standard `--shadow`.
 
@@ -956,8 +963,8 @@ reviews carry a visible "Przykładowe opinie" label on top of the fictional-bran
   and Ivory entries above for two places this already mattered.
 - **Do** keep Bottle Green rare: the next action, links, focus rings, step
   numbers. Running copy stays Text Muted / Text Primary.
-- **Do** use full `999px` pills for actions and the `6 / 10 / 14px` ladder
-  for every other corner.
+- **Do** use the single `4px` radius (`--r-*` tokens) for every UI corner and
+  keep circles only for circular elements.
 - **Do** gate every animation behind the `.js` class and `prefers-reduced-motion`,
   with the content fully visible and usable when both are off.
 - **Do** put a `2px` Bottle Green focus outline (`outline-offset: 1–2px`) on
