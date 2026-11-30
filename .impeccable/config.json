@@ -864,19 +864,19 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "cennik.html"
+          "**/*.html"
         ],
-        "createdAt": "2026-11-27T19:42:46.794Z",
-        "reason": "user confirmed 27.11.2026: kremowe tło --canvas #F7F3EA to świadomy styl FitPage (DESIGN.md, The Morning Session)"
+        "createdAt": "2026-11-27T20:47:34.090Z",
+        "reason": "user confirmed 27.11.2026: kremowe tło --canvas #F7F3EA to świadomy styl całej strony FitPage (DESIGN.md, The Morning Session)"
       },
       {
         "rule": "dark-glow",
         "value": "*",
         "files": [
-          "cennik.html"
+          "**/*.html"
         ],
-        "createdAt": "2026-11-27T19:42:46.810Z",
-        "reason": "user confirmed 27.11.2026: cień wyróżnionej karty pakietu Trener (#1f3d2b) to świadomy styl FitPage"
+        "createdAt": "2026-11-27T20:47:34.105Z",
+        "reason": "user confirmed 27.11.2026: cień wyróżnionej karty pakietu Trener (#1f3d2b) to świadomy styl całej strony FitPage"
       }
     ]
   }
