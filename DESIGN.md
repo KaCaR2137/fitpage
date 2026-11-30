@@ -39,15 +39,35 @@ typography:
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: "normal"
+  subhead:
+    fontFamily: "Fraunces, Georgia, \"Times New Roman\", serif"
+    fontSize: "1.35rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   label:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
     fontSize: "0.9rem"
     fontWeight: 600
     lineHeight: 1.5
     letterSpacing: "normal"
+  micro:
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "normal"
 rounded:
   ui: "4px"
   circle: "50%"
+  hamburger-bar: "2px"
+  focus-ring: "8px"
+  focus-hit-area: "10px"
+  device-frame: "28px"
+  mock-pill: "999px"
+  mock-screen-line: "2cqi"
+  mock-screen-card: "5cqi"
+  mock-phone: "11cqi"
 spacing:
   xs: "6px"
   sm: "12px"
@@ -272,42 +292,47 @@ Fraunces stays crisp and readable at all of them, so no size changed.
   under a Title doesn't have to compete with it in weight. (Corrected
   22.09.2026 — this used to read "600–700", implying a 600 case that isn't
   actually in the code.)
-- **In-article sub-heads** (`.artykul__body h2`/`h3`, 700, `1.3rem`/`1.1rem`):
-  headings inside long-form article body copy only (`.artykul__body`), one
-  size step below Headline for `h2`, level with Title for `h3` — the same
-  weight as the rest of the hierarchy, just a size in between Headline and
-  Title that only appears in this one long-form context.
+- **In-article sub-heads** (`.artykul__body h2`/`h3`, 700, `1.6rem`/`1.15rem`,
+  i.e. `--fs-headline-sm`/`--fs-title`): headings inside long-form article
+  body copy only. `h2` sits a full step above `h3` (was `1.3rem`/`1.1rem`
+  until 30.11.2026, a 1.17:1 step that didn't read as two levels).
 - **Body** (400, `1rem`, line-height 1.65): running copy in Text Muted, with
   `<strong>` promoted to Text Primary. Prose blocks capped near 680px wide,
   except long-form "Read" mode content (`.polityka`, `.artykul__body`), which
-  narrows to ~65ch — measured against the site's own line-length findings
-  rather than the general 680px figure. On an article page the narrowed
+  narrows to `--measure` (35rem, ~75 characters; see Measure token below). On an article page the narrowed
   column (`.artykul`, wrapping heading/body/CTA/back-link together) is
   centered (`margin-inline: auto`) inside the wider `.container`, not left-
   pinned to it — a left-pinned narrow column inside a much wider container
   reads as a lopsided gap on the right at desktop widths, not intentional
   whitespace. `.polityka` still left-pins its column the same way; it hasn't
   been revisited since this was caught on the article template.
-- **Label / Micro** (600 for field labels at `0.9rem`; 400 for hints, required
-  notes and captions at `0.8rem`; 600 for "Więcej" toggles at `0.82rem`): Text
-  Muted, except labels and legends which use Text Primary. **Expanded
-  22.09.2026** — this tier actually spans a small, deliberate range around
-  its two anchors rather than one fixed size, because a field label, a card
-  date, and a hint sentence are different weights of "secondary" and don't
-  read right at identical size. Real values in current use, smallest to
-  largest: `0.78rem` (the decorative terminal panel's title-bar caption —
-  see Components), `0.8rem` (article-card date/`.artykul__meta`, form hints,
-  the required-field note), `0.82rem` (process-step "Więcej" toggle,
-  weight 600), `0.85rem` (RODO clause text, inline form error text, and the
-  nav CTA's own label once it compresses below 700px), `0.875rem` (article-
-  card lead text once it tightens below 480px — see Article card under
-  Components), `0.9rem` (field labels, atuty captions, trainings-marquee
-  labels — the tier's main anchor), `0.95rem` (nav links, card/step body
-  text, article-card lead at its normal width). None of these are one-off
-  drift: each is a real, reused rule tied to a specific component listed
-  above, not a stray value touched once. Treat `0.8rem`–`0.95rem` as this
-  tier's working range; a new component's secondary text should land inside
-  it rather than introduce a size outside both ends.
+- **Label** (`--fs-sm`, `0.9rem`; 600 for field labels and legends in Text
+  Primary, 400–500 for nav links, metadata, notes and the RODO clause in Text
+  Muted) and **Micro** (`--fs-xs`, `0.8rem`, 400: dates, field hints, the
+  required-field note, small badges). On phones (≤768px) nothing drops below
+  14px: Micro roles that must stay readable there step up to `--fs-sm`.
+
+**Type scale tokens (since 30.11.2026, `/impeccable typeset`).** Every
+font-size in the site CSS goes through a role token in `:root`; the 24
+loose rem values that had grown between 0.7rem and 2.1rem collapsed into:
+`--fs-xs` 0.8rem (Micro) · `--fs-sm` 0.9rem (Label) · `--fs-body` 1rem
+(Body, FAQ answers, card text) · `--fs-title` 1.15rem (Title, article `h3`) ·
+`--fs-subhead` 1.35rem (package and step names, form step titles) ·
+`--fs-headline-sm` 1.6rem / `--fs-headline` 2rem (section titles below and
+from 700px, package prices; article `h2` uses `--fs-headline-sm` so it
+clears `h3` by a full step: 25.6 vs 18.4px) · `--fs-display` and `--fs-lead` (the hero
+clamps). Pick a role, never a new number. Local values are allowed only for
+things that are not running text: the offer-page illustrations (`.ui`,
+`.karta-ui`, `.telefon`, `.przegladarka__adres`, sized for the mock), the
+nav wordmark (`.nav__logo-text`, a logo), emoji glyphs, the splash and intro,
+and `.nav__cta`, whose `0.85rem`/`0.875rem` is tuned so the 320–390px nav
+bar fits (one step up squeezed the logo to 42px at 390px; measured).
+
+**Measure token.** Running text is capped by `--measure: 35rem` (~75
+characters of Inter at 16px): articles (`.artykul`), FAQ answers, the
+privacy policy, the "O mnie" text and the long leads. The earlier `65ch`
+rendered ~85–89 characters per line because Inter's `0` is wide; `ch` is
+not a character count.
 
 **Depth:** headings (`.hero__title`, `.section__title`, `.krok__title` — H1/H2
 only, H3 titles like `.card__title` stay flat) plus the body text in the hero
@@ -487,12 +512,13 @@ overwriting `box-shadow` every frame.
   screen), and the dark section arcs (`50% / 56px`) are shapes, not corners.
   Focus outlines keep their own small radii. Sections themselves have no
   radius — nothing to round, there's no box.
-  **Documented micro-exception:** the inline error-icon glyph (an SVG
-  data-URI circle-with-exclamation-mark on invalid form fields and the
-  unchecked-required consent box, see Inputs/Fields below) uses its own
-  `2px` radius on a `<span>` a few pixels wide — too small to read against
-  the ladder's actual steps, so it isn't a ladder step, but it's a single
-  deliberate shape used consistently, not scattered drift.
+  **Documented exceptions (listed under `rounded` in the front matter so
+  the detector knows them):** `2px` on the three hamburger bars
+  (`.nav__toggle span`, 2px tall lines, not boxes); `8px` / `10px` on focus
+  rings and the enlarged focus/hit area of process-step links; `28px` on the
+  phone frame in the template preview dialog; `999px` pills and `2cqi` /
+  `5cqi` / `11cqi` corners only inside the phone and browser mockups of the
+  offer-page illustrations. None of them is a UI box radius.
 - **Borders:** a `1px` hairline (`rgba(31,61,43,0.10–0.16)`) on nearly every
   surface. Since fills are near-transparent, the border is the shape.
 - **Custom-drawn controls:** native form chrome is never shown. The checkbox is a

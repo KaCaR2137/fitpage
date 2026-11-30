@@ -43,6 +43,11 @@
   --bg:     rgba(31, 61, 43, 0.05); /* karty (portfolio, kroki, FAQ, pola formularza) */
   --bg-alt: rgba(31, 61, 43, 0.05);
   --border: rgba(31, 61, 43, 0.16);
+  --border-faint: rgba(31, 61, 43, 0.10); /* linia pod nav, separatory w menu mobilnym */
+  --control-fill: rgba(31, 61, 43, 0.04); /* tło niezaznaczonego checkboxa i radia */
+  --nav-scrim: rgba(247, 243, 234, 0.85); /* półprzezroczysty canvas pod sticky nav */
+  --pine: #16211B;                        /* Pine Black: stopka, jedyna ciemna powierzchnia */
+  --scrim: rgba(22, 33, 27, 0.65);        /* Pine Black 0.65: zdjęcia w nagłówkach artykułów (min. 4.5:1), tło dialogu podglądu */
 
   --maxw: 1080px;
   /* Promienie interfejsu (od 27.11.2026 wszystko 4px, wariant B z gałęzi
@@ -53,6 +58,7 @@
   --r-field: 4px;
   --r-card: 4px;
   --r-img: 4px;
+  --shadow-cta: 0 12px 28px rgba(31, 61, 43, 0.28); /* uniesienie głównego przycisku na hover */
   --shadow: 0 14px 40px rgba(31, 45, 36, 0.16); /* miękki, zazieleniony — czarny 45% byłby na jasnym tle zbyt ciężki */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -68,6 +74,22 @@
      serif przeglądarki, więc swap jest mniej zauważalny. */
   --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Skala pisma (od 30.11.2026, /impeccable typeset): role, nie wartości.
+     Zastąpiła 24 rozmiary w rem. Ilustracje (.ui, .karta-ui, .telefon),
+     znak słowny logo, emoji, splash, intro i .nav__cta (dopasowany do
+     szerokości paska na 320–390px) mają własne, lokalne wartości. */
+  --fs-xs: 0.8rem;        /* daty, podpowiedzi pól, plakietki (na telefonie min. 14px: --fs-sm) */
+  --fs-sm: 0.9rem;        /* etykiety pól, nav, metadane, przypisy, klauzule */
+  --fs-body: 1rem;        /* tekst ciągły, odpowiedzi FAQ, treść kart */
+  --fs-title: 1.15rem;    /* tytuły kart, h3 w artykule */
+  --fs-subhead: 1.35rem;  /* nazwy pakietów i etapów, tytuł kroku formularza */
+  --fs-headline-sm: 1.6rem; /* tytuł sekcji na telefonie, h2 w artykule */
+  --fs-headline: 2rem;    /* tytuł sekcji od 700px, ceny pakietów */
+  --fs-display: clamp(1.9rem, 6vw, 3.1rem); /* hasło hero, jedno na stronę */
+  --fs-lead: clamp(1rem, 2.4vw, 1.2rem);    /* podtytuł hero */
+  /* Szerokość tekstu ciągłego: ok. 75 znaków Inter 16px. 65ch dawało ~88. */
+  --measure: 35rem;
 }
 
 /* ----------------------------- Podstawy ----------------------------- */
@@ -191,7 +213,7 @@ summary:focus-visible {
   padding-top: 16px;
   padding-bottom: 20px;
 }
-.section__title { font-size: 1.6rem; margin-bottom: 1rem; }
+.section__title { font-size: var(--fs-headline-sm); margin-bottom: 1rem; }
 
 /* żeby sticky nav nie zasłaniał nagłówka po kliknięciu w link kotwicy */
 [id] { scroll-margin-top: 84px; }
@@ -215,7 +237,7 @@ summary:focus-visible {
 .btn--primary:focus-visible {
   background: var(--accent-strong);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(31, 61, 43, 0.28);
+  box-shadow: var(--shadow-cta);
 }
 .btn:disabled {
   opacity: 0.6;
@@ -530,10 +552,10 @@ summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 243, 234, 0.85);
+  background: var(--nav-scrim);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(31, 61, 43, 0.10);
+  border-bottom: 1px solid var(--border-faint);
   color: var(--text);
 }
 .nav__inner {
@@ -592,13 +614,17 @@ summary:focus-visible {
   gap: 20px;
 }
 .nav__links a {
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   text-decoration: none;
   color: var(--text);
   opacity: 0.85;
   border-radius: var(--r-btn);
   transition: opacity 0.15s, transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  position: relative;
 }
+/* niewidoczny cel kliknięcia 44px wysokości; 10px w bok to połowa gap,
+   więc sąsiednie linki stykają się, ale nie nachodzą na siebie */
+.nav__links a::after { content: ""; position: absolute; inset: -10px -10px; }
 .nav__links a:hover,
 .nav__links a:focus-visible {
   opacity: 1;
@@ -627,7 +653,7 @@ summary:focus-visible {
 .nav__cta:focus-visible {
   background: var(--accent-strong);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(31, 61, 43, 0.28);
+  box-shadow: var(--shadow-cta);
 }
 
 .nav__toggle {
@@ -666,11 +692,11 @@ summary:focus-visible {
   height: auto;
   filter: drop-shadow(0 22px 30px rgba(31, 45, 36, 0.18));
 }
-.hero__notka { margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.hero__notka { margin: 16px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
 .hero__nadtytul {
   margin: 0 0 14px;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0;
@@ -683,11 +709,11 @@ p.hero__title {
   letter-spacing: -0.01em;
 }
 .hero__title {
-  font-size: clamp(1.9rem, 6vw, 3.1rem);
+  font-size: var(--fs-display);
   margin-bottom: 0.4em;
 }
 .hero__subtitle {
-  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-size: var(--fs-lead);
   color: var(--muted);
   margin-bottom: 2em;
 }
@@ -718,7 +744,7 @@ p.hero__title {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(22, 33, 27, 0.65);
+  background: var(--scrim);
 }
 .hero--cover .hero__inner { position: relative; z-index: 1; }
 .hero--cover .artykul__meta,
@@ -797,7 +823,7 @@ p.hero__title {
   white-space: nowrap;
   color: var(--muted);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
 }
 .trainings__item svg {
   width: 22px;
@@ -849,7 +875,7 @@ p.hero__title {
   color: var(--muted);
   text-wrap: pretty;
 }
-.cta-closing__podpis { margin: 20px 0 0; font-size: 0.9375rem; color: var(--muted); }
+.cta-closing__podpis { margin: 20px 0 0; font-size: var(--fs-sm); color: var(--muted); }
 .cta-closing__podpis a {
   display: inline-flex;
   align-items: center;
@@ -880,7 +906,7 @@ p.hero__title {
   transform: translateY(-50%);
   transition: transform 0.18s var(--ease);
 }
-.dla-kogo__nazwa { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+.dla-kogo__nazwa { font-family: var(--font-heading); font-size: var(--fs-title); font-weight: 700; line-height: 1.25; }
 .dla-kogo__opis { color: var(--muted); }
 .dla-kogo__link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
 @media (hover: hover) {
@@ -897,12 +923,12 @@ p.hero__title {
 }
 
 /* ============================== PODSTRONY OFERTOWE ============================== */
-.oferta__dopisek { margin: 12px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.oferta__dopisek { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-sm); }
 .oferta__dopisek a,
 .oferta-pakiet__inne a { color: var(--accent-strong); font-weight: 600; }
 .oferta-pakiet__grid { display: grid; gap: 24px; }
-.oferta-pakiet__cena { margin: 0; font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--accent); }
-.oferta-pakiet__cena span { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+.oferta-pakiet__cena { margin: 0; font-family: var(--font-heading); font-size: var(--fs-headline); font-weight: 700; color: var(--accent); }
+.oferta-pakiet__cena span { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .oferta-pakiet__cena { white-space: nowrap; }
 .oferta-pakiet__czas { margin: 8px 0 0; color: var(--muted); }
 .oferta-pakiet__inne { margin: 20px 0 0; color: var(--muted); max-width: 60ch; }
@@ -929,7 +955,7 @@ p.hero__title {
 .co-dostajesz__punkt:last-child { border-bottom: 1px solid var(--border); }
 .co-dostajesz__punkt dt {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: var(--fs-title);
   font-weight: 700;
   line-height: 1.25;
   color: var(--text);
@@ -942,11 +968,11 @@ p.hero__title {
 
 /* ============================== O NAS ============================== */
 .o-nas p {
-  max-width: 680px;
+  max-width: var(--measure);
   color: var(--muted);
 }
 .o-nas strong { color: var(--text); }
-.o-nas__kto { font-size: 1.05rem; color: var(--text); }
+.o-nas__kto { font-size: var(--fs-body); color: var(--text); }
 .o-nas__portret { margin: 0 0 24px; max-width: 220px; }
 .o-nas__portret img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-img); }
 .o-nas__text p:last-child { margin-bottom: 0; }
@@ -955,7 +981,7 @@ p.hero__title {
    w dwóch kolumnach (telefon). Numer niesie kolejność, więc zostaje. */
 .proces-pasek__tytul {
   margin: 48px 0 18px;
-  font-size: 1.15rem;
+  font-size: var(--fs-title);
 }
 .proces-pasek {
   list-style: none;
@@ -995,7 +1021,7 @@ p.hero__title {
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 .o-nas__wiecej { margin: 20px 0 0; }
@@ -1034,8 +1060,8 @@ p.hero__title {
   overflow: hidden;
 }
 .card__body { padding: 24px; }
-.card__title { font-size: 1.15rem; margin-bottom: 0.4em; }
-.card__text { color: var(--muted); font-size: 0.95rem; }
+.card__title { font-size: var(--fs-title); margin-bottom: 0.4em; }
+.card__text { color: var(--muted); font-size: var(--fs-body); }
 .card__link {
   display: inline-flex;
   align-items: center;
@@ -1060,7 +1086,7 @@ p.hero__title {
    kształt, a tekst siedzi wprost na canvasie. Cień pojawia się tylko na
    obrazku i tylko na hover/focus (DESIGN.md, "The Lift-Means-Interactive
    Rule"). Siatka: 1 kolumna na telefonie, 2 od 700px. */
-.artykuly__intro { max-width: 62ch; }
+.artykuly__intro { max-width: var(--measure); }
 .artykuly__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1112,7 +1138,7 @@ p.hero__title {
 .artykul-card__tags li {
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.01em;
@@ -1120,7 +1146,7 @@ p.hero__title {
   border-radius: var(--r-badge);
 }
 
-.artykul-card__title { font-size: 1.15rem; line-height: 1.3; margin: 0; }
+.artykul-card__title { font-size: var(--fs-title); line-height: 1.3; margin: 0; }
 .artykul-card__title a {
   text-decoration: none;
   color: var(--text);
@@ -1136,14 +1162,14 @@ p.hero__title {
 
 @media (min-width: 700px) {
   .artykuly__grid { grid-template-columns: repeat(2, 1fr); gap: 48px 32px; }
-  .artykul-card__title { font-size: 1.35rem; }
+  .artykul-card__title { font-size: var(--fs-subhead); }
 }
 /* od 1024px trzy kolumny i niższe okładki 4:3; na głównej jeden pełny
    rząd, czyli 3 najnowsze (jak na telefonie) */
 @media (min-width: 1024px) {
   .artykuly__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
   .artykul-card__img { aspect-ratio: 4 / 3; }
-  .artykul-card__title { font-size: 1.2rem; }
+  .artykul-card__title { font-size: var(--fs-title); }
   #artykuly .artykuly__grid .artykul-card:nth-child(n+4) { display: none; }
 }
 
@@ -1158,7 +1184,7 @@ p.hero__title {
 
 /* metadata (data publikacji) — współdzielona przez kartę na liście i
    nagłówek pojedynczego artykułu */
-.artykul__meta { color: var(--muted); font-size: 0.8rem; margin: 0; }
+.artykul__meta { color: var(--muted); font-size: var(--fs-xs); margin: 0; }
 
 /* podstrona pojedynczego artykułu — typografia jak .polityka (tryb "Read"):
    tekst ograniczony do ~65ch, żeby nie powtórzyć problemu z długością linii */
@@ -1167,7 +1193,7 @@ p.hero__title {
    ograniczony do ~65ch (żeby linia nie była za długa) zostawiał dotąd puste
    miejsce WYŁĄCZNIE po prawej stronie, bo kolumna była przyklejona do
    lewej krawędzi kontenera zamiast wyśrodkowana. */
-.artykul { max-width: 65ch; margin-inline: auto; }
+.artykul { max-width: var(--measure); margin-inline: auto; }
 /* okładka artykułu (1200x630) nad treścią, zaokrąglona jak reszta strony */
 .artykul__cover { margin: 0; }
 .artykul__cover-img {
@@ -1182,9 +1208,12 @@ p.hero__title {
 .artykul__body ol {
   color: var(--muted);
 }
-.artykul__body h2 { font-size: 1.3rem; margin: 1.6em 0 0.5em; }
+/* h2 o krok wyżej niż h3 (1.6 vs 1.15rem): przy 1.35rem różnica 21,6/18,4px była
+   za mała do odróżnienia bez czytania. Marginesy w em przeliczone, żeby odstęp
+   w px został ten sam (ok. 35px nad, 12px pod). */
+.artykul__body h2 { font-size: var(--fs-headline-sm); margin: 1.35em 0 0.45em; }
 .artykul__body h2:first-child { margin-top: 0; }
-.artykul__body h3 { font-size: 1.1rem; margin: 1.3em 0 0.4em; }
+.artykul__body h3 { font-size: var(--fs-title); margin: 1.3em 0 0.4em; }
 .artykul__body strong { color: var(--text); }
 /* Linki wewnątrz treści (linkowanie międzyartykułowe) — kolor akcentu,
    bez podkreślenia w spoczynku, podkreślenie tylko na hover/focus. Zwykły
@@ -1213,7 +1242,7 @@ p.hero__title {
 .artykul__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   line-height: 1.45;
 }
 .artykul__table caption {
@@ -1273,7 +1302,7 @@ p.hero__title {
   .artykul__table td::before {
     content: attr(data-label);
     display: block;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     color: var(--text);
   }
@@ -1294,7 +1323,7 @@ p.hero__title {
 .artykul__related p {
   margin: 0 0 4px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--text);
 }
 .artykul__related a { display: block; width: fit-content; padding: 4px 0; color: var(--accent-strong); text-decoration: none; }
@@ -1303,9 +1332,13 @@ p.hero__title {
 
 .artykul__cta { margin-top: 32px; }
 .artykul__cta p { margin-bottom: 12px; color: var(--muted); }
-.artykul__back { margin-top: 28px; font-size: 0.9rem; }
+.artykul__back { margin-top: 18px; font-size: var(--fs-sm); }
+/* cel dotyku 44px na każdej szerokości (było 24px); margin-top 28 → 18
+   oddaje 10px, o które tekst zszedł przez wyśrodkowanie w 44px */
 .artykul__back a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent-strong);
   text-decoration: none;
   border-radius: var(--r-btn);
@@ -1334,7 +1367,7 @@ p.hero__title {
   gap: 10px;
   margin-top: 28px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 .opinie__score { font-weight: 700; color: var(--text); }
 .opinie__stars {
@@ -1381,7 +1414,7 @@ p.hero__title {
 .opinia-card__author {
   margin: 0;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--text);
 }
 .opinia-card__role {
@@ -1449,14 +1482,14 @@ p.hero__title {
 }
 .etap__czas {
   margin: 0 0 4px;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--accent-strong);
 }
-.etap__nazwa { margin: 0 0 12px; font-size: 1.3rem; }
+.etap__nazwa { margin: 0 0 12px; font-size: var(--fs-subhead); }
 .etap__role { margin: 0; display: grid; gap: 10px; }
 .etap__role div { display: grid; gap: 2px; }
-.etap__role dt { font-size: 0.875rem; font-weight: 600; color: var(--text); }
+.etap__role dt { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
 .etap__role dd { margin: 0; color: var(--muted); }
 @media (min-width: 900px) {
   .os { --os-gap: 8px; max-width: 980px; margin-inline: auto; }
@@ -1518,7 +1551,7 @@ p.hero__title {
   gap: 6px;
   margin-bottom: 18px;
 }
-.form__row label { font-weight: 600; font-size: 0.9rem; }
+.form__row label { font-weight: 600; font-size: var(--fs-sm); }
 .form input,
 .form textarea,
 .form select {
@@ -1563,13 +1596,20 @@ p.hero__title {
 .form__rodo {
   margin-bottom: 16px;
   padding: 12px 14px;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
 }
-.form__rodo summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.form__rodo summary {
+  cursor: pointer; font-weight: 600; color: var(--text);
+  /* obszar kliknięcia 44px bez zmiany wyglądu: padding powiększa cel,
+     ujemny margines oddaje miejsce (display zostaje list-item, więc
+     strzałka rozwijania nie znika) */
+  padding: 11px 0;
+  margin: -11px 0;
+}
 .form__rodo p { margin: 10px 0 0; }
 
 /* --- Sekcja zgód (RODO) --- */
@@ -1582,7 +1622,7 @@ p.hero__title {
   padding: 0;
   margin-bottom: 12px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--text);
 }
 
@@ -1593,7 +1633,7 @@ p.hero__title {
   gap: 12px;
   align-items: start;
   margin: 0 0 14px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--muted);
   cursor: pointer;
@@ -1619,7 +1659,7 @@ p.hero__title {
   margin-top: 2px;
   border: 2px solid var(--border);
   border-radius: var(--r-field);
-  background-color: rgba(31, 61, 43, 0.04);
+  background-color: var(--control-fill);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
@@ -1676,7 +1716,7 @@ p.hero__title {
   padding: 0;
   margin-bottom: 10px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--text);
 }
 .form__rating {
@@ -1738,7 +1778,7 @@ p.hero__title {
   padding: 0;
   margin-bottom: 10px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--text);
 }
 .form__radio-option {
@@ -1748,7 +1788,7 @@ p.hero__title {
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   color: var(--muted);
   cursor: pointer;
 }
@@ -1775,7 +1815,7 @@ p.hero__title {
   height: 22px;
   border: 2px solid var(--border);
   border-radius: 50%;
-  background-color: rgba(31, 61, 43, 0.04);
+  background-color: var(--control-fill);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7' fill='%23FBF8F0'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
@@ -1813,7 +1853,7 @@ p.hero__title {
   height: 22px;
   border: 2px solid var(--border);
   border-radius: var(--r-field);
-  background-color: rgba(31, 61, 43, 0.04);
+  background-color: var(--control-fill);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
@@ -1871,7 +1911,7 @@ p.hero__title {
   min-height: 44px;
   padding: 8px 10px;
   border-radius: var(--r-field);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
   color: var(--text);
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -1892,7 +1932,7 @@ p.hero__title {
 }
 .dyscyplina__info {
   padding: 10px;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 .dyscyplina__chipy {
@@ -1910,7 +1950,7 @@ p.hero__title {
   max-width: 100%;
   min-height: 46px; /* 44px przycisku usuwania + 2px ramki */
   padding: 0 0 0 12px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text);
   background: var(--bg);
@@ -1955,7 +1995,7 @@ p.hero__title {
   padding: 0;
   margin-bottom: 18px;
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: var(--fs-subhead);
   font-weight: 700;
   color: var(--text);
 }
@@ -1964,7 +2004,7 @@ p.hero__title {
   display: block;
   margin-bottom: 4px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--muted);
 }
@@ -1975,7 +2015,7 @@ p.hero__title {
 .form__progress { margin-bottom: 24px; scroll-margin-top: 96px; }
 .form__progress-label {
   margin: 0 0 8px;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--muted);
 }
@@ -2024,7 +2064,7 @@ p.hero__title {
 .form__status {
   min-height: 1.2em;
   margin: 12px 0 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 .form__status.is-ok  { color: var(--accent-strong); }
@@ -2153,24 +2193,24 @@ p.hero__title {
 .brief-success__title {
   margin: 0 0 12px;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-headline-sm);
   color: var(--text);
 }
 .brief-success__text {
   margin: 0 0 28px;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--muted);
 }
 
 .form__hint {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 .form__error {
   display: block;
   margin-top: 6px;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--error);
 }
@@ -2178,7 +2218,7 @@ p.hero__title {
 
 .form__required-note {
   margin: 4px 0 0;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -2194,9 +2234,12 @@ p.hero__title {
 }
 
 /* podstrona briefu */
-.brief__back { margin-top: 28px; font-size: 0.9rem; }
+.brief__back { margin-top: 18px; font-size: var(--fs-sm); }
+/* cel dotyku 44px na każdej szerokości, jak .artykul__back */
 .brief__back a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent-strong);
   text-decoration: none;
   border-radius: var(--r-btn);
@@ -2215,11 +2258,11 @@ p.hero__title {
    z długością linii, który audyt zgłosił gdzie indziej na stronie. */
 .polityka p,
 .polityka ul {
-  max-width: 60ch;
+  max-width: var(--measure);
   color: var(--muted);
 }
 .polityka h2 {
-  font-size: 1.15rem;
+  font-size: var(--fs-title);
   margin: 2em 0 0.5em;
 }
 .polityka h2:first-child { margin-top: 0; }
@@ -2234,7 +2277,7 @@ p.hero__title {
    .btn--secondary, żeby nie było trzech zielonych przycisków obok siebie.
    Mobile: jedna kolumna, od 900px trzy obok siebie. */
 .cennik__lead {
-  max-width: 62ch;
+  max-width: var(--measure);
   color: var(--muted);
 }
 .cennik__pakiety {
@@ -2268,26 +2311,26 @@ p.hero__title {
   border-radius: var(--r-badge);
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 .pakiet__nazwa {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: var(--fs-subhead);
   line-height: 1.2;
 }
 .pakiet__cena {
   margin: 6px 0 12px;
   font-family: var(--font-heading);
-  font-size: 2.1rem;
+  font-size: var(--fs-headline);
   font-weight: 700;
   line-height: 1.1;
   color: var(--accent);
 }
 .pakiet__cena span {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -2319,7 +2362,7 @@ p.hero__title {
 .pakiet__czas {
   margin: auto 0 0; /* dociska do dołu karty, żeby terminy stały w jednej linii */
   padding-top: 4px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text);
 }
@@ -2394,14 +2437,14 @@ p.hero__title {
 .opieka__cena {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-headline-sm);
   font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
 }
 .opieka__cena span {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -2472,11 +2515,11 @@ p.hero__title {
   .faq__item summary:hover { background: var(--bg); }
 }
 .faq__item > :not(summary) {
-  max-width: 65ch;
+  max-width: var(--measure);
   margin: 0;
   padding: 0 16px 20px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--fs-body);
 }
 /* płynne rozwijanie tam, gdzie przeglądarka umie animować do "auto";
    gdzie indziej odpowiedź po prostu się pokazuje */
@@ -2507,9 +2550,9 @@ p.hero__title {
    --accent-strong (średnia zieleń) na tak ciemnym tle traci kontrast. */
 .footer {
   padding: 32px 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: rgba(251, 248, 240, 0.72);
-  background: #16211B;
+  background: var(--pine);
   border-top: 1px solid rgba(251, 248, 240, 0.10);
 }
 .footer__inner {
@@ -2602,7 +2645,7 @@ p.hero__title {
 @media (min-width: 480px) {
 
 
-  .artykul__meta { font-size: 0.9rem; }
+  .artykul__meta { font-size: var(--fs-sm); }
 }
 
 /* --- < 700px : menu mobilne --- */
@@ -2626,7 +2669,7 @@ p.hero__title {
   .nav__links a {
     padding: 12px 0;
     opacity: 1;
-    border-bottom: 1px solid rgba(31, 61, 43, 0.12);
+    border-bottom: 1px solid var(--border-faint);
   }
   /* CTA zostaje w pasku nav (nie w rozwijanym menu) — trochę bardziej
      zwarte niż na desktopie, żeby zmieściło się obok hamburgera bez
@@ -2672,7 +2715,7 @@ p.hero__title {
 /* --- >= 700px --- */
 @media (min-width: 700px) {
   .section { padding: 56px 0; }
-  .section__title { font-size: 2rem; }
+  .section__title { font-size: var(--fs-headline); }
 }
 
 /* --- >= 900px --- */
@@ -2724,7 +2767,7 @@ p.hero__title {
 /* dopisek o VAT pod cenami (telefon i desktop) */
 .cennik__vat {
   margin: 16px 0 0;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -2861,11 +2904,11 @@ p.hero__title {
     grid-column: 2;
     grid-row: 1;
   }
-  .artykul-card__tags li { font-size: 0.875rem; padding: 6px 10px; background: transparent; color: var(--accent-strong); box-shadow: inset 0 0 0 1px var(--border); }
+  .artykul-card__tags li { font-size: var(--fs-sm); padding: 6px 10px; background: transparent; color: var(--accent-strong); box-shadow: inset 0 0 0 1px var(--border); }
   .artykul-card__title {
     grid-column: 2;
     grid-row: 2;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.3;
   }
   .artykul-card .artykul__meta { grid-column: 2; grid-row: 3; }
@@ -2874,8 +2917,8 @@ p.hero__title {
   .artykuly__wszystkie .btn { display: block; text-align: center; }
 
   /* 7. czytelność: nic poniżej 14px */
-  .artykul__meta { font-size: 0.875rem; }
-  .pakiet__plakietka { font-size: 0.875rem; padding: 6px 12px; }
+  .artykul__meta { font-size: var(--fs-sm); }
+  .pakiet__plakietka { font-size: var(--fs-sm); padding: 6px 12px; }
   .nav__cta { font-size: 0.875rem; }
 
   /* 8. cele dotyku min. 44px */
@@ -2919,7 +2962,7 @@ p.hero__title {
   background: var(--bg);
 }
 .szablon__miniatura img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.szablon__nazwa { margin: 20px 0 6px; font-size: 1.4rem; }
+.szablon__nazwa { margin: 20px 0 6px; font-size: var(--fs-subhead); }
 .szablon__opis { margin: 0 0 20px; color: var(--muted); max-width: 48ch; }
 .szablon__akcje { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
 .szablon__akcje .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
@@ -2942,7 +2985,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   color: var(--text);
 }
 .podglad[open] { display: flex; flex-direction: column; }
-.podglad::backdrop { background: rgba(22, 33, 27, 0.6); }
+.podglad::backdrop { background: var(--scrim); }
 .podglad__pasek {
   display: flex;
   flex-wrap: wrap;
@@ -2951,7 +2994,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   padding: 10px 12px 10px 20px;
   border-bottom: 1px solid var(--border);
 }
-.podglad__tytul { order: 1; flex: 1 1 auto; margin: 0; font-size: 1.15rem; }
+.podglad__tytul { order: 1; flex: 1 1 auto; margin: 0; font-size: var(--fs-title); }
 .podglad__zamknij {
   order: 2;
   display: inline-grid;
@@ -2992,7 +3035,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   min-height: 44px;
   margin-left: auto;
   padding: 10px 18px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 .podglad__scena {
   position: relative;
@@ -3336,7 +3379,7 @@ html:has(.podglad[open]) { overflow: hidden; }
 }
 
 /* ---- Czego potrzebuje strona: punkty z ilustracjami UI ---- */
-.potrzeby__glowa { max-width: 62ch; margin-bottom: 28px; }
+.potrzeby__glowa { max-width: var(--measure); margin-bottom: 28px; }
 .potrzeby__glowa .section__title { margin-bottom: 0; }
 .potrzeby__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .potrzeba {
@@ -3357,7 +3400,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   padding: 28px 20px;
 }
 .potrzeba__tekst { padding: 4px 24px 26px; }
-.potrzeba__tekst h3 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; }
+.potrzeba__tekst h3 { margin: 0 0 6px; font-size: var(--fs-title); line-height: 1.25; }
 .potrzeba__tekst p { margin: 0; max-width: 52ch; color: var(--muted); }
 @media (min-width: 900px) {
   .potrzeby__glowa { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px; align-items: end; max-width: none; margin-bottom: 36px; }
@@ -3687,7 +3730,7 @@ html:has(.podglad[open]) { overflow: hidden; }
 }
 @media (max-width: 560px) {
   .venn { margin-inline: -12px; }
-  .btn.venn__btn { padding: 12px 18px; font-size: 0.9375rem; }
+  .btn.venn__btn { padding: 12px 18px; font-size: var(--fs-sm); }
 }
 
 

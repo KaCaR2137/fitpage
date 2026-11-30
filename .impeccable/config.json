@@ -877,6 +877,37 @@
         ],
         "createdAt": "2026-11-27T20:47:34.105Z",
         "reason": "user confirmed 27.11.2026: cień wyróżnionej karty pakietu Trener (#1f3d2b) to świadomy styl całej strony FitPage"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-11-30T12:36:27.319Z",
+        "reason": "DESIGN.md (FAQ list): 3px Leaf Green bar marks the open question; documented component state, audit 30.11.2026"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "artykuly/bledy-na-stronie-trenera.html",
+          "artykuly/ile-brac-za-trening-personalny.html",
+          "artykuly/o-mnie-trener-personalny.html",
+          "artykuly/pierwszy-ekran-strony-trenera.html"
+        ],
+        "createdAt": "2026-11-30T12:36:27.341Z",
+        "reason": "audit 30.11.2026: .faq__list is a hairline-divided list with no fill; summary rows carry ~20px own padding, nothing sits against a container edge"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "strona-dla-dietetyka.html",
+          "strona-dla-trenera-personalnego.html"
+        ],
+        "createdAt": "2026-11-30T12:36:27.362Z",
+        "reason": "audit 30.11.2026: flagged text sits in the decorative .scena phone mock (aria-hidden=true): struck-through busy slot at opacity .6 and avatar letter on the plate green; rendered scans of both pages report no contrast issue"
       }
     ]
   }

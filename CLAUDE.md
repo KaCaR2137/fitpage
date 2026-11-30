@@ -1017,6 +1017,36 @@ Domknięte pozostałe punkty z pierwszego audytu Impeccable:
 - **`.nav__toggle`** — `44×44px` (było `40×40px`, WCAG 2.5.5/2.5.8), padding
   przeliczony tak, żeby ikona hamburgera zostawała tego samego wizualnego rozmiaru.
 
+## Poprawki po audycie technicznym (30.11.2026)
+Raport: `.impeccable/audit/2026-11-30T12-17-58Z__project.md` (15/20).
+- **Skala pisma:** każdy `font-size` w `style.css` idzie przez token roli
+  w `:root` (`--fs-xs` 0.8 · `--fs-sm` 0.9 · `--fs-body` 1 · `--fs-title`
+  1.15 · `--fs-subhead` 1.35 · `--fs-headline-sm` 1.6 · `--fs-headline` 2rem
+  + `--fs-display`/`--fs-lead`), zamiast 24 luźnych wartości. Nowy element:
+  wybierz rolę, nie liczbę. Lokalne wartości tylko w ilustracjach (`.ui`,
+  `.karta-ui`, `.telefon`), znaku słownym logo, emoji, splashu/intro i
+  `.nav__cta` (0.85/0.875rem: o krok większy ściskał logo do 42px przy 390px).
+  h2 w artykule to teraz `--fs-headline-sm` (było 1.3rem, za blisko h3).
+- **Szerokość tekstu:** `--measure: 35rem` (~75 znaków) na `.artykul`,
+  odpowiedziach FAQ, polityce, „O mnie” i leadach; `65ch` dawało ~88 znaków.
+- **Logo:** `logo-fitpage.webp` i `logo-fitpage-cream.webp` przeskalowane
+  do 256px (2× największego użycia, 125px w starym splashu): 72 KB → 23 KB
+  razem. PNG zostały 596px (fallback i `logo` w JSON-LD). Wszystkie `<img>`
+  logo mają `width`/`height` (44 nav, 56 splash, 125 stary splash, 64 intro).
+- **Cele dotyku:** `.artykul__back a` i `.brief__back a` mają 44px na każdej
+  szerokości (margin-top 28 → 18px, żeby tekst nie zjechał); linki w nav na
+  desktopie mają niewidoczny `::after` 44px (10px w bok = pół `gap`);
+  `summary` w `.form__rodo` ma 44px przez padding + ujemny margines.
+- **Tokeny kolorów:** `--border-faint`, `--control-fill`, `--nav-scrim`,
+  `--pine`, `--scrim` (tło dialogu podglądu ujednolicone z 0.6 na 0.65),
+  `--shadow-cta`.
+- **Wyjątki detektora** (`.impeccable/config.json`, z uzasadnieniem):
+  `side-tab` w `style.css` (pasek otwartego FAQ, DESIGN.md), `cramped-padding`
+  w 4 artykułach (`.faq__list`), `low-contrast` na obu podstronach ofertowych
+  (makieta `.scena` z `aria-hidden`).
+- DESIGN.md: tokeny pisma i wyjątki zaokrągleń w front matter; PRODUCT.md:
+  pięć szablonów i jedna runda poprawek. `style.css?v=28`.
+
 ## TODO przed publikacją
 - [ ] Treść „O nas” — realna (lata doświadczenia, liczba stron, wyróżnik zespołu)
 - [ ] FAQ — przejrzeć i doprecyzować odpowiedzi wg realnej oferty (bez wymyślonych cen/terminów)

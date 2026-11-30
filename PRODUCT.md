@@ -51,11 +51,11 @@ price alone could not truthfully claim the same niche-specific standard and proc
   package via `?pakiet=` and style via `?styl=`) → FitPage replies with a scope
   proposal and quote → free, non-binding consultation.
 - Before the brief, a visitor can pick a visual direction on `szablony.html`
-  (four sample styles on fictional brands: Mocny, Jasny, Dynamiczny, Minimalny).
+  (five sample styles on fictional brands: Mocny, Jasny, Dynamiczny, Minimalny, Naturalny).
   Every site is still designed individually.
 - The client supplies texts and photos **during** the project; they do not need
   everything up front. FitPage helps structure the content.
-- Two rounds of design revisions by default.
+- One round of corrections by default (since 27.11.2026; see the delivery process under Positioning).
 - Delivery under the client's own domain, with SSL and a short self-edit guide;
   optional post-launch care as a monthly plan (Opieka, Opieka Plus).
 - Optional integrations added on request: contact form with e-mail notifications,
@@ -114,7 +114,7 @@ price alone could not truthfully claim the same niche-specific standard and proc
   personalny"**, live at `https://marta-strona-trener.netlify.app`. This is a
   **showcase / demo project, not a paid commission.** Copy must not present it as
   commissioned client work or imply a history of paying clients.
-- Four sample style templates in `szablony/` (Atlas, Lumi, Puls, Rytm): fictional
+- Five sample style templates in `szablony/` (Atlas, Lumi, Puls, Rytm, Nurt): fictional
   brands, each labelled "Przykładowy projekt FitPage · marka fikcyjna", `noindex`.
   They must never be presented as real clients.
 - `opinie.html` is live with an honest empty state (0 reviews). No testimonials,
