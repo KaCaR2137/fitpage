@@ -1055,6 +1055,17 @@ Raport: `.impeccable/audit/2026-11-30T12-17-58Z__project.md` (15/20).
 - DESIGN.md: tokeny pisma i wyjątki zaokrągleń w front matter; PRODUCT.md:
   pięć szablonów i jedna runda poprawek. `style.css?v=29`.
 
+**Artykuł `rodo-na-stronie-trenera` (05.12.2026).** Ze szkicu
+`_szkice/rodo-na-stronie-trenera.md` (folder `_szkice/` poza repo). Tło nagłówka
+z `_szkice/tlodoartykulu-rodo.jpg` (już rozmyte od klienta): hero 1600x900
+JPEG + WebP, scrim 0.65 daje min. 6.54:1. Kwadratowa okładka karty i OG
+(1200x630) wycięte z tego samego zdjęcia, bo osobnej ilustracji nie było.
+Tagi Strona + RODO, 4 min czytania. „Zobacz też” z trzema linkami (pierwszy
+artykuł z więcej niż jednym). Nowy komponent `.lista-kontrolna` (sekcja
+artykułów w `style.css`): punkty do odhaczania, ten sam kwadracik i animacja
+co zgody w formularzu, nic się nie zapisuje. Na głównej wypadła karta
+„7 błędów na stronie trenera”. `style.css?v=30`.
+
 ## TODO przed publikacją
 - [ ] Treść „O nas” — realna (lata doświadczenia, liczba stron, wyróżnik zespołu)
 - [ ] FAQ — przejrzeć i doprecyzować odpowiedzi wg realnej oferty (bez wymyślonych cen/terminów)

@@ -1330,6 +1330,64 @@ p.hero__title {
 .artykul__related a:hover,
 .artykul__related a:focus-visible { text-decoration: underline; }
 
+/* Lista kontrolna w artykule (pierwsza: rodo-na-stronie-trenera): czytelnik może
+   odhaczać punkty. Ten sam rysowany kwadracik, ptaszek i animacja co zgody
+   w formularzu (.form__consent-box, consent-pop), tekst w rozmiarze treści.
+   Nic się nie zapisuje: to pomoc przy czytaniu, nie formularz. */
+.artykul__body .lista-kontrolna {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.artykul__body .lista-kontrolna li { margin: 0; border-bottom: 1px solid var(--border); }
+.lista-kontrolna__punkt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.lista-kontrolna__punkt > input {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lista-kontrolna__box {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 2px solid var(--border);
+  border-radius: var(--r-field);
+  background-color: var(--control-fill);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 0 0;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), background-size 0.2s var(--ease);
+}
+.lista-kontrolna__punkt:hover .lista-kontrolna__box { border-color: var(--accent); }
+.lista-kontrolna__punkt > input:focus-visible ~ .lista-kontrolna__box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lista-kontrolna__punkt > input:checked ~ .lista-kontrolna__box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  background-size: 14px 14px;
+  animation: consent-pop 0.28s var(--ease);
+}
+.lista-kontrolna__punkt > input:checked ~ .lista-kontrolna__tekst { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .lista-kontrolna__box { transition: none; }
+  .lista-kontrolna__punkt > input:checked ~ .lista-kontrolna__box { animation: none; }
+}
+
 .artykul__cta { margin-top: 32px; }
 .artykul__cta p { margin-bottom: 12px; color: var(--muted); }
 .artykul__back { margin-top: 18px; font-size: var(--fs-sm); }
