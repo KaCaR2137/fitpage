@@ -1044,8 +1044,16 @@ Raport: `.impeccable/audit/2026-11-30T12-17-58Z__project.md` (15/20).
   `side-tab` w `style.css` (pasek otwartego FAQ, DESIGN.md), `cramped-padding`
   w 4 artykułach (`.faq__list`), `low-contrast` na obu podstronach ofertowych
   (makieta `.scena` z `aria-hidden`).
+- **Kontrast makiet (podstrony ofertowe):** wszystkie 93 teksty w `.scena`/`.ui`
+  mają min. 4.5:1 (zmierzone z opacity i warstwami tła). Nowe zmienne w
+  `:root` sekcji ilustracji: `--talerz-zielen-ciemna #54794F` (awatar, start
+  gradientu „po”), `--ui-wyszarzony #71756C` (zajęty termin, skreślone pole,
+  zamiast `--muted` z opacity). Wyjątek `low-contrast` dla tych stron zdjęty.
+- **Bloki w artykułach:** cytaty (`.artykul__body blockquote`) 20/24px,
+  komórki `.artykul__table` 12px w pionie (skala DESIGN.md). Lista FAQ
+  w artykułach nie jest ciasna (tekst 24px pod linią) — wyjątek detektora.
 - DESIGN.md: tokeny pisma i wyjątki zaokrągleń w front matter; PRODUCT.md:
-  pięć szablonów i jedna runda poprawek. `style.css?v=28`.
+  pięć szablonów i jedna runda poprawek. `style.css?v=29`.
 
 ## TODO przed publikacją
 - [ ] Treść „O nas” — realna (lata doświadczenia, liczba stron, wyróżnik zespołu)

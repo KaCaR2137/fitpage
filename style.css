@@ -1227,7 +1227,7 @@ p.hero__title {
 .artykul__body ul,
 .artykul__body ol { margin-bottom: 1em; padding-left: 1.25em; }
 .artykul__body li { margin-bottom: 0.4em; }
-.artykul__body blockquote { margin: 0 0 1em; padding: 18px 22px; background: var(--bg); border-radius: var(--r-card); }
+.artykul__body blockquote { margin: 0 0 1em; padding: 20px 24px; background: var(--bg); border-radius: var(--r-card); } /* skala DESIGN.md: md 20 / lg 24 (było 18/22) */
 .artykul__body blockquote p { margin: 0 0 .6em; color: var(--text); }
 .artykul__body blockquote p:last-child { margin-bottom: 0; }
 
@@ -1254,7 +1254,7 @@ p.hero__title {
 }
 .artykul__table th,
 .artykul__table td {
-  padding: 10px 12px 10px 0;
+  padding: 12px 12px 12px 0; /* skala DESIGN.md: sm 12 (było 10 w pionie); tabela otwarta, bez lewego wcięcia */
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--border);
@@ -3167,6 +3167,8 @@ html:has(.podglad[open]) { overflow: hidden; }
   --karta: #FFFDF8;
   --piasek: #F1E7D2;
   --talerz-zielen: #7FA87A;
+  --talerz-zielen-ciemna: #54794F; /* ten sam odcień zieleni talerza, przyciemniony: kremowy tekst na nim 4.68:1 (na #7FA87A tylko 2.54:1) */
+  --ui-wyszarzony: #71756C;        /* tekst „nieaktywny” w makietach (zajęty termin, skreślone pole): 4.63:1 na --karta; wcześniej --muted z opacity 0.6/0.7 dawało 2.79 i 3.45:1 */
   --talerz-zolty: #E8C77A;
   --talerz-pomarancz: #E08C4E;
   --telefon-ramka: #18211B;
@@ -3492,7 +3494,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   text-align: center;
   color: var(--muted);
 }
-.ui__slot--zajety { text-decoration: line-through; opacity: 0.6; }
+.ui__slot--zajety { text-decoration: line-through; color: var(--ui-wyszarzony); }
 .ui__slot--on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .ui__pinezka { display: flex; align-items: center; gap: 10px; }
 .ui__pinezka svg { flex-shrink: 0; width: 26px; height: auto; color: var(--accent-strong); }
@@ -3528,7 +3530,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   font-size: 0.75rem;
   color: var(--muted);
 }
-.ui__pole--skresl { border-style: dashed; background: transparent; text-decoration: line-through; opacity: 0.7; }
+.ui__pole--skresl { border-style: dashed; background: transparent; text-decoration: line-through; color: var(--ui-wyszarzony); }
 .ui__awatar {
   display: grid;
   place-items: center;
@@ -3536,7 +3538,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--talerz-zielen);
+  background: var(--talerz-zielen-ciemna);
   color: var(--on-accent);
   font-family: var(--font-heading);
   font-weight: 700;
@@ -3571,7 +3573,7 @@ html:has(.podglad[open]) { overflow: hidden; }
 .ui-pp { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; height: 130px; margin-bottom: 10px; border-radius: 8px; position: relative; }
 .ui-pp span { display: flex; align-items: flex-end; padding: 8px; font-family: var(--font-mono); font-size: 0.7rem; }
 .ui-pp span:first-child { background: linear-gradient(160deg, #E4D9C2, #CDBF9F); color: var(--text); }
-.ui-pp span:last-child { justify-content: flex-end; background: linear-gradient(160deg, var(--talerz-zielen), var(--accent-strong)); color: var(--on-accent); }
+.ui-pp span:last-child { justify-content: flex-end; background: linear-gradient(160deg, var(--talerz-zielen-ciemna), var(--accent-strong)); color: var(--on-accent); } /* start gradientu przyciemniony: najjaśniejszy punkt pod tekstem 4.68:1, było 2.54:1 */
 .ui-pp::after {
   content: "\2039\00a0\203A";
   position: absolute;
