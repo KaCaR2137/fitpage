@@ -245,35 +245,6 @@ summary:focus-visible {
   pointer-events: none; /* blokuje :hover, żeby przycisk nie "ożywał" wizualnie podczas wysyłki */
 }
 
-/* Pulsująca obwódka — WYŁĄCZNIE na CTA "Umów konsultację" w hero, trzy
-   razy po wejściu, potem spokój (13.10.2026, /impeccable quieter: dwa
-   nieskończone pulsy naraz, w nav i w hero, przestały wskazywać jedną
-   akcję). .nav__cta i CTA domykające już nie pulsują. Świadomy wyjątek od The Lift-Means-
-   Interactive Rule (DESIGN.md) — na wyraźne, szczegółowe życzenie
-   (kolor, timing i krzywa podane wprost), nie odruchowy wybór. Reszta
-   przycisków/linków (patrz niżej) dostaje tylko reakcję na hover/focus,
-   zero ruchu w spoczynku — pulsowanie zostaje zarezerwowane dla tych
-   trzech miejsc, żeby nie rozmyć akcentu na całą stronę. Animacja żyje
-   wyłącznie pod prefers-reduced-motion: no-preference, więc z włączonym
-   ograniczeniem ruchu systemowego przycisk jest w pełni statyczny — nie
-   trzeba tego osobno wyłączać. animation-play-state: paused na hover/focus,
-   żeby istniejący, celowy efekt uniesienia (.btn--primary:hover, cień
-   0 12px 28px) mógł się pokazać bez konkurowania z pulsującym box-shadow
-   (animacja CSS nadpisywałaby go co klatkę). */
-@keyframes cta-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(31, 61, 43, 0.35); }
-  100% { box-shadow: 0 0 0 10px rgba(31, 61, 43, 0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .btn--pulse {
-    animation: cta-pulse 2s ease-in-out 1.2s 3;
-  }
-  .btn--pulse:hover,
-  .btn--pulse:focus-visible {
-    animation-play-state: paused;
-  }
-}
-
 /* ============================== INTRO (strona główna) ============================== */
 /* Raz na sesję, tylko index.html: dwa koła z ikonami wjeżdżają z boków,
    część wspólna się rozjaśnia, pojawia się logo, nakładka znika (1,8 s).
@@ -2813,7 +2784,7 @@ p.hero__title {
   .hero--podzielony .hero__akcje { justify-content: flex-start; }
   .hero--podzielony .hero__makieta { max-width: 300px; margin: 0; justify-self: center; }
   .proces-pasek { grid-template-columns: repeat(5, 1fr); }
-  .proces-pasek::before { left: 13px; right: 13px; top: 13px; bottom: auto; width: auto; height: 1px; }
+  .proces-pasek::before { left: 13px; right: calc((100% - 64px) / 5 - 13px); top: 13px; bottom: auto; width: auto; height: 1px; }
   .proces-pasek li {
     flex-direction: column;
     align-items: flex-start;
@@ -2825,9 +2796,6 @@ p.hero__title {
 /* 5 etapów w 2 kolumnach: ostatni na całą szerokość, bez dziury obok */
 @media (max-width: 899px) {
   .proces-pasek li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
-
-@media (max-width: 359px) {
 }
 
 /* ===================================================================
