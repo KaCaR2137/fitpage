@@ -832,13 +832,10 @@ p.hero__title {
   flex-shrink: 0;
 }
 .trainings__item::after {
+  /* bez kropki między dyscyplinami (ikony same rozdzielają słowa), zostaje odstęp */
   content: "";
-  width: 6px;
-  height: 6px;
   flex-shrink: 0;
-  margin-left: 14px;
-  border-radius: 50%;
-  background: var(--accent);
+  margin-left: 26px;
 }
 
 @keyframes trainings-scroll {
@@ -984,31 +981,40 @@ p.hero__title {
   font-size: var(--fs-title);
 }
 .proces-pasek {
+  /* oś czasu zamiast kafli: kółka z numerami na jednej cienkiej linii
+     (telefon: pionowo, desktop: poziomo) */
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.proces-pasek::before {
+  content: "";
+  position: absolute;
+  left: 12.5px;
+  top: 13px;
+  bottom: 13px;
+  width: 1px;
+  background: var(--border);
 }
 .proces-pasek li {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-card);
+  gap: 14px;
+  padding: 0;
   font-weight: 600;
   color: var(--text);
-  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+  transition: color 0.18s var(--ease);
 }
 .proces-pasek a { color: inherit; text-decoration: none; }
 .proces-pasek a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .proces-pasek a:focus-visible { outline: none; }
 .proces-pasek li:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (hover: hover) {
-  .proces-pasek li:hover { border-color: var(--accent-strong); background: var(--bg); }
   .proces-pasek li:hover a { color: var(--accent-strong); }
 }
 .proces-pasek__nr {
@@ -1018,6 +1024,8 @@ p.hero__title {
   width: 26px;
   height: 26px;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
@@ -2633,6 +2641,12 @@ p.hero__title {
 }
 /* linki w wierszach stopki: większy obszar dotyku */
 .footer p a { display: inline-block; padding: 8px 0; }
+/* bez kropek między linkami: sam odstęp */
+.footer p a + a { margin-left: 16px; }
+@media (min-width: 900px) {
+  .footer__kropka { display: inline-block; width: 12px; }
+  .footer__inner p:last-of-type { margin-left: 28px; }
+}
 
 /* rząd skrótów (O nas / Proces / FAQ / Kontakt) — na samym dole strony */
 .footer__links {
@@ -2799,11 +2813,12 @@ p.hero__title {
   .hero--podzielony .hero__akcje { justify-content: flex-start; }
   .hero--podzielony .hero__makieta { max-width: 300px; margin: 0; justify-self: center; }
   .proces-pasek { grid-template-columns: repeat(5, 1fr); }
+  .proces-pasek::before { left: 13px; right: 13px; top: 13px; bottom: auto; width: auto; height: 1px; }
   .proces-pasek li {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    padding: 16px;
+    padding: 0 12px 0 0;
   }
 }
 
@@ -2813,7 +2828,6 @@ p.hero__title {
 }
 
 @media (max-width: 359px) {
-  .proces-pasek li { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
 }
 
 /* ===================================================================
