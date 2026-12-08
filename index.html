@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="FitPage">
@@ -674,66 +674,436 @@
           Praktyczne teksty dla trenerów, instruktorów i dietetyków: o stronach internetowych,
           pozyskiwaniu klientów i budowaniu marki.
         </p>
+      </div>
 
-        <div class="artykuly__grid">
-
-          <article class="artykul-card reveal">
-            <div class="artykul-card__media">
-              <img src="images/artykuly/rodo-na-stronie-trenera.webp" alt="Rozmyty monitor ze stroną internetową w ciepłym świetle lampki" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
-              <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>RODO</li></ul>
-            </div>
-            <h3 class="artykul-card__title">
-              <a href="artykuly/rodo-na-stronie-trenera.html">RODO na stronie trenera personalnego: co musisz mieć</a>
-            </h3>
-            <p class="artykul__meta"><time datetime="2026-12-05">5 grudnia 2026</time> · 4 min czytania</p>
-          </article>
-
-          <article class="artykul-card reveal">
-            <div class="artykul-card__media">
-              <img src="images/artykuly/pierwszy-ekran-strony-trenera.webp" alt="Ilustracja: pierwszy ekran strony trenera personalnego na telefonie" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
-              <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
-            </div>
-            <h3 class="artykul-card__title">
-              <a href="artykuly/pierwszy-ekran-strony-trenera.html">Pierwszy ekran strony trenera: co klient musi zobaczyć w 3 sekundy</a>
-            </h3>
-            <p class="artykul__meta"><time datetime="2026-11-26">26 listopada 2026</time> · 6 min czytania</p>
-          </article>
-
-          <article class="artykul-card reveal">
-            <div class="artykul-card__media">
-              <img src="images/artykuly/o-mnie-trener-personalny.webp" alt="Ilustracja: sekcja O mnie na stronie trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
-              <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Teksty</li></ul>
-            </div>
-            <h3 class="artykul-card__title">
-              <a href="artykuly/o-mnie-trener-personalny.html">Sekcja „O mnie” na stronie trenera personalnego: co napisać (z przykładem)</a>
-            </h3>
-            <p class="artykul__meta"><time datetime="2026-11-18">18 listopada 2026</time> · 6 min czytania</p>
-          </article>
-
-          <article class="artykul-card reveal">
-            <div class="artykul-card__media">
-              <img src="images/artykuly/ile-brac-za-trening-personalny.webp" alt="Ilustracja: cennik treningu personalnego na stronie" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
-              <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li><li>Ceny</li></ul>
-            </div>
-            <h3 class="artykul-card__title">
-              <a href="artykuly/ile-brac-za-trening-personalny.html">Ile brać za trening personalny? Jak ustalić cennik i pokazać go na stronie</a>
-            </h3>
-            <p class="artykul__meta"><time datetime="2026-11-14">14 listopada 2026</time> · 5 min czytania</p>
-          </article>
-
-          <!-- Podgląd: 4 najnowsze karty w HTML, od najnowszego. Widać 3
-               (telefon i od 1024px) albo 4 (700-1023px, 2x2). Przy kolejnym
-               artykule dopisz jego kartę tu na górze i usuń najstarszą.
-               Pełna lista zostaje na artykuly.html. -->
-
+      <!-- Pasek wszystkich artykułów, od najnowszego (ta sama zasada co .trainings):
+           dwie identyczne listy w jednym torze, animacja translateX(0 -> -50%).
+           Druga lista ma aria-hidden, a jej linki tabindex="-1". Nowy artykuł:
+           dopisz jego kartę na początku OBU list (kolejność jak na artykuly.html). -->
+      <div class="artykuly-pasek reveal">
+        <div class="artykuly-pasek__tor">
+          <ul class="artykuly-pasek__lista">
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/rodo-na-stronie-trenera.webp" alt="Rozmyty monitor ze stroną internetową w ciepłym świetle lampki" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>RODO</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/rodo-na-stronie-trenera.html">RODO na stronie trenera personalnego: co musisz mieć</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-12-05">5 grudnia 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/pierwszy-ekran-strony-trenera.webp" alt="Ilustracja: pierwszy ekran strony trenera personalnego na telefonie" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/pierwszy-ekran-strony-trenera.html">Pierwszy ekran strony trenera: co klient musi zobaczyć w 3 sekundy</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-26">26 listopada 2026</time> · 6 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/o-mnie-trener-personalny.webp" alt="Ilustracja: sekcja O mnie na stronie trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Teksty</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/o-mnie-trener-personalny.html">Sekcja „O mnie” na stronie trenera personalnego: co napisać (z przykładem)</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-18">18 listopada 2026</time> · 6 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/ile-brac-za-trening-personalny.webp" alt="Ilustracja: cennik treningu personalnego na stronie" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li><li>Ceny</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/ile-brac-za-trening-personalny.html">Ile brać za trening personalny? Jak ustalić cennik i pokazać go na stronie</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-14">14 listopada 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/bledy-na-stronie-trenera.webp" alt="Ilustracja: błędy na stronie trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/bledy-na-stronie-trenera.html">7 błędów na stronie trenera personalnego, przez które klienci nie piszą</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-06">6 listopada 2026</time> · 6 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/strona-dla-studia-fitness.webp" alt="Ilustracja: strona internetowa dla studia fitness" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/strona-dla-studia-fitness.html">Strona internetowa dla studia fitness: czego szuka klient przed pierwszymi zajęciami</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-22">22 października 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/strona-dla-dietetyka.webp" alt="Ilustracja: strona internetowa dla dietetyka" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/strona-dla-dietetyka.html">Co powinna mieć strona dietetyka: 7 elementów</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-19">19 października 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/reklama-trenera-personalnego.webp" alt="Ilustracja: reklama trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Marketing</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/reklama-trenera-personalnego.html">Reklama trenera personalnego: co działa, zanim zaczniesz płacić</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-14">14 października 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/wizytowka-google-trener-personalny.webp" alt="Ilustracja: wizytówka Google trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Google</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/wizytowka-google-trener-personalny.html">Wizytówka Google dla trenera personalnego: jak ją założyć i jak połączyć ze stroną</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-11">11 października 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/trener-w-silowni-sieciowej.webp" alt="Ilustracja: trener personalny w siłowni sieciowej" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/trener-w-silowni-sieciowej.html">Pracujesz w siłowni sieciowej? Po co Ci własna strona, skoro siłownia daje klientów</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-04">4 października 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/strona-czy-booksy.webp" alt="Ilustracja: kalendarz rezerwacji kontra strona trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/strona-czy-booksy.html">Strona czy Booksy? Co lepiej sprawdzi się u trenera personalnego</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-01">1 października 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/trening-online-strona.webp" alt="Ilustracja: trening online i strona trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Online</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/trening-online-strona.html">Trening online: dlaczego strona internetowa jest ważniejsza niż kiedykolwiek</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-23">23 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/jakie-zdjecia-tresci-przygotowac.webp" alt="Ilustracja: zdjęcia i treści na stronę trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Przygotowanie</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/jakie-zdjecia-tresci-przygotowac.html">Jakie zdjęcia i treści przygotować przed zamówieniem strony</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-19">19 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/instagram-czy-strona.webp" alt="Ilustracja: Instagram czy strona trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Marketing</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/instagram-czy-strona.html">Instagram czy własna strona internetowa? Co bardziej buduje zaufanie klienta</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-16">16 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/jak-zdobyc-klientow-bez-reklam.webp" alt="Ilustracja: pierwsi klienci bez płatnych reklam" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Klienci</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/jak-zdobyc-klientow-bez-reklam.html">Jak zdobyć pierwszych klientów jako trener personalny bez płatnych reklam</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-15">15 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/ile-kosztuje-strona-dla-trenera.webp" alt="Ilustracja: koszt strony internetowej dla trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Ceny</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/ile-kosztuje-strona-dla-trenera.html">Ile kosztuje strona internetowa dla trenera personalnego?</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-13">13 września 2026</time> · 3 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/jak-wyroznic-sie-jako-trener.webp" alt="Ilustracja: jak trener personalny może się wyróżnić" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/jak-wyroznic-sie-jako-trener.html">Jak wyróżnić się jako trener personalny</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-12">12 września 2026</time> · 3 min czytania</p>
+              </article>
+            </li>
+          </ul>
+          <ul class="artykuly-pasek__lista" aria-hidden="true">
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/rodo-na-stronie-trenera.webp" alt="Rozmyty monitor ze stroną internetową w ciepłym świetle lampki" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>RODO</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/rodo-na-stronie-trenera.html" tabindex="-1">RODO na stronie trenera personalnego: co musisz mieć</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-12-05">5 grudnia 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/pierwszy-ekran-strony-trenera.webp" alt="Ilustracja: pierwszy ekran strony trenera personalnego na telefonie" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/pierwszy-ekran-strony-trenera.html" tabindex="-1">Pierwszy ekran strony trenera: co klient musi zobaczyć w 3 sekundy</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-26">26 listopada 2026</time> · 6 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/o-mnie-trener-personalny.webp" alt="Ilustracja: sekcja O mnie na stronie trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Teksty</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/o-mnie-trener-personalny.html" tabindex="-1">Sekcja „O mnie” na stronie trenera personalnego: co napisać (z przykładem)</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-18">18 listopada 2026</time> · 6 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/ile-brac-za-trening-personalny.webp" alt="Ilustracja: cennik treningu personalnego na stronie" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li><li>Ceny</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/ile-brac-za-trening-personalny.html" tabindex="-1">Ile brać za trening personalny? Jak ustalić cennik i pokazać go na stronie</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-14">14 listopada 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/bledy-na-stronie-trenera.webp" alt="Ilustracja: błędy na stronie trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/bledy-na-stronie-trenera.html" tabindex="-1">7 błędów na stronie trenera personalnego, przez które klienci nie piszą</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-11-06">6 listopada 2026</time> · 6 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/strona-dla-studia-fitness.webp" alt="Ilustracja: strona internetowa dla studia fitness" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/strona-dla-studia-fitness.html" tabindex="-1">Strona internetowa dla studia fitness: czego szuka klient przed pierwszymi zajęciami</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-22">22 października 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/strona-dla-dietetyka.webp" alt="Ilustracja: strona internetowa dla dietetyka" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/strona-dla-dietetyka.html" tabindex="-1">Co powinna mieć strona dietetyka: 7 elementów</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-19">19 października 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/reklama-trenera-personalnego.webp" alt="Ilustracja: reklama trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Marketing</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/reklama-trenera-personalnego.html" tabindex="-1">Reklama trenera personalnego: co działa, zanim zaczniesz płacić</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-14">14 października 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/wizytowka-google-trener-personalny.webp" alt="Ilustracja: wizytówka Google trenera personalnego" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Google</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/wizytowka-google-trener-personalny.html" tabindex="-1">Wizytówka Google dla trenera personalnego: jak ją założyć i jak połączyć ze stroną</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-11">11 października 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/trener-w-silowni-sieciowej.webp" alt="Ilustracja: trener personalny w siłowni sieciowej" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/trener-w-silowni-sieciowej.html" tabindex="-1">Pracujesz w siłowni sieciowej? Po co Ci własna strona, skoro siłownia daje klientów</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-04">4 października 2026</time> · 4 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/strona-czy-booksy.webp" alt="Ilustracja: kalendarz rezerwacji kontra strona trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/strona-czy-booksy.html" tabindex="-1">Strona czy Booksy? Co lepiej sprawdzi się u trenera personalnego</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-10-01">1 października 2026</time> · 5 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/trening-online-strona.webp" alt="Ilustracja: trening online i strona trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Online</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/trening-online-strona.html" tabindex="-1">Trening online: dlaczego strona internetowa jest ważniejsza niż kiedykolwiek</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-23">23 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/jakie-zdjecia-tresci-przygotowac.webp" alt="Ilustracja: zdjęcia i treści na stronę trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Przygotowanie</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/jakie-zdjecia-tresci-przygotowac.html" tabindex="-1">Jakie zdjęcia i treści przygotować przed zamówieniem strony</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-19">19 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/instagram-czy-strona.webp" alt="Ilustracja: Instagram czy strona trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Marketing</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/instagram-czy-strona.html" tabindex="-1">Instagram czy własna strona internetowa? Co bardziej buduje zaufanie klienta</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-16">16 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/jak-zdobyc-klientow-bez-reklam.webp" alt="Ilustracja: pierwsi klienci bez płatnych reklam" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Klienci</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/jak-zdobyc-klientow-bez-reklam.html" tabindex="-1">Jak zdobyć pierwszych klientów jako trener personalny bez płatnych reklam</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-15">15 września 2026</time> · 2 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/ile-kosztuje-strona-dla-trenera.webp" alt="Ilustracja: koszt strony internetowej dla trenera" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Strona</li><li>Ceny</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/ile-kosztuje-strona-dla-trenera.html" tabindex="-1">Ile kosztuje strona internetowa dla trenera personalnego?</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-13">13 września 2026</time> · 3 min czytania</p>
+              </article>
+            </li>
+            <li>
+              <article class="artykul-card">
+                <div class="artykul-card__media">
+                  <img src="images/artykuly/jak-wyroznic-sie-jako-trener.webp" alt="Ilustracja: jak trener personalny może się wyróżnić" width="1200" height="1200" loading="lazy" decoding="async" class="artykul-card__img">
+                  <ul class="artykul-card__tags" aria-label="Kategorie"><li>Biznes trenera</li></ul>
+                </div>
+                <h3 class="artykul-card__title">
+                  <a href="artykuly/jak-wyroznic-sie-jako-trener.html" tabindex="-1">Jak wyróżnić się jako trener personalny</a>
+                </h3>
+                <p class="artykul__meta"><time datetime="2026-09-12">12 września 2026</time> · 3 min czytania</p>
+              </article>
+            </li>
+          </ul>
         </div>
+      </div>
 
-        <p class="brief__back artykuly__link reveal">
-          <a href="artykuly.html">Zobacz wszystkie artykuły</a>
-        </p>
-        <p class="artykuly__wszystkie">
-          <a href="artykuly.html" class="btn btn--secondary">Wszystkie artykuły</a>
-        </p>
+      <div class="container artykuly__dol reveal">
+        <a href="artykuly.html" class="btn btn--secondary">Wszystkie artykuły</a>
+        <button type="button" class="trainings__pauza artykuly-pasek__pauza" aria-pressed="false" hidden>
+          <svg class="trainings__ikona-pauza" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="trainings__ikona-start" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+          <span class="visually-hidden">Zatrzymaj przewijanie artykułów</span>
+        </button>
       </div>
     </section>
 
@@ -776,6 +1146,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

@@ -255,6 +255,30 @@
     });
   }
 
+  /* Pasek artykułów (strona główna): przycisk pauzy pod paskiem, dotknięcie
+     na telefonie zatrzymuje pasek (wznawia przycisk). Fokus klawiatury
+     zatrzymuje go w CSS (:focus-within); przeglądarka przewija wtedy pasek
+     do karty, więc po wyjściu fokusu zerujemy scrollLeft, inaczej pętla
+     odsłoniłaby pusty pas. */
+  var pasekArt = document.querySelector('.artykuly-pasek');
+  var pauzaArt = document.querySelector('.artykuly-pasek__pauza');
+  if (pasekArt && pauzaArt && !reduceMotion) {
+    var etykietaArt = pauzaArt.querySelector('.visually-hidden');
+    var ustawStopArt = function (stop) {
+      pasekArt.classList.toggle('artykuly-pasek--stop', stop);
+      pauzaArt.setAttribute('aria-pressed', String(stop));
+      etykietaArt.textContent = stop ? 'Wznów przewijanie artykułów' : 'Zatrzymaj przewijanie artykułów';
+    };
+    pauzaArt.hidden = false;
+    pauzaArt.addEventListener('click', function () {
+      ustawStopArt(!pasekArt.classList.contains('artykuly-pasek--stop'));
+    });
+    pasekArt.addEventListener('touchstart', function () { ustawStopArt(true); }, { passive: true });
+    pasekArt.addEventListener('focusout', function (e) {
+      if (!pasekArt.contains(e.relatedTarget)) { pasekArt.scrollLeft = 0; }
+    });
+  }
+
   /* ---------------------- 5d. Przykładowe style: kropki (telefon) ---------------------- */
   var pasekStyli = document.querySelector('.style-pasek__lista');
   var kropkiStyli = document.querySelector('.style-pasek__kropki');

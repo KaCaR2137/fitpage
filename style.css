@@ -1143,13 +1143,11 @@ p.hero__title {
   .artykuly__grid { grid-template-columns: repeat(2, 1fr); gap: 48px 32px; }
   .artykul-card__title { font-size: var(--fs-subhead); }
 }
-/* od 1024px trzy kolumny i niższe okładki 4:3; na głównej jeden pełny
-   rząd, czyli 3 najnowsze (jak na telefonie) */
+/* od 1024px trzy kolumny i niższe okładki 4:3 */
 @media (min-width: 1024px) {
   .artykuly__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
   .artykul-card__img { aspect-ratio: 4 / 3; }
   .artykul-card__title { font-size: var(--fs-title); }
-  #artykuly .artykuly__grid .artykul-card:nth-child(n+4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1159,6 +1157,95 @@ p.hero__title {
   .artykul-card:focus-within .artykul-card__media,
   .artykul-card:hover .artykul-card__img,
   .artykul-card:focus-within .artykul-card__img { transform: none; }
+}
+
+/* ============================== ARTYKUŁY: PASEK (strona główna) ============================== */
+/* Wszystkie artykuły w poziomym pasku, ta sama zasada co .trainings: dwie
+   identyczne listy w jednym torze, translateX(0 -> -50%) przesuwa tor
+   dokładnie o jedną listę, więc pętla nie ma szwu. Każda lista ma
+   padding-right równy odstępowi, żeby szerokość kopii = n x (karta + odstęp).
+   Tempo: jedna lista to 17 x (320 + 28) = 5916px na desktopie; czas pętli
+   w --artykuly-czas. Przy nowym artykule przelicz czas tak, żeby tempo
+   zostało to samo (szerokość listy / tempo w px/s).
+   Stop: hover, fokus w pasku, przycisk pauzy (.artykuly-pasek--stop) i na
+   telefonie dotknięcie (script.js 5c). Reduced motion: pasek stoi, druga
+   lista znika, a pierwszą przewija się palcem/kółkiem ze scroll-snap. */
+.artykuly-pasek {
+  --artykuly-karta: min(80vw, 320px);
+  --artykuly-odstep: 28px;
+  --artykuly-czas: 200s;
+  --artykuly-wygaszanie: 6%;
+  overflow: hidden;
+  padding: 8px 0 12px;
+  /* miękkie wygaszanie kart na lewej i prawej krawędzi */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--artykuly-wygaszanie), #000 calc(100% - var(--artykuly-wygaszanie)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--artykuly-wygaszanie), #000 calc(100% - var(--artykuly-wygaszanie)), transparent);
+}
+@media (max-width: 480px) {
+  .artykuly-pasek { --artykuly-wygaszanie: 4%; }
+}
+.artykuly-pasek__tor {
+  display: flex;
+  width: max-content;
+  animation: trainings-scroll var(--artykuly-czas) linear infinite;
+}
+.artykuly-pasek:hover .artykuly-pasek__tor,
+.artykuly-pasek:focus-within .artykuly-pasek__tor,
+.artykuly-pasek--stop .artykuly-pasek__tor { animation-play-state: paused; }
+.artykuly-pasek__lista {
+  display: flex;
+  gap: var(--artykuly-odstep);
+  flex-shrink: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--artykuly-odstep) 0 0;
+}
+.artykuly-pasek__lista > li {
+  width: var(--artykuly-karta);
+  flex-shrink: 0;
+}
+/* karta jak na liście artykułów, ale zawsze pionowa: obrazek 4:3, pod nim
+   tytuł i data; nadpisuje kompaktowy układ telefonu z sekcji TELEFON */
+.artykuly-pasek .artykul-card { display: flex; flex-direction: column; gap: 6px; }
+.artykuly-pasek .artykul-card__media { display: block; margin-bottom: 10px; }
+.artykuly-pasek .artykul-card__img { width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0; }
+.artykuly-pasek .artykul-card__tags { position: absolute; top: 14px; left: 14px; }
+.artykuly-pasek .artykul-card__tags li {
+  font-size: var(--fs-xs);
+  padding: 7px 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.artykuly-pasek .artykul-card__title { font-size: var(--fs-title); line-height: 1.3; }
+
+.artykuly__dol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+.artykuly-pasek__pauza {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+}
+.artykuly-pasek--stop ~ .artykuly__dol .trainings__ikona-pauza { display: none; }
+.artykuly-pasek--stop ~ .artykuly__dol .trainings__ikona-start { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .artykuly-pasek {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+  }
+  .artykuly-pasek__tor { animation: none; }
+  .artykuly-pasek__lista { padding-inline: 20px; }
+  .artykuly-pasek__lista[aria-hidden="true"] { display: none; }
+  .artykuly-pasek__lista > li { scroll-snap-align: start; }
+  .artykuly-pasek__pauza { display: none; }
 }
 
 /* metadata (data publikacji) — współdzielona przez kartę na liście i
@@ -2813,7 +2900,6 @@ p.hero__title {
 
 /* elementy tylko na telefon */
 .hero__cennik,
-.artykuly__wszystkie,
 .o-nas__czytaj,
 .cennik__kropki,
 .style-pasek__kropki { display: none; }
@@ -2916,10 +3002,9 @@ p.hero__title {
   .cennik__vat { text-align: center; }
   .cennik__wiecej { margin-top: 16px; text-align: center; }
 
-  /* 2. artykuły: kompaktowa lista; na stronie głównej tylko 3 najnowsze
-     (#artykuly to sekcja tylko na index.html, artykuly.html pokazuje wszystkie) */
+  /* 2. artykuły (artykuly.html): kompaktowa lista; pasek na głównej
+     nadpisuje to w sekcji ARTYKUŁY: PASEK */
   .artykuly__grid { grid-template-columns: 1fr; gap: 16px; }
-  #artykuly .artykuly__grid .artykul-card:nth-child(n+4) { display: none; }
   .artykul-card {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
@@ -2952,9 +3037,6 @@ p.hero__title {
     line-height: 1.3;
   }
   .artykul-card .artykul__meta { grid-column: 2; grid-row: 3; }
-  .artykuly__link { display: none; }
-  .artykuly__wszystkie { display: block; margin: 20px 0 0; }
-  .artykuly__wszystkie .btn { display: block; text-align: center; }
 
   /* 7. czytelność: nic poniżej 14px */
   .artykul__meta { font-size: var(--fs-sm); }
