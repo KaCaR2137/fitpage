@@ -1,6 +1,6 @@
 # FitPage
 
-> FitPage projektuje strony internetowe dla trenerów personalnych, instruktorów i coachów. Strony są czytelne na telefonie, szybkie i dopasowane do specjalizacji trenera. Projekt prowadzi jedna osoba (od rozmowy po publikację i opiekę), z Poznania, zdalnie w całej Polsce, a współpraca zaczyna się od bezpłatnej konsultacji.
+> FitPage projektuje strony internetowe dla całej branży sportowej: trenerów personalnych, instruktorów (padel, joga, pilates, sztuki walki, taniec, bieganie), dietetyków, studiów treningowych i małych siłowni. Oferta obejmuje stronę od zera albo metamorfozę istniejącej strony. Strony są czytelne na telefonie, szybkie i dopasowane do specjalizacji. Projekt prowadzi jedna osoba (od rozmowy po publikację i opiekę), z Poznania, zdalnie w całej Polsce, a współpraca zaczyna się od bezpłatnej konsultacji.
 
 Kontakt: kontakt@fitpage.pl
 
@@ -15,7 +15,7 @@ Kontakt: kontakt@fitpage.pl
 - [FAQ](https://fitpage.pl/faq.html): odpowiedzi na pytania o cenę, czas realizacji, treści, domenę i RODO.
 - [Umów konsultację](https://fitpage.pl/kontakt.html): formularz briefu, na podstawie którego przygotowuję zakres prac i wycenę.
 - [Opinie](https://fitpage.pl/opinie.html): opinie klientów o współpracy z FitPage.
-- [Artykuły](https://fitpage.pl/artykuly.html): lista wszystkich poradników dla trenerów personalnych.
+- [Artykuły](https://fitpage.pl/artykuly.html): lista wszystkich poradników dla trenerów, instruktorów, dietetyków i studiów.
 
 ## Artykuły
 
