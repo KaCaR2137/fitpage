@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=34">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="FitPage">
@@ -676,8 +676,8 @@
         </p>
       </div>
 
-      <!-- Pasek wszystkich artykułów, od najnowszego (ta sama zasada co .trainings):
-           dwie identyczne listy w jednym torze, animacja translateX(0 -> -50%).
+      <!-- Pasek wszystkich artykułów, od najnowszego: dwie identyczne listy
+           w przewijanym kontenerze, ruch i pętlę robi script.js (5c).
            Druga lista ma aria-hidden, a jej linki tabindex="-1". Nowy artykuł:
            dopisz jego kartę na początku OBU list (kolejność jak na artykuly.html). -->
       <div class="artykuly-pasek reveal">
@@ -1099,11 +1099,6 @@
 
       <div class="container artykuly__dol reveal">
         <a href="artykuly.html" class="btn btn--secondary">Wszystkie artykuły</a>
-        <button type="button" class="trainings__pauza artykuly-pasek__pauza" aria-pressed="false" hidden>
-          <svg class="trainings__ikona-pauza" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-          <svg class="trainings__ikona-start" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
-          <span class="visually-hidden">Zatrzymaj przewijanie artykułów</span>
-        </button>
       </div>
     </section>
 
@@ -1146,6 +1141,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

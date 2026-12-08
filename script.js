@@ -255,28 +255,115 @@
     });
   }
 
-  /* Pasek artykułów (strona główna): przycisk pauzy pod paskiem, dotknięcie
-     na telefonie zatrzymuje pasek (wznawia przycisk). Fokus klawiatury
-     zatrzymuje go w CSS (:focus-within); przeglądarka przewija wtedy pasek
-     do karty, więc po wyjściu fokusu zerujemy scrollLeft, inaczej pętla
-     odsłoniłaby pusty pas. */
+  /* Pasek artykułów (strona główna): przewijany kontener (overflow-x).
+     Palec, kółko i gładzik przewijają go natywnie, myszkę obsługuje
+     przeciąganie niżej. Ruch: co klatkę scrollLeft += TEMPO px/s; pozycję
+     trzymamy we własnej zmiennej, bo przeglądarka zaokrągla scrollLeft
+     i przy 0,5 px na klatkę pasek by stał. Pętla: zawin() przesuwa
+     pozycję o szerokość listy; druga lista to kopia, więc skoku nie widać.
+     Ruch stoi pod kursorem, przy fokusie, w trakcie przeciągania i dotyku
+     (rusza 2,5 s po ostatnim), poza ekranem i przy reduced motion (wtedy
+     kopia jest ukryta w CSS). */
   var pasekArt = document.querySelector('.artykuly-pasek');
-  var pauzaArt = document.querySelector('.artykuly-pasek__pauza');
-  if (pasekArt && pauzaArt && !reduceMotion) {
-    var etykietaArt = pauzaArt.querySelector('.visually-hidden');
-    var ustawStopArt = function (stop) {
-      pasekArt.classList.toggle('artykuly-pasek--stop', stop);
-      pauzaArt.setAttribute('aria-pressed', String(stop));
-      etykietaArt.textContent = stop ? 'Wznów przewijanie artykułów' : 'Zatrzymaj przewijanie artykułów';
+  if (pasekArt) {
+    var TEMPO_ART = 30;
+    var listaArt = pasekArt.querySelector('.artykuly-pasek__lista');
+    var pozArt = 0;
+    var najechany = false;
+    var ciagnie = null;
+    var przeciagnieto = false;
+    var dotykDo = 0;
+    var widocznyArt = true;
+    var ostatniaKlatka = 0;
+
+    /* pozycję trzymamy między 0,5 a 1,5 szerokości listy, więc pasek zawsze
+       ma zapas w obie strony (od zera nie dałoby się przewinąć w lewo) */
+    var zawin = function (x) {
+      var szer = listaArt.offsetWidth;
+      if (reduceMotion || szer <= 0) { return x; }
+      if (x < szer * 0.5) { return x + szer; }
+      if (x >= szer * 1.5) { return x - szer; }
+      return x;
     };
-    pauzaArt.hidden = false;
-    pauzaArt.addEventListener('click', function () {
-      ustawStopArt(!pasekArt.classList.contains('artykuly-pasek--stop'));
+    pozArt = zawin(0);
+    pasekArt.scrollLeft = pozArt;
+    /* przewijanie ręczne (palec, kółko, klawiatura): zapamiętaj pozycję
+       i zawiń pętlę; odstęp > 1 px odróżnia je od naszego ruchu */
+    pasekArt.addEventListener('scroll', function () {
+      var x = pasekArt.scrollLeft;
+      if (Math.abs(x - pozArt) > 1) {
+        var n = zawin(x);
+        if (n !== x) { pasekArt.scrollLeft = n; }
+        pozArt = n;
+      }
+    }, { passive: true });
+
+    /* myszka: przeciąganie (palec i pióro przewijają natywnie) */
+    pasekArt.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) { return; }
+      ciagnie = { x: e.clientX, start: pasekArt.scrollLeft, id: e.pointerId };
+      przeciagnieto = false;
     });
-    pasekArt.addEventListener('touchstart', function () { ustawStopArt(true); }, { passive: true });
-    pasekArt.addEventListener('focusout', function (e) {
-      if (!pasekArt.contains(e.relatedTarget)) { pasekArt.scrollLeft = 0; }
+    pasekArt.addEventListener('pointermove', function (e) {
+      if (!ciagnie || e.pointerId !== ciagnie.id) { return; }
+      var dx = e.clientX - ciagnie.x;
+      if (!przeciagnieto && Math.abs(dx) > 5) {
+        przeciagnieto = true;
+        pasekArt.setPointerCapture(e.pointerId);
+        pasekArt.classList.add('artykuly-pasek--ciagniety');
+      }
+      if (przeciagnieto) {
+        /* przy zawinięciu przesuń też punkt startu, żeby karta nie uciekła spod kursora */
+        var cel = ciagnie.start - dx;
+        var n = zawin(cel);
+        ciagnie.start += n - cel;
+        pozArt = n;
+        pasekArt.scrollLeft = n;
+      }
     });
+    var puscArt = function (e) {
+      if (!ciagnie || e.pointerId !== ciagnie.id) { return; }
+      ciagnie = null;
+      pasekArt.classList.remove('artykuly-pasek--ciagniety');
+    };
+    pasekArt.addEventListener('pointerup', puscArt);
+    pasekArt.addEventListener('pointercancel', puscArt);
+    /* klik kończący przeciąganie nie otwiera artykułu */
+    pasekArt.addEventListener('click', function (e) {
+      if (przeciagnieto) { e.preventDefault(); e.stopPropagation(); przeciagnieto = false; }
+    }, true);
+    /* bez natywnego „przeciągania” obrazków i linków */
+    pasekArt.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    pasekArt.addEventListener('mouseenter', function () { najechany = true; });
+    pasekArt.addEventListener('mouseleave', function () { najechany = false; });
+    var dotyk = function () { dotykDo = Date.now() + 2500; };
+    pasekArt.addEventListener('touchstart', dotyk, { passive: true });
+    pasekArt.addEventListener('touchmove', dotyk, { passive: true });
+    pasekArt.addEventListener('touchend', dotyk, { passive: true });
+
+    if (!reduceMotion) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (wpisy) {
+          widocznyArt = wpisy[0].isIntersecting;
+        }).observe(pasekArt);
+      }
+      var klatkaArt = function (t) {
+        var dt = ostatniaKlatka ? Math.min(t - ostatniaKlatka, 50) : 0;
+        ostatniaKlatka = t;
+        /* fokus zatrzymuje tylko z klawiatury (:focus-visible); po kliknięciu
+           myszką link też ma fokus, a pasek ma wtedy ruszyć dalej */
+        var fokus = document.activeElement;
+        var stoi = najechany || ciagnie || !widocznyArt || Date.now() < dotykDo ||
+          (pasekArt.contains(fokus) && fokus.matches(':focus-visible'));
+        if (!stoi && dt > 0) {
+          pozArt = zawin(pozArt + TEMPO_ART * dt / 1000);
+          pasekArt.scrollLeft = pozArt;
+        }
+        requestAnimationFrame(klatkaArt);
+      };
+      requestAnimationFrame(klatkaArt);
+    }
   }
 
   /* ---------------------- 5d. Przykładowe style: kropki (telefon) ---------------------- */
