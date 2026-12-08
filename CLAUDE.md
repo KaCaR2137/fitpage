@@ -79,7 +79,7 @@ dodaj drugą warstwę `background-image` — ta sama zasada co przy artykułach
 każdym razem.
 
 `images/logo-fitpage.png` — druga wersja loga od klienta (16.09.2026,
-zastąpiła pierwszą, 2000×2000). Źródło: `logo2.png` w korzeniu repo
+zastąpiła pierwszą, 2000×2000). Źródło: `_zrodla/logo2.png`
 (596×596, realnie przezroczyste tło — zweryfikowane programowo, alfa=0 w
 rogach i poza kształtem), użyty wprost bez zmiany rozmiaru (nadal z
 zapasem rozdzielczości przy wyświetlaniu w 44px/125px przez CSS). Z niego
@@ -92,8 +92,15 @@ ich nie używa: `logo1.svg` (pełne logo, ikona + wektorowy napis „FitPage” 
 napis w nav/stopce to wciąż żywy tekst w Fraunces, nie ten SVG) i
 `logo3.png` (wariant „badge" — pełne, nieprzezroczyste ciemnozielone
 zaokrąglone tło, nie pasował do „przezroczyste tło"). Żaden z tych trzech
-plików nie jest w `.assetsignore` allowlist, więc pozostają niepubliczne
-mimo leżenia w korzeniu repo — tak samo jak oryginały-źródła innych grafik.
+plików nie jest w `.assetsignore` allowlist, więc pozostają niepubliczne.
+
+**Źródła logo leżą w `_zrodla/` (od 08.12.2026):** `logo1.svg`, `logo2.png`,
+`logo3.png` i `tlologo.jpg` (wzór grafiki intro), przeniesione z korzenia
+repo. Strona się do nich nie odwołuje, ale to jedyne oryginały (wektor i
+pełna rozdzielczość), więc nie usuwać. `.assetsignore` ich nie odsłania i
+dodatkowo ma jawne `_zrodla/` na końcu, żeby nawet plik `.html` w tym
+folderze nie trafił do publicznych assetów. Nowe logo albo zmiana faviconów:
+generuj z `_zrodla/logo2.png` (lub z `logo1.svg`).
 
 W nav logo to teraz para: ikona (`.nav__logo-img`, `44px` wysokości) + napis
 `.nav__logo-text` „FitPage” (waga 800, `1.3rem`, tracking -0.03em) obok
@@ -128,7 +135,7 @@ dostępie do treści. Pełny opis obu wariantów i uzasadnienie techniki w
 
 **Intro na stronie głównej (od 20.10.2026, tylko `index.html`).** Zamiast
 splasha: dwa koła z laptopem `</>` i sztangą (SVG 1:1 z
-`~/fitpage/iggrafiki/okladka-fb-zrodlo.html`, wzór `tlologo.jpg`) wjeżdżają z
+`~/fitpage/iggrafiki/okladka-fb-zrodlo.html`, wzór `_zrodla/tlologo.jpg`) wjeżdżają z
 boków na tle `#1F3D2B`, część wspólna się rozjaśnia, w niej logo kremowe i
 napis FitPage, nakładka znika; razem 1,8 s. Raz na sesję
 (`sessionStorage.fitpageIntroShown`), nigdy przy reduced motion, klik/dotyk
