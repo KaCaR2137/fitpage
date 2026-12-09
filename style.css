@@ -3349,13 +3349,6 @@ html:has(.podglad[open]) { overflow: hidden; }
     linear-gradient(currentColor 0 0) center / 100% 0.9cqi no-repeat,
     linear-gradient(currentColor 0 0) bottom / 100% 0.9cqi no-repeat;
 }
-.telefon__etykieta {
-  margin-top: 3cqi;
-  font-family: var(--font-mono);
-  font-size: 3.7cqi;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
 .telefon__haslo {
   font-family: var(--font-heading);
   font-size: 11.5cqi;
@@ -3424,7 +3417,6 @@ html:has(.podglad[open]) { overflow: hidden; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") left / 15px 14px repeat-x;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") left / 15px 14px repeat-x;
 }
-.karta-ui__kropka { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-strong); box-shadow: 0 0 0 4px rgba(44, 107, 71, 0.15); }
 .karta-ui__kroki { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; }
 .karta-ui__kroki span { padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; }
 .karta-ui__kroki span:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -3448,6 +3440,57 @@ html:has(.podglad[open]) { overflow: hidden; }
 .scena--dietetyk .karta-ui--1 { top: 6%; left: 0; rotate: -3deg; }
 .scena--dietetyk .karta-ui--2 { bottom: 5%; left: -4%; rotate: 2deg; }
 .scena--dietetyk .karta-ui--3 { top: 66%; right: -8%; rotate: 3deg; }
+
+/* Studio fitness (09.12.2026): fikcyjne studio pilatesu w palecie śliwka
+   i brzoskwinia, celowo bez zieleni FitPage, żeby makieta czytała się
+   jako strona klienta. Zamiast zdjęcia w telefonie mini grafik zajęć,
+   za telefonem brzoskwiniowe koło (jak talerz u dietetyka). */
+.scena--studio {
+  --sliwka: #5B2A4A;
+  --sliwka-ciemna: #3F1D34;
+  --sliwka-szara: #7E5A6F;        /* tekst pomocniczy: 5.3:1 na --brzoskwinia-jasna */
+  --brzoskwinia: #F6C4A6;
+  --brzoskwinia-jasna: #FDF0E7;
+}
+.scena__kolo {
+  position: absolute;
+  top: 16%;
+  left: 2%;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brzoskwinia);
+}
+.scena--studio .telefon { left: 30%; width: 52%; }
+.scena--studio .telefon__ekran { background: var(--brzoskwinia-jasna); color: var(--sliwka); }
+.scena--studio .telefon__adres { background: rgba(91, 42, 74, 0.08); color: var(--sliwka-szara); }
+.scena--studio .telefon__pasek { color: var(--sliwka-ciemna); }
+.scena--studio .telefon__haslo { font-size: 10.5cqi; }
+.scena--studio .telefon__btn { background: var(--sliwka); color: var(--brzoskwinia-jasna); font-size: 4.4cqi; }
+.scena--studio .telefon__linie i { background: rgba(91, 42, 74, 0.12); }
+.telefon__grafik { display: grid; gap: 2.2cqi; }
+.telefon__zajecia {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqi;
+  margin: 0;
+  padding: 2.8cqi 3.2cqi;
+  border-radius: 3.6cqi;
+  background: #fff;
+  font-size: 4cqi;
+  font-weight: 600;
+  color: var(--sliwka-ciemna);
+  white-space: nowrap;
+}
+.telefon__zajecia b { font-family: var(--font-mono); font-size: 3.4cqi; font-weight: 600; color: var(--sliwka); }
+.telefon__zajecia span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.telefon__zajecia small { padding: 1cqi 2.2cqi; border-radius: 999px; background: var(--brzoskwinia); font-size: 3.2cqi; color: var(--sliwka-ciemna); }
+.telefon__zajecia--pelne { color: var(--sliwka-szara); }
+.telefon__zajecia--pelne small { background: transparent; box-shadow: inset 0 0 0 0.3cqi var(--sliwka-szara); color: var(--sliwka-szara); }
+.scena--studio .karta-ui { background: #FFF9F5; border-color: rgba(91, 42, 74, 0.16); color: var(--sliwka-ciemna); box-shadow: 0 14px 30px rgba(63, 29, 52, 0.16); }
+.scena--studio .karta-ui--1 { top: 7%; left: -4%; rotate: -3deg; }
+.scena--studio .karta-ui--2 { top: 69%; right: -8%; rotate: 3deg; }
+.scena--studio .karta-ui--3 { bottom: 6%; left: 0; rotate: -2deg; }
 
 /* Jedno uniesienie i powrót po wejściu (2 przebiegi alternate = koniec
    w pozycji wyjściowej), całość do 5 s, potem spokój. Bez pętli bez końca:
@@ -3486,6 +3529,10 @@ html:has(.podglad[open]) { overflow: hidden; }
   .scena--trener .karta-ui--1 { top: auto; bottom: 7%; left: calc(50% - 168px); rotate: -3deg; }
   .scena--dietetyk .karta-ui--3 { top: auto; bottom: 10%; left: calc(50% - 172px); right: auto; width: 178px; rotate: -2deg; }
   .scena__talerz { top: 12%; left: calc(50% - 178px); width: 170px; }
+  .scena--studio .telefon { left: 22px; width: 188px; }
+  .scena--studio .karta-ui--3 { display: none; }
+  .scena--studio .karta-ui--1 { top: auto; bottom: 8%; left: calc(50% - 172px); rotate: -3deg; }
+  .scena__kolo { top: 14%; left: calc(50% - 170px); width: 220px; }
 }
 
 /* ---- Czego potrzebuje strona: punkty z ilustracjami UI ---- */
@@ -3538,13 +3585,13 @@ html:has(.podglad[open]) { overflow: hidden; }
   text-align: left;
 }
 .ui--waska { width: auto; }
-.ui__mono {
+/* zwykły tytuł karty w makiecie (zamiast dawnej etykiety mono wersalikami) */
+.ui__naglowek {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin-bottom: 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
 }
 .ui__tytul {
   display: block;
@@ -3567,7 +3614,6 @@ html:has(.podglad[open]) { overflow: hidden; }
 }
 .ui__chip--on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .ui__chip--skresl { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; background: transparent; }
-.ui__strzalka { font-size: 1.1rem; color: var(--accent-strong); }
 .ui__wiersz {
   display: flex;
   flex-wrap: wrap;
@@ -3789,20 +3835,18 @@ html:has(.podglad[open]) { overflow: hidden; }
   object-position: top;
   transition: transform 0.5s var(--ease);
 }
-.oferta-style__nazwa { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 8px; font-weight: 600; }
-.oferta-style__nazwa span:last-child { color: var(--accent-strong); transition: transform 0.18s var(--ease); }
+.oferta-style__nazwa { display: flex; align-items: center; min-height: 48px; margin-top: 8px; font-weight: 600; }
 .oferta-style a:focus-visible { outline: none; }
 .oferta-style a:focus-visible .przegladarka { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: hover) {
   .oferta-style a:hover .przegladarka { transform: translateY(-4px); box-shadow: var(--shadow); }
   .oferta-style a:hover img { transform: scale(1.03); }
-  .oferta-style a:hover .oferta-style__nazwa span:last-child { transform: translateX(4px); }
 }
 @media (min-width: 700px) {
   .oferta-style { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .przegladarka, .przegladarka img, .oferta-style__nazwa span:last-child { transition: none; }
+  .przegladarka, .przegladarka img { transition: none; }
 }
 
 /* ---- CTA: dwa nachodzące koła, przycisk w części wspólnej ---- */

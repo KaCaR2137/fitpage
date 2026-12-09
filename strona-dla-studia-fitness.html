@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('fitpageSplashShown')) {
+          document.documentElement.classList.add('splash-repeat');
+        } else {
+          sessionStorage.setItem('fitpageSplashShown', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Strona internetowa dla studia fitness, pilatesu i jogi</title>
+  <meta name="description" content="Strona internetowa dla studia fitness, pilatesu, jogi i małej siłowni: grafik z wolnymi miejscami, karnety i zapis online bez telefonu. Od 990 zł netto.">
+  <link rel="canonical" href="https://fitpage.pl/strona-dla-studia-fitness.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
+  <link rel="apple-touch-icon" href="images/favicon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=36">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="FitPage">
+  <meta property="og:title" content="Strona internetowa dla studia fitness, pilatesu i jogi">
+  <meta property="og:description" content="Strona internetowa dla studia fitness, pilatesu, jogi i małej siłowni: grafik z wolnymi miejscami, karnety i zapis online bez telefonu. Od 990 zł netto.">
+  <meta property="og:url" content="https://fitpage.pl/strona-dla-studia-fitness.html">
+  <meta property="og:image" content="https://fitpage.pl/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FitPage: strony internetowe dla studiów fitness, trenerów i dietetyków">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Strona internetowa dla studia fitness, pilatesu i jogi">
+  <meta name="twitter:description" content="Strona internetowa dla studia fitness, pilatesu, jogi i małej siłowni: grafik z wolnymi miejscami, karnety i zapis online bez telefonu. Od 990 zł netto.">
+  <meta name="twitter:image" content="https://fitpage.pl/images/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://fitpage.pl/strona-dla-studia-fitness.html#usluga",
+        "name": "Strona internetowa dla studia fitness",
+        "serviceType": "Projektowanie i budowa stron internetowych",
+        "description": "Strona internetowa dla studia fitness, pilatesu, jogi i małej siłowni: grafik z wolnymi miejscami, karnety i zapis online bez telefonu. Od 990 zł netto.",
+        "url": "https://fitpage.pl/strona-dla-studia-fitness.html",
+        "provider": {
+          "@type": "ProfessionalService",
+          "@id": "https://fitpage.pl/#organization",
+          "name": "FitPage",
+          "url": "https://fitpage.pl/"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Polska"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Studia fitness, pilatesu i jogi oraz małe siłownie"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pakiet Start",
+            "url": "https://fitpage.pl/cennik.html",
+            "priceCurrency": "PLN",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 990,
+              "priceCurrency": "PLN",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pakiet Trener",
+            "url": "https://fitpage.pl/cennik.html",
+            "priceCurrency": "PLN",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 1890,
+              "priceCurrency": "PLN",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pakiet Online",
+            "url": "https://fitpage.pl/cennik.html",
+            "priceCurrency": "PLN",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 2990,
+              "priceCurrency": "PLN",
+              "valueAddedTaxIncluded": false
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Strona główna",
+            "item": "https://fitpage.pl/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Strona internetowa dla studia fitness",
+            "item": "https://fitpage.pl/strona-dla-studia-fitness.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Mam już Fitssey albo Booksy. Po co mi strona?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "System zapisów pokazuje grafik, ale nie opowie, czym Twoje studio różni się od innych, i nie uspokoi kogoś, kto boi się pierwszych zajęć. Strona przyprowadza nowe osoby z Google, a przycisk „Zapisz się” prowadzi do systemu, z którego już korzystasz. Nic nie zmieniasz w sposobie pracy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy na stronie będzie grafik z wolnymi miejscami?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tak. Jeśli masz system zapisów, osadzam jego grafik albo podpinam przycisk prowadzący prosto do niego, więc wolne miejsca są zawsze aktualne. Jeśli nie masz, w pakiecie Trener podpinam zapisy przez kalendarz albo Booksy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Prowadzę małe studio pilatesu albo jogi z jedną salą. Czy to nie za dużo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nie. Dla jednej sali i kilku rodzajów zajęć zwykle wystarczy pakiet Start od 990 zł netto: jedna strona z zajęciami, cenami, opiniami, dojazdem i przyciskiem do zapisów. Podstrony dla zajęć i instruktorów dochodzą w pakiecie Trener."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Prowadzę małą siłownię, nie zajęcia grupowe. Czy to też dla mnie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tak. Na stronie siłowni najważniejsze są godziny otwarcia, karnety, honorowane karty sportowe, wejście próbne i to, jak dojechać. Jeśli w siłowni pracują trenerzy personalni, każdy może mieć krótki opis i kontakt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy mogę sprzedawać karnety przez stronę?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Najprościej sprzedawać je w systemie zapisów, z którego korzystasz, a na stronie dać do niego przycisk. Płatności bezpośrednio na stronie obejmuje pakiet Online od 2990 zł netto. Gdy potrzebujesz czegoś spoza pakietów, wyceniam to przed rozpoczęciem prac."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ile trwa zrobienie strony dla studia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "W pakietach Start i Trener podgląd strony dostajesz w 7 dni od kompletnego briefu, a publikacja następuje do 21 dni. W pakiecie Online podgląd zajmuje 14 dni, a publikacja do 28 dni. Teksty piszę ja na podstawie Twoich odpowiedzi w briefie."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+  <!-- ============================ SPLASH (logo na wejściu) ============================ -->
+  <div class="splash splash--new" aria-hidden="true">
+    <div class="splash__inner">
+      <span class="splash__icon-stack">
+        <picture>
+          <source srcset="images/logo-fitpage-cream.webp" type="image/webp">
+          <img src="images/logo-fitpage-cream.png" alt="" width="56" height="56" class="splash__icon splash__icon--cream">
+        </picture>
+        <picture>
+          <source srcset="images/logo-fitpage.webp" type="image/webp">
+          <img src="images/logo-fitpage.png" alt="" width="56" height="56" class="splash__icon splash__icon--green">
+        </picture>
+      </span>
+      <span class="splash__text-stack">
+        <span class="splash__text splash__text--cream">FitPage</span>
+        <span class="splash__text splash__text--green">FitPage</span>
+      </span>
+    </div>
+  </div>
+  <div class="splash splash--old" aria-hidden="true">
+    <picture>
+      <source srcset="images/logo-fitpage.webp" type="image/webp">
+      <img src="images/logo-fitpage.png" alt="" width="125" height="125" class="splash__logo-old">
+    </picture>
+  </div>
+
+  <!-- ============================ NAV ============================ -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="/" class="nav__logo">
+        <picture>
+          <source srcset="images/logo-fitpage.webp" type="image/webp">
+          <img src="images/logo-fitpage.png" alt="" width="44" height="44" class="nav__logo-img">
+        </picture>
+        <span class="nav__logo-text">FitPage</span>
+      </a>
+
+      <div class="nav__right">
+        <nav id="nav-menu" class="nav__links" aria-label="Nawigacja główna">
+          <a href="/#o-mnie">O mnie</a>
+          <!-- <a href="/#portfolio">Portfolio</a> -->
+          <a href="proces.html">Proces</a>
+          <a href="cennik.html">Cennik</a>
+          <a href="faq.html">FAQ</a>
+          <a href="artykuly.html">Artykuły</a>
+        </nav>
+        <a href="kontakt.html" class="nav__cta">Umów konsultację</a>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Otwórz menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================ NAGŁÓWEK PODSTRONY ============================ -->
+    <section class="hero hero--compact hero--oferta">
+      <div class="hero__inner">
+        <div class="hero__tekst">
+          <h1 class="hero__title reveal">Strona internetowa dla studia fitness</h1>
+          <p class="hero__subtitle reveal">Pilates, joga, stretching albo mała siłownia: nowa osoba znajduje Cię w Google, a decyzję podejmuje na Twojej stronie. Projektuję strony, na których od razu widzi grafik, ceny i to, jak zapisać się na pierwsze zajęcia.</p>
+          <div class="hero__akcje reveal">
+            <a href="kontakt.html" class="btn btn--primary">Umów konsultację</a>
+          </div>
+          <p class="hero__notka reveal">Zaczynasz od krótkiego briefu, ok. 5 minut. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        </div>
+        <!-- Makieta: fikcyjne studio pilatesu w palecie śliwka i brzoskwinia
+             (style.css: .scena--studio), celowo bez zieleni FitPage. -->
+        <div class="scena scena--studio reveal" aria-hidden="true">
+          <div class="scena__plotno">
+            <span class="scena__kolo"></span>
+            <div class="telefon">
+              <div class="telefon__ekran">
+                <p class="telefon__adres">przyklad-studio.fitpage.pl</p>
+                <p class="telefon__pasek"><span>Studio Śliwka, pilates</span><span class="telefon__menu"></span></p>
+                <p class="telefon__haslo">Pilates od zera, w małych grupach.</p>
+                <div class="telefon__grafik">
+                  <p class="telefon__zajecia"><b>wt 18:00</b><span>Pilates od zera</span><small>3 miejsca</small></p>
+                  <p class="telefon__zajecia"><b>śr 9:30</b><span>Zdrowy kręgosłup</span><small>5 miejsc</small></p>
+                  <p class="telefon__zajecia telefon__zajecia--pelne"><b>czw 19:00</b><span>Pilates na piłkach</span><small>komplet</small></p>
+                </div>
+                <span class="telefon__btn">Zapisz się na pierwsze zajęcia</span>
+                <span class="telefon__linie"><i></i><i></i></span>
+              </div>
+            </div>
+            <p class="karta-ui karta-ui--1">Pierwsze zajęcia bez karnetu</p>
+            <p class="karta-ui karta-ui--2">Honorujemy Multisport</p>
+            <p class="karta-ui karta-ui--3 karta-ui--mono">Parking za budynkiem</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CZEGO POTRZEBUJE STRONA ============================ -->
+    <section class="section potrzeby" aria-labelledby="potrzeby-tytul">
+      <div class="container">
+        <div class="potrzeby__glowa">
+          <h2 id="potrzeby-tytul" class="section__title reveal">Czego potrzebuje strona studia fitness</h2>
+          <p class="oferta__dopisek reveal">Co sprawdza nowa osoba przed pierwszą wizytą, opisuję też w artykule <a href="artykuly/strona-dla-studia-fitness.html">Strona internetowa dla studia fitness: czego szuka klient przed pierwszymi zajęciami</a>.</p>
+        </div>
+        <ul class="potrzeby__lista">
+          <li class="potrzeba potrzeba--szeroka reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui">
+                <span class="ui__naglowek">Grafik, ten tydzień</span>
+                <span class="ui__wiersz"><span>wt 18:00 Pilates od zera</span><small>3 wolne miejsca</small></span>
+                <span class="ui__wiersz"><span>śr 9:30 Joga dla początkujących</span><small>5 wolnych miejsc</small></span>
+                <span class="ui__wiersz"><span>czw 19:00 Stretching</span><small>lista rezerwowa</small></span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Grafik zajęć z wolnymi miejscami</h3>
+              <p>Grafik to najczęściej odwiedzane miejsce na stronie studia. Ma otwierać się jednym kliknięciem, być czytelny na telefonie i pokazywać, gdzie są jeszcze wolne miejsca. Jeśli masz system zapisów, osadzam grafik prosto z niego.</p>
+            </div>
+          </li>
+          <li class="potrzeba potrzeba--piasek reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui">
+                <span class="ui__naglowek">Karnety</span>
+                <span class="ui__wiersz"><span>Wejście jednorazowe</span></span>
+                <span class="ui__wiersz"><span>Karnet na 8 wejść</span></span>
+                <span class="ui__wiersz"><span>Karnet bez limitu</span></span>
+                <span class="ui__chipy"><span class="ui__chip ui__chip--on">Multisport</span><span class="ui__chip">Medicover Sport</span></span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Karnety i ceny widoczne od razu</h3>
+              <p>Wejście jednorazowe, karnety i honorowane karty sportowe jako zwykły tekst, a nie PDF czy relacja na Instagramie. Kto zna cenę, przychodzi już zdecydowany.</p>
+            </div>
+          </li>
+          <li class="potrzeba reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <span class="ui__btn">Zapisz się<svg class="ui__kursor" viewBox="0 0 20 24"><path d="M2 2l15 11-6.5 1.2 3.6 7.2-3 1.4-3.5-7.3L2 20z" fill="#202821" stroke="#FFFDF8" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+              <div class="ui ui--waska">
+                <span class="ui__naglowek">Bez dzwonienia</span>
+                <span class="ui__znaczek">miejsce zarezerwowane</span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Zapis online bez telefonu</h3>
+              <p>Jeden przycisk „Zapisz się” prowadzi prosto do grafiku. Nikt nie musi dzwonić w godzinach zajęć ani czekać na odpowiedź w wiadomościach.</p>
+            </div>
+          </li>
+          <li class="potrzeba potrzeba--szeroka potrzeba--odwrocona potrzeba--piasek reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui">
+                <span class="ui__tytul">Pierwszy raz? Zacznij od zajęć dla początkujących.</span>
+                <span class="ui__chipy"><span class="ui__chip ui__chip--on">Co zabrać</span><span class="ui__chip">O której przyjść</span><span class="ui__chip">Poziomy grup</span></span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Pierwsze zajęcia dla nowych osób</h3>
+              <p>Osobna sekcja dla kogoś, kto pierwszy raz przekracza próg: na jakie zajęcia się zapisać, co wziąć ze sobą, o której przyjść i czy można przyjść bez karnetu. To ona najmocniej obniża stres przed pierwszą wizytą.</p>
+            </div>
+          </li>
+          <li class="potrzeba reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui">
+                <span class="ui__tytul">Marta, pilates i zdrowy kręgosłup</span>
+                <span class="ui__chipy"><span class="ui__chip">Pilates</span><span class="ui__chip">Joga</span><span class="ui__chip">Stretching</span></span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Instruktorzy i opinie</h3>
+              <p>Ludzie wybierają studio w dużej mierze przez osoby, które prowadzą zajęcia. Zdjęcie, imię i krótko o stylu prowadzenia, a obok opinie z Twojej wizytówki Google.</p>
+            </div>
+          </li>
+          <li class="potrzeba potrzeba--piasek reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui ui--waska">
+                <span class="ui__pinezka"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 28s9-9.2 9-16a9 9 0 0 0-18 0c0 6.8 9 16 9 16z" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="3.2"/></svg><span><b>Studio, Poznań Łazarz</b><small>wejście od podwórza, 1 piętro</small></span></span>
+                <span class="ui__pole">Parking za budynkiem, tramwaj 100 m</span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Dojazd i parking</h3>
+              <p>Adres, mapa, parking albo przystanek, piętro i wejście, jeśli studio nie jest widoczne z ulicy. Spóźnienie na pierwsze zajęcia, bo nie dało się znaleźć wejścia, to najgorszy możliwy start.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ PAKIET ============================ -->
+    <section class="section oferta-pakiet" aria-labelledby="pakiet-tytul">
+      <div class="container oferta-pakiet__grid">
+        <div class="reveal">
+          <h2 id="pakiet-tytul" class="section__title">Co dostajesz</h2>
+          <p class="oferta-pakiet__nazwa">Pakiet Trener</p>
+          <p class="oferta-pakiet__cena"><span>od</span> 1890&nbsp;zł <span>netto</span></p>
+          <p class="oferta-pakiet__czas">Podgląd w 7 dni od kompletnego briefu, publikacja do 21 dni.</p>
+        </div>
+        <div class="reveal">
+          <ul class="przygotuj__lista">
+            <li>Strona z zajęciami, cennikiem, opiniami i formularzem</li>
+            <li>Podstrony dla rodzajów zajęć i instruktorów</li>
+            <li>Sekcja dla osób, które przychodzą pierwszy raz</li>
+            <li>FAQ dla Twoich klientów</li>
+            <li>Zapisy online przez kalendarz albo Booksy</li>
+            <li>Widoczność w Google w Twoim mieście i Search Console</li>
+            <li>Podpięcie wizytówki Google i wersja na telefon</li>
+          </ul>
+          <p class="oferta-pakiet__inne">Dla jednej sali i kilku rodzajów zajęć wystarczy też pakiet Start od 990&nbsp;zł netto: jedna strona z&nbsp;zajęciami, cenami, opiniami i&nbsp;formularzem, z&nbsp;podglądem w&nbsp;7 dni od kompletnego briefu.</p>
+          <p class="cennik__style"><a href="cennik.html">Zobacz pełny cennik</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROCES (skrót) ============================ -->
+    <section class="section sekcja-ciemna oferta-proces" aria-labelledby="proces-tytul">
+      <div class="container">
+        <h2 id="proces-tytul" class="section__title reveal">Jak powstaje strona studia</h2>
+        <ol class="os">
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">1</span>
+            <div class="etap__tresc">
+              <p class="etap__czas">Na start</p>
+              <h3 class="etap__nazwa"><a href="proces.html#etap-1">Rozmowa i wycena</a></h3>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">2</span>
+            <div class="etap__tresc">
+              <p class="etap__czas">Dzień 0</p>
+              <h3 class="etap__nazwa"><a href="proces.html#etap-2">Zaliczka i brief</a></h3>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">3</span>
+            <div class="etap__tresc">
+              <p class="etap__czas">Do 7 dni (Online: do 14)</p>
+              <h3 class="etap__nazwa"><a href="proces.html#etap-3">Podgląd strony</a></h3>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">4</span>
+            <div class="etap__tresc">
+              <p class="etap__czas">7 dni na uwagi</p>
+              <h3 class="etap__nazwa"><a href="proces.html#etap-4">Jedna runda poprawek</a></h3>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">5</span>
+            <div class="etap__tresc">
+              <p class="etap__czas">Do 21 dni (Online: do 28)</p>
+              <h3 class="etap__nazwa"><a href="proces.html#etap-5">Publikacja</a></h3>
+            </div>
+          </li>
+        </ol>
+        <p class="o-nas__wiecej reveal"><a href="proces.html">Zobacz, co dzieje się na każdym etapie</a></p>
+      </div>
+    </section>
+
+    <!-- ============================ STYLE ============================ -->
+    <section class="section style-pasek" aria-labelledby="style-tytul">
+      <div class="container">
+        <div class="style-pasek__glowa reveal">
+          <h2 id="style-tytul" class="section__title">Style dla studia pilatesu, jogi i małej siłowni</h2>
+          <a href="szablony.html" class="style-pasek__link">Wszystkie style</a>
+        </div>
+        <ul class="oferta-style reveal">
+          <li>
+            <a href="szablony.html#jasny">
+              <span class="przegladarka">
+                <span class="przegladarka__pasek" aria-hidden="true"><i></i><i></i><i></i><span class="przegladarka__adres">fitpage.pl/szablony/jasny</span></span>
+                <picture>
+                  <source type="image/webp" srcset="images/szablony/jasny-400.webp 400w, images/szablony/jasny-800.webp 800w" sizes="(min-width: 1080px) 510px, (min-width: 700px) 46vw, 100vw">
+                  <img src="images/szablony/jasny-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="">
+                </picture>
+              </span>
+              <span class="oferta-style__nazwa">Jasny</span>
+            </a>
+          </li>
+          <li>
+            <a href="szablony.html#naturalny">
+              <span class="przegladarka">
+                <span class="przegladarka__pasek" aria-hidden="true"><i></i><i></i><i></i><span class="przegladarka__adres">fitpage.pl/szablony/naturalny</span></span>
+                <picture>
+                  <source type="image/webp" srcset="images/szablony/naturalny-400.webp 400w, images/szablony/naturalny-800.webp 800w" sizes="(min-width: 1080px) 510px, (min-width: 700px) 46vw, 100vw">
+                  <img src="images/szablony/naturalny-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="">
+                </picture>
+              </span>
+              <span class="oferta-style__nazwa">Naturalny</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section faq" aria-labelledby="faq-tytul">
+      <div class="container">
+        <h2 id="faq-tytul" class="section__title reveal">Pytania właścicieli studiów</h2>
+        <div class="faq__list">
+          <details class="faq__item reveal" name="faq-strona-dla-studia-fitness">
+            <summary>Mam już Fitssey albo Booksy. Po co mi strona?</summary>
+            <p>System zapisów pokazuje grafik, ale nie opowie, czym Twoje studio różni się od innych, i nie uspokoi kogoś, kto boi się pierwszych zajęć. Strona przyprowadza nowe osoby z Google, a przycisk „Zapisz się” prowadzi do systemu, z którego już korzystasz. Nic nie zmieniasz w sposobie pracy.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-studia-fitness">
+            <summary>Czy na stronie będzie grafik z wolnymi miejscami?</summary>
+            <p>Tak. Jeśli masz system zapisów, osadzam jego grafik albo podpinam przycisk prowadzący prosto do niego, więc wolne miejsca są zawsze aktualne. Jeśli nie masz, w pakiecie Trener podpinam zapisy przez kalendarz albo Booksy.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-studia-fitness">
+            <summary>Prowadzę małe studio pilatesu albo jogi z jedną salą. Czy to nie za dużo?</summary>
+            <p>Nie. Dla jednej sali i kilku rodzajów zajęć zwykle wystarczy pakiet Start od 990 zł netto: jedna strona z zajęciami, cenami, opiniami, dojazdem i przyciskiem do zapisów. Podstrony dla zajęć i instruktorów dochodzą w pakiecie Trener.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-studia-fitness">
+            <summary>Prowadzę małą siłownię, nie zajęcia grupowe. Czy to też dla mnie?</summary>
+            <p>Tak. Na stronie siłowni najważniejsze są godziny otwarcia, karnety, honorowane karty sportowe, wejście próbne i to, jak dojechać. Jeśli w siłowni pracują trenerzy personalni, każdy może mieć krótki opis i kontakt.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-studia-fitness">
+            <summary>Czy mogę sprzedawać karnety przez stronę?</summary>
+            <p>Najprościej sprzedawać je w systemie zapisów, z którego korzystasz, a na stronie dać do niego przycisk. Płatności bezpośrednio na stronie obejmuje pakiet Online od 2990 zł netto. Gdy potrzebujesz czegoś spoza pakietów, wyceniam to przed rozpoczęciem prac.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-studia-fitness">
+            <summary>Ile trwa zrobienie strony dla studia?</summary>
+            <p>W pakietach Start i Trener podgląd strony dostajesz w 7 dni od kompletnego briefu, a publikacja następuje do 21 dni. W pakiecie Online podgląd zajmuje 14 dni, a publikacja do 28 dni. Teksty piszę ja na podstawie Twoich odpowiedzi w briefie.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="section cta-closing cta-venn sekcja-ciemna sekcja-ciemna--do-stopki" aria-label="Umów konsultację">
+      <div class="container cta-closing__inner">
+        <h2 class="section__title reveal">Zaczynamy?</h2>
+        <p class="cta-closing__text reveal">Opowiedz mi o swoim studiu i zajęciach. Odpiszę z propozycją zakresu i wyceną, a pierwsza rozmowa jest bezpłatna.</p>
+        <div class="venn reveal">
+          <svg class="venn__svg" viewBox="0 0 640 480" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs><clipPath id="venn-prawe"><circle cx="400" cy="240" r="230"/></clipPath></defs>
+            <circle class="venn__soczewka" cx="240" cy="240" r="230" fill="currentColor" fill-opacity=".1" stroke="none" clip-path="url(#venn-prawe)"/>
+            <g class="venn__kolo venn__kolo--l">
+              <circle cx="240" cy="240" r="230" stroke-width="2" opacity=".9"/>
+              <g transform="translate(90 236) scale(.6)" stroke-width="5.5">
+                <rect x="-84" y="-66" width="168" height="112" rx="9"/>
+                <path d="M-104 58 H104 L93 76 H-93 Z"/>
+                <path d="M-30 -27 L-50 -8 L-30 11"/>
+                <path d="M30 -27 L50 -8 L30 11"/>
+                <path d="M11 -33 L-11 17"/>
+              </g>
+            </g>
+            <g class="venn__kolo venn__kolo--p">
+              <circle cx="400" cy="240" r="230" stroke-width="2" opacity=".9"/>
+              <g transform="translate(550 240) scale(.6)" stroke-width="5.5">
+                <path d="M-52 0 H52"/>
+                <rect x="-70" y="-50" width="18" height="100" rx="5"/>
+                <rect x="-90" y="-36" width="16" height="72" rx="5"/>
+                <path d="M-104 0 H-92"/>
+                <rect x="52" y="-50" width="18" height="100" rx="5"/>
+                <rect x="74" y="-36" width="16" height="72" rx="5"/>
+                <path d="M92 0 H104"/>
+              </g>
+            </g>
+          </svg>
+          <a href="kontakt.html" class="btn venn__btn">Umów konsultację</a>
+        </div>
+        <div class="cta-closing__akcje reveal">
+          <a href="cennik.html" class="btn btn--secondary">Zobacz cennik</a>
+        </div>
+        <p class="cta-closing__podpis">Odpisuję osobiście. Wolisz napisać od razu? <a href="mailto:kontakt@fitpage.pl">kontakt@fitpage.pl</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <nav class="footer__links container" aria-label="Skróty">
+      <a href="/#o-mnie">O mnie</a>
+      <a href="proces.html">Proces</a>
+      <a href="cennik.html">Cennik</a>
+      <a href="strona-dla-trenera-personalnego.html">Strona dla trenera</a>
+      <a href="strona-dla-dietetyka.html">Strona dla dietetyka</a>
+      <a href="faq.html">FAQ</a>
+      <a href="artykuly.html">Artykuły</a>
+      <a href="szablony.html">Przykładowe style</a>
+      <a href="opinie.html">Opinie</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    </nav>
+    <div class="container footer__inner">
+      <span class="footer__logo">FitPage</span>
+      <p>&copy; <span id="year"></span> FitPage: strony internetowe dla trenerów, instruktorów i dietetyków.</p>
+      <p>Poznań, działam w całej Polsce <span class="footer__razem"><span class="footer__kropka" aria-hidden="true"></span><a href="mailto:kontakt@fitpage.pl">kontakt@fitpage.pl</a></span></p>
+      <p><a href="https://www.instagram.com/fitpage.pl/" rel="me">Instagram</a> <a href="https://www.facebook.com/profile.php?id=61595516211350" rel="me">Facebook</a> <a href="https://www.tiktok.com/@fitpage.pl" rel="me">TikTok</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=11"></script>
+</body>
+</html>
