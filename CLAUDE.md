@@ -1,7 +1,9 @@
 # FitPage — strona wizytówka (projekt własny)
 
 Jednostronicowa strona wizytówkowa działalności **FitPage** — tworzenie stron
-internetowych dla trenerów personalnych. Klient = właściciel FitPage.
+internetowych dla całej branży sportowej: trenerzy, instruktorzy (joga, pilates,
+padel, taniec, sztuki walki, bieganie), dietetycy, studia treningowe i małe
+siłownie. Klient = właściciel FitPage.
 
 Uniwersalny standard: skill `strona-wizytowka-trenera`. Ten plik = specyfika
 tego zlecenia.
@@ -155,6 +157,14 @@ wejściu na główną podstrony pokazują lżejszy wariant.
   (nie ma historii klientów, PRODUCT.md), też na `cennik.html`. Lead cennika:
   wybór pakietu nie zobowiązuje + link do FAQ; „lokalne SEO” opisane słowami.
   Na telefonie pasek cennika startuje od Start (wcześniej od Trener).
+- **09.12.2026: pakiet Trener przemianowany na „Pełny”** (strona mówi do całej
+  branży, nie tylko do trenerów). Plakietka „Polecam większości”, przycisk
+  „Wybieram Pełny”, link `kontakt.html?pakiet=Pelny`. `script.js` (v12) mapuje
+  stare `?pakiet=Trener` i `?pakiet=Pełny` na „Pełny”. Teksty ogólne (title,
+  meta, H1, og:image:alt) mówią o trenerach, instruktorach, dietetykach
+  i studiach; strona trenera i artykuły zostają pod trenerów (zmieniona tylko
+  nazwa pakietu). Obrazek `images/og-image.png` nadal ma napis „Strony
+  internetowe dla trenerów personalnych”, do podmiany przez właściciela.
 - Pasek dyscyplin: doszła Dietetyka (9 pozycji, 108 s), pauza na hover/fokus
   i przycisk pauzy (`.trainings__pauza`, aria-pressed), ukryty przy reduced motion.
 - „O mnie”: „Kacper Barczak, Poznań” na górze, akapit o specjalizacjach przed
