@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="FitPage">
@@ -177,26 +177,34 @@
                    maxlength="150" placeholder="np. trener personalny, redukcja wagi">
           </div>
 
-          <!-- ================================================================
-               RODO — klauzula informacyjna, dostosowana do celu tej strony:
-               publikacja imienia i nazwiska + treści opinii na stronie FitPage.
-               TODO przed wysyłką linku klientom: uzupełnić realnymi danymi
-               FitPage (administrator, e-mail kontaktowy), tak jak w kontakt.html.
-               =============================================================== -->
+          <!-- RODO: klauzula informacyjna dla publikacji opinii (09.12.2026).
+               Administrator jak w kontakt.html. Ten formularz idzie tylko do
+               Formspree (bez Resend, który obsługuje wyłącznie brief z
+               kontakt.html), strona stoi na Cloudflare. -->
           <details class="form__rodo">
             <summary>Informacja o przetwarzaniu danych osobowych (RODO)</summary>
             <p>
-              <strong>[Placeholder klauzuli. Do uzupełnienia przed wysyłką linku klientom]</strong>
-              Administratorem danych podanych w formularzu jest [nazwa i dane FitPage].
-              Imię i nazwisko oraz treść opinii, po wyrażeniu zgody poniżej, zostaną
-              opublikowane na stronie FitPage w sekcji „Opinie klientów”, na podstawie
-              art. 6 ust. 1 lit. a RODO (zgoda). Dane będą przechowywane do czasu
-              wycofania zgody lub usunięcia opinii ze strony. Przysługuje Ci prawo
-              dostępu do danych, ich sprostowania, usunięcia (w tym zdjęcia opinii
-              ze strony), ograniczenia przetwarzania oraz wniesienia sprzeciwu, a
-              także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych
-              Osobowych. Podanie danych jest dobrowolne, ale niezbędne do publikacji
-              opinii. Kontakt w sprawie danych: [adres e-mail].
+              Administratorem danych podanych w formularzu jest Kacper Barczak
+              (osoba fizyczna, bez zarejestrowanej działalności gospodarczej).
+              Dane z formularza (imię i nazwisko, ocena, treść opinii i specjalizacja)
+              przetwarzam, żeby opublikować Twoją opinię na stronie FitPage w sekcji
+              „Opinie”, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO).
+              Publikuję imię, pierwszą literę nazwiska, specjalizację, ocenę i treść
+              opinii. Pełnego nazwiska nie publikuję.
+              Odbiorcami danych są dostawcy usług, z których korzystam: Formspree, Inc.
+              (obsługa wysyłki formularza) i Cloudflare, Inc. (hosting strony). Obie firmy
+              mają siedzibę w Stanach Zjednoczonych, więc dane mogą być przekazywane poza
+              Europejski Obszar Gospodarczy. Podstawą tego przekazania są standardowe
+              klauzule umowne zatwierdzone przez Komisję Europejską.
+              Opublikowaną opinię przechowuję do czasu wycofania zgody, a dane z formularza,
+              który nie został opublikowany, przez 12 miesięcy od jego wysłania.
+              Zgodę możesz wycofać w każdej chwili, pisząc na kontakt@fitpage.pl. Wycofanie
+              zgody nie wpływa na zgodność z prawem publikacji przed jej wycofaniem.
+              Przysługuje Ci prawo dostępu do danych, ich sprostowania, usunięcia,
+              ograniczenia przetwarzania i przenoszenia, a także prawo wniesienia skargi
+              do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne,
+              ale niezbędne do publikacji opinii. Kontakt w sprawie danych:
+              kontakt@fitpage.pl.
             </p>
           </details>
 
@@ -206,7 +214,7 @@
             <label class="form__consent">
               <input type="checkbox" id="zgoda-publikacja" name="zgoda_publikacja" required aria-describedby="zgoda-publikacja-error">
               <span class="form__consent-box" aria-hidden="true"></span>
-              <span class="form__consent-text">Wyrażam zgodę na opublikowanie mojego imienia i nazwiska wraz z treścią opinii na stronie internetowej FitPage. <span class="req">*</span></span>
+              <span class="form__consent-text">Wyrażam zgodę na opublikowanie mojego imienia, pierwszej litery nazwiska, specjalizacji i oceny wraz z treścią opinii na stronie internetowej FitPage. <span class="req">*</span></span>
             </label>
             <small class="form__error" id="zgoda-publikacja-error" aria-live="polite"></small>
 
