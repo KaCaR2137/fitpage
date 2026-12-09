@@ -163,8 +163,11 @@ wejściu na główną podstrony pokazują lżejszy wariant.
   stare `?pakiet=Trener` i `?pakiet=Pełny` na „Pełny”. Teksty ogólne (title,
   meta, H1, og:image:alt) mówią o trenerach, instruktorach, dietetykach
   i studiach; strona trenera i artykuły zostają pod trenerów (zmieniona tylko
-  nazwa pakietu). Obrazek `images/og-image.png` nadal ma napis „Strony
-  internetowe dla trenerów personalnych”, do podmiany przez właściciela.
+  nazwa pakietu).
+- **Od 09.12.2026 obowiązuje `images/og-image-v2.png`** (napis „Strony
+  internetowe dla trenerów, instruktorów, dietetyków i studiów”) w og:image,
+  twitter:image i JSON-LD na wszystkich stronach. Stary `images/og-image.png`
+  zostaje w repo, ale nic go nie używa.
 - Pasek dyscyplin: doszła Dietetyka (9 pozycji, 108 s), pauza na hover/fokus
   i przycisk pauzy (`.trainings__pauza`, aria-pressed), ukryty przy reduced motion.
 - „O mnie”: „Kacper Barczak, Poznań” na górze, akapit o specjalizacjach przed
