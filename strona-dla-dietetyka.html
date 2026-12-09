@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=39">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="FitPage">
@@ -361,36 +361,36 @@
           <li class="etap reveal">
             <span class="etap__nr" aria-hidden="true">1</span>
             <div class="etap__tresc">
-              <p class="etap__czas">Na start</p>
               <h3 class="etap__nazwa"><a href="proces.html#etap-1">Rozmowa i wycena</a></h3>
+              <p class="etap__czas">Na start</p>
             </div>
           </li>
           <li class="etap reveal">
             <span class="etap__nr" aria-hidden="true">2</span>
             <div class="etap__tresc">
-              <p class="etap__czas">Dzień 0</p>
               <h3 class="etap__nazwa"><a href="proces.html#etap-2">Zaliczka i brief</a></h3>
+              <p class="etap__czas">Dzień 0</p>
             </div>
           </li>
           <li class="etap reveal">
             <span class="etap__nr" aria-hidden="true">3</span>
             <div class="etap__tresc">
-              <p class="etap__czas">Do 7 dni (Online: do 14)</p>
               <h3 class="etap__nazwa"><a href="proces.html#etap-3">Podgląd strony</a></h3>
+              <p class="etap__czas">Do 7 dni (Online: do 14)</p>
             </div>
           </li>
           <li class="etap reveal">
             <span class="etap__nr" aria-hidden="true">4</span>
             <div class="etap__tresc">
-              <p class="etap__czas">7 dni na uwagi</p>
               <h3 class="etap__nazwa"><a href="proces.html#etap-4">Jedna runda poprawek</a></h3>
+              <p class="etap__czas">7 dni na uwagi</p>
             </div>
           </li>
           <li class="etap reveal">
             <span class="etap__nr" aria-hidden="true">5</span>
             <div class="etap__tresc">
-              <p class="etap__czas">Do 21 dni (Online: do 28)</p>
               <h3 class="etap__nazwa"><a href="proces.html#etap-5">Publikacja</a></h3>
+              <p class="etap__czas">Do 21 dni (Online: do 28)</p>
             </div>
           </li>
         </ol>
@@ -504,24 +504,41 @@
 
   <!-- ============================ FOOTER ============================ -->
   <footer class="footer">
-    <nav class="footer__links container" aria-label="Skróty">
-      <a href="/#o-mnie">O mnie</a>
-      <a href="proces.html">Proces</a>
-      <a href="cennik.html">Cennik</a>
-      <a href="strona-dla-trenera-personalnego.html">Strona dla trenera</a>
-      <a href="strona-dla-dietetyka.html">Strona dla dietetyka</a>
-      <a href="faq.html">FAQ</a>
-      <a href="artykuly.html">Artykuły</a>
-      <a href="szablony.html">Przykładowe style</a>
-      <a href="opinie.html">Opinie</a>
-      <a href="kontakt.html">Kontakt</a>
+    <div class="container footer__kolumny">
+      <nav class="footer__kolumna" aria-labelledby="stopka-oferta">
+        <h2 id="stopka-oferta" class="footer__tytul">Oferta</h2>
+        <ul class="footer__lista">
+          <li><a href="strona-dla-trenera-personalnego.html">Strona dla trenera personalnego</a></li>
+          <li><a href="strona-dla-dietetyka.html">Strona dla dietetyka</a></li>
+          <li><a href="strona-dla-studia-fitness.html">Strona dla studia fitness</a></li>
+          <li><a href="cennik.html">Cennik</a></li>
+          <li><a href="szablony.html">Przykładowe style</a></li>
+          <li><a href="opinie.html">Opinie klientów</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__kolumna" aria-labelledby="stopka-poradniki">
+        <h2 id="stopka-poradniki" class="footer__tytul">Poradniki</h2>
+        <ul class="footer__lista">
+          <li><a href="artykuly/instagram-czy-strona.html">Instagram czy strona internetowa?</a></li>
+          <li><a href="artykuly/o-mnie-trener-personalny.html">Co napisać w „O mnie”</a></li>
+          <li><a href="artykuly/wizytowka-google-trener-personalny.html">Wizytówka Google dla trenera</a></li>
+          <li><a href="artykuly/pierwszy-ekran-strony-trenera.html">Pierwszy ekran strony trenera</a></li>
+          <li><a href="artykuly.html">Wszystkie artykuły</a></li>
+        </ul>
+      </nav>
+      <div class="footer__kolumna footer__kolumna--kontakt">
+        <h2 class="footer__tytul">Kontakt</h2>
+        <ul class="footer__lista">
+          <li><a href="mailto:kontakt@fitpage.pl">kontakt@fitpage.pl</a></li>
+          <li><a href="tel:+48535721592">535 721 592</a></li>
+          <li class="footer__tekst">Poznań, działam zdalnie w całej Polsce</li>
+          <li class="footer__social"><a href="https://www.instagram.com/fitpage.pl/" rel="me">Instagram</a><a href="https://www.facebook.com/profile.php?id=61595516211350" rel="me">Facebook</a><a href="https://www.tiktok.com/@fitpage.pl" rel="me">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__dol">
+      <p><span class="footer__logo">FitPage</span> &copy; <span id="year"></span></p>
       <a href="polityka-prywatnosci.html">Polityka prywatności</a>
-    </nav>
-    <div class="container footer__inner">
-      <span class="footer__logo">FitPage</span>
-      <p>&copy; <span id="year"></span> FitPage: strony internetowe dla trenerów, instruktorów i dietetyków.</p>
-      <p>Poznań, działam w całej Polsce <span class="footer__razem"><span class="footer__kropka" aria-hidden="true"></span><a href="mailto:kontakt@fitpage.pl">kontakt@fitpage.pl</a></span></p>
-      <p><a href="https://www.instagram.com/fitpage.pl/" rel="me">Instagram</a> <a href="https://www.facebook.com/profile.php?id=61595516211350" rel="me">Facebook</a> <a href="https://www.tiktok.com/@fitpage.pl" rel="me">TikTok</a></p>
     </div>
   </footer>
 

@@ -1355,7 +1355,7 @@ p.hero__title {
 
 /* "Zobacz też" — link do jednego powiązanego artykułu, przed CTA.
    Hairline border u góry jako jedyny separator (bez panelu/tła, zgodnie z
-   Flat Canvas Rule) — ten sam wzorzec co linia nad .footer__links. */
+   Flat Canvas Rule) — ten sam wzorzec co linia nad dolnym paskiem stopki. */
 .artykul__related {
   margin-top: 32px;
   padding-top: 20px;
@@ -2650,69 +2650,60 @@ p.hero__title {
    zieleń, nie sam akcent — akcent ma zostawać rzadki, nie zalewać dużej
    powierzchni). Linki na stopce dostają jasny --on-accent, bo
    --accent-strong (średnia zieleń) na tak ciemnym tle traci kontrast. */
+/* Trzy kolumny (09.12.2026): Oferta, Poradniki, Kontakt. Na telefonie
+   jedna pod drugą. Bez kropek i strzałek: same linki pod nagłówkiem
+   kolumny. Na dole logo z rokiem i polityka prywatności. */
 .footer {
-  padding: 32px 0;
+  padding: 48px 0 20px;
   font-size: var(--fs-sm);
   color: rgba(251, 248, 240, 0.72);
   background: var(--pine);
   border-top: 1px solid rgba(251, 248, 240, 0.10);
 }
-.footer__inner {
-  display: flex;
-  flex-direction: column;
+/* telefon: Oferta i Poradniki obok siebie, Kontakt pod nimi na całą szerokość */
+.footer__kolumny { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+.footer__kolumna--kontakt { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .footer__kolumny { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .footer__kolumna--kontakt { grid-column: auto; }
+}
+.footer__tytul {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-title);
+  line-height: 1.3;
+  color: var(--on-accent);
+}
+.footer__lista { list-style: none; margin: 0; padding: 0; }
+/* cel dotyku 44px */
+.footer__lista a,
+.footer__dol a {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-.footer__logo { font-weight: 800; letter-spacing: -0.03em; color: var(--on-accent); }
-.footer p { margin: 0; }
-.footer__razem { white-space: nowrap; }
-@media (max-width: 899px) {
-  .footer__razem { display: block; }
-  .footer__kropka { display: none; }
-}
-@media (min-width: 900px) {
-  .footer__inner { flex-direction: row; justify-content: space-between; text-align: left; }
-  .footer__inner p:not(:first-of-type) { white-space: nowrap; }
-}
-/* linki w wierszach stopki: większy obszar dotyku */
-.footer p a { display: inline-block; padding: 8px 0; }
-/* bez kropek między linkami: sam odstęp */
-.footer p a + a { margin-left: 16px; }
-@media (min-width: 900px) {
-  .footer__kropka { display: inline-block; width: 12px; }
-  .footer__inner p:last-of-type { margin-left: 28px; }
-}
-
-/* rząd skrótów (O nas / Proces / FAQ / Kontakt) — na samym dole strony */
-.footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 24px;
-  margin: 0 auto 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(251, 248, 240, 0.14);
-  font-weight: 600;
-}
-.footer__links a {
-  display: inline-block;
-  padding: 9px 0; /* cel dotyku ~44px wysokości */
+  min-height: 44px;
+  padding-block: 6px; /* dłuższa nazwa w wąskiej kolumnie łamie się na 2 linie */
+  line-height: 1.35;
   color: var(--on-accent);
   text-decoration: none;
-  transition: transform 0.18s var(--ease);
 }
-/* Bez box-shadow tutaj (inaczej niż pozostałe linki-przyciski) — tło
-   stopki jest już prawie czarne (Pine Black, #16211B), więc ten sam
-   zazieleniony token --shadow po prostu zlewa się z tłem i nic by nie
-   było widać. Uniesienie translateY + podkreślenie na hover/focus
-   wystarcza jako reakcja, bez wymyślania nowego, jaśniejszego cienia
-   tylko dla tego jednego, ciemnego kontekstu. */
-.footer__links a:hover,
-.footer__links a:focus-visible {
-  text-decoration: underline;
-  transform: translateY(-2px);
+.footer__lista a:hover,
+.footer__lista a:focus-visible,
+.footer__dol a:hover,
+.footer__dol a:focus-visible { text-decoration: underline; }
+.footer__tekst { padding: 12px 0; line-height: 1.5; }
+.footer__social { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.footer__dol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(251, 248, 240, 0.14);
 }
+.footer__dol p { margin: 0; }
+.footer__logo { font-weight: 800; letter-spacing: -0.03em; color: var(--on-accent); }
 
 /* ===================================================================
    ANIMACJE PRZY SCROLLU — scaffolding pod przyszłą rozbudowę
@@ -3023,14 +3014,11 @@ p.hero__title {
 
   /* 8. cele dotyku min. 44px */
   .brief__back a,
-  .o-nas__wiecej a,
-  .footer__links a,
-  .footer p a {
+  .o-nas__wiecej a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
-  .footer p a { padding-block: 0; }
 
 }
 
