@@ -2690,7 +2690,6 @@ p.hero__title {
 .footer__lista a:focus-visible,
 .footer__dol a:hover,
 .footer__dol a:focus-visible { text-decoration: underline; }
-.footer__tekst { padding: 12px 0; line-height: 1.5; }
 .footer__social { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .footer__dol {
   display: flex;
@@ -2704,6 +2703,16 @@ p.hero__title {
 }
 .footer__dol p { margin: 0; }
 .footer__logo { font-weight: 800; letter-spacing: -0.03em; color: var(--on-accent); }
+/* telefon (poniżej 600px): cała stopka wyśrodkowana, desktop bez zmian */
+@media (max-width: 599px) {
+  .footer__kolumny,
+  .footer__dol { text-align: center; }
+  .footer__lista a,
+  .footer__dol a { justify-content: center; }
+  .footer__social,
+  .footer__dol { justify-content: center; }
+  .footer__dol { flex-direction: column; }
+}
 
 /* ===================================================================
    ANIMACJE PRZY SCROLLU — scaffolding pod przyszłą rozbudowę
