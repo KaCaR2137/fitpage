@@ -656,12 +656,17 @@ summary:focus-visible {
   padding: 96px 20px 48px;
 }
 .hero__inner { max-width: 760px; margin-inline: auto; }
-.hero__makieta { max-width: 240px; margin: 40px auto 0; }
+/* hero-telefony: cień jest już w obrazku, więc bez filter: drop-shadow */
+.hero__makieta { max-width: 400px; margin: 40px auto 0; }
 .hero__makieta img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 22px 30px rgba(31, 45, 36, 0.18));
+  filter: none;
+  /* cień w pliku dochodzi do dolnej krawędzi (alfa 33), więc ostatnie 4%
+     wygaszamy, żeby nie było widać linii ucięcia */
+  -webkit-mask-image: linear-gradient(to bottom, #000 96%, transparent);
+  mask-image: linear-gradient(to bottom, #000 96%, transparent);
 }
 .hero__notka { margin: 16px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
 .hero__nadtytul {
@@ -2847,7 +2852,7 @@ p.hero__title {
     text-align: left;
   }
   .hero--podzielony .hero__akcje { justify-content: flex-start; }
-  .hero--podzielony .hero__makieta { max-width: 300px; margin: 0; justify-self: center; }
+  .hero--podzielony .hero__makieta { max-width: 460px; width: 100%; margin: 0; justify-self: center; }
   .proces-pasek { grid-template-columns: repeat(5, 1fr); }
   .proces-pasek::before { left: 13px; right: calc((100% - 64px) / 5 - 13px); top: 13px; bottom: auto; width: auto; height: 1px; }
   .proces-pasek li {
@@ -2887,7 +2892,7 @@ p.hero__title {
   .section { padding: 12px 0; }
   .section > .container { padding-top: 16px; padding-bottom: 16px; }
   .hero { padding: 48px 20px 32px; }
-  .hero__makieta { max-width: 190px; margin-top: 28px; }
+  .hero__makieta { max-width: 320px; margin-top: 28px; }
   .proces-pasek__tytul { margin-top: 32px; }
 
   /* 9. hero: dwa przyciski na pełną szerokość, jeden pod drugim */
@@ -3869,4 +3874,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   .btn.venn__btn { padding: 12px 18px; font-size: var(--fs-sm); }
 }
 
-
+/* hero-telefony na najmniejszych ekranach */
+@media (max-width: 380px) {
+  .hero__makieta { max-width: 280px; }
+}

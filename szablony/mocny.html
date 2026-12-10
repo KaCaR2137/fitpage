@@ -128,8 +128,6 @@
       text-decoration: none;
       border: 0;
     }
-    .btn svg { transition: transform 0.2s ease; }
-    .btn:hover svg { transform: translateX(4px); }
     .btn--ciemny { background: var(--bg); color: var(--accent); }
 
     /* Hero */
@@ -220,7 +218,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .karta::before, .btn svg { transition: none; }
+      .karta::before { transition: none; }
     }
   </style>
 </head>
@@ -261,9 +259,7 @@
         </div>
         <div class="hero__dol">
           <p class="hero__podtytul"><strong>Trening, w którym liczy się postęp.</strong> Jasny plan, konkretne liczby i ktoś, kto pilnuje, żebyś nie stał w miejscu.</p>
-          <a href="#" class="btn">Zacznij teraz
-            <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </a>
+          <a href="#" class="btn">Zacznij teraz</a>
         </div>
       </div>
     </section>
@@ -302,9 +298,7 @@
         <h2 id="cta-tytul">Zacznij w poniedziałek.</h2>
         <div class="cta__akcja">
           <p>Pierwsza rozmowa nic nie kosztuje. Wybierasz termin, resztę ustalimy na miejscu.</p>
-          <a href="#" class="btn btn--ciemny">Umów rozmowę
-            <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </a>
+          <a href="#" class="btn btn--ciemny">Umów rozmowę</a>
         </div>
       </div>
     </section>

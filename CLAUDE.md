@@ -1118,3 +1118,12 @@ czytania. Lista kontrolna `.lista-kontrolna`, „Zobacz też”: wizytówka Goog
 strona dla studia fitness, pierwszy ekran. CTA „Zobacz, jak wygląda
 współpraca” z akapitem o pakiecie Pełny. Lead z front matter użyty w llms.txt
 (karty nie mają już leadu).
+
+**Hero z trzema telefonami (10.12.2026).** `.hero__makieta` na index.html
+pokazuje `images/hero-telefony.webp`/`.png` (1120x1068, przezroczyste tło,
+cień w pliku, więc bez `drop-shadow`; dolne 4% wygaszone `mask-image`, bo cień
+dochodzi do krawędzi). Szerokość: 460px od 900px, 400px tablet, 320px do
+768px, 280px do 380px. `mockup1.png`/`.webp` zostają w repo i w allowliście.
+Szablony: bez strzałek w przyciskach (mocny, minimalny), w dynamicznym karty
+bez lewej krawędzi (wyróżniona tylko tłem). Miniatury mocny/minimalny
+odświeżone (zrzut 1440x900 bez plakietki, 800/400 JPG + WebP). `style.css?v=41`.
