@@ -242,19 +242,6 @@
     zaznacz();
   }
 
-  /* ---------------------- 5c. Pasek dyscyplin: pauza ---------------------- */
-  var pasekDyscyplin = document.querySelector('.trainings');
-  var pauza = pasekDyscyplin ? pasekDyscyplin.querySelector('.trainings__pauza') : null;
-  if (pauza && !reduceMotion) {
-    var etykieta = pauza.querySelector('.visually-hidden');
-    pauza.hidden = false;
-    pauza.addEventListener('click', function () {
-      var stop = pasekDyscyplin.classList.toggle('trainings--stop');
-      pauza.setAttribute('aria-pressed', String(stop));
-      etykieta.textContent = stop ? 'Wznów przewijanie paska' : 'Zatrzymaj przewijanie paska';
-    });
-  }
-
   /* Pasek artykułów (strona główna): przewijany kontener (overflow-x).
      Palec, kółko i gładzik przewijają go natywnie, myszkę obsługuje
      przeciąganie niżej. Ruch: co klatkę scrollLeft += TEMPO px/s; pozycję

@@ -742,30 +742,7 @@ p.hero__title {
   overflow: hidden;
   padding: 28px 0;
 }
-.trainings:hover .trainings__track,
-.trainings:focus-within .trainings__track,
-.trainings--stop .trainings__track { animation-play-state: paused; }
-.trainings__pauza {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  z-index: 1;
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--canvas);
-  color: var(--text);
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-.trainings__pauza:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
-.trainings__ikona-start,
-.trainings--stop .trainings__ikona-pauza { display: none; }
-.trainings--stop .trainings__ikona-start { display: block; }
+/* pasek kręci się bez przerwy: bez pauzy na hover/fokus i bez przycisku */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -823,7 +800,6 @@ p.hero__title {
   /* Pasek stoi: bez animacji, bez kopii do pętli i bez powtórzeń, tylko
      8 dyscyplin raz, zawijanych i wyśrodkowanych na każdej szerokości. */
   .trainings__track { animation: none; width: auto; justify-content: center; }
-  .trainings__pauza { display: none; }
   .trainings__list { flex-wrap: wrap; justify-content: center; row-gap: 14px; }
   .trainings__list[aria-hidden="true"],
   .trainings__item[aria-hidden="true"] { display: none; }

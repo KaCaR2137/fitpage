@@ -1127,3 +1127,8 @@ dochodzi do krawędzi). Szerokość: 460px od 900px, 400px tablet, 320px do
 Szablony: bez strzałek w przyciskach (mocny, minimalny), w dynamicznym karty
 bez lewej krawędzi (wyróżniona tylko tłem). Miniatury mocny/minimalny
 odświeżone (zrzut 1440x900 bez plakietki, 800/400 JPG + WebP). `style.css?v=41`.
+
+**Pasek dyscyplin bez pauzy (11.12.2026).** Na prośbę właściciela pasek pod
+hero kręci się bez przerwy: usunięty przycisk pauzy (HTML, CSS, script.js 5c)
+i pauza na hover/fokus. Przy prefers-reduced-motion pasek nadal stoi
+(statyczna lista). `style.css?v=42`, `script.js?v=13`.
