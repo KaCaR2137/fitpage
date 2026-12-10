@@ -20,6 +20,7 @@ Kontakt: kontakt@fitpage.pl
 
 ## Artykuły
 
+- [Czy ChatGPT poleci Twoje studio? Jak trafić do odpowiedzi AI](https://fitpage.pl/artykuly/czy-chatgpt-poleci-twoje-studio.html): skąd ChatGPT, Gemini i Tryb AI w Google biorą polecenia studiów, trenerów i instruktorów, co zrobić, żeby pojawić się w odpowiedzi, i lista do sprawdzenia.
 - [RODO na stronie trenera personalnego: co musisz mieć](https://fitpage.pl/artykuly/rodo-na-stronie-trenera.html): polityka prywatności, formularz, zgody, zdjęcia podopiecznych i dane o zdrowiu, z listą kontrolną bez prawniczego żargonu.
 - [Pierwszy ekran strony trenera: co klient musi zobaczyć w 3 sekundy](https://fitpage.pl/artykuly/pierwszy-ekran-strony-trenera.html): co musi być widoczne na telefonie od razu po wejściu i jak to przetestować w 2 minuty.
 - [Co napisać w „O mnie” na stronie trenera personalnego?](https://fitpage.pl/artykuly/o-mnie-trener-personalny.html): z czego złożyć sekcję „O mnie”, przykład przed i po, szablon do wypełnienia i najczęstsze błędy.

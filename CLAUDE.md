@@ -1107,3 +1107,14 @@ co zgody w formularzu, nic się nie zapisuje. Na głównej wypadła karta
 - [ ] Portfolio — opisy realizacji, ewentualnie miniatury (`object-fit: cover` + tło fallback)
 - [ ] Test na 375px, test w incognito (obie strony)
 - [ ] Wszystkie `<img>` mają `alt` (gdy dojdą zdjęcia)
+
+**Artykuł `czy-chatgpt-poleci-twoje-studio` (10.12.2026).** Ze szkicu
+`artykul-czy-chatgpt-poleci-twoje-studio-DRAFT.md` (front matter: plik, title,
+description, h1, lead, data). Tło nagłówka z
+`artykul-czy-chatgpt-poleci-twoje-studio-hero.jpg` (już rozmyte): hero 1600x900
+JPEG + WebP, scrim 0.65 daje min. 4.88:1. OG 1200x630 i kwadratowa okładka
+karty wycięte z tego samego zdjęcia. Tagi Strona + AI (nowy tag), 4 min
+czytania. Lista kontrolna `.lista-kontrolna`, „Zobacz też”: wizytówka Google,
+strona dla studia fitness, pierwszy ekran. CTA „Zobacz, jak wygląda
+współpraca” z akapitem o pakiecie Pełny. Lead z front matter użyty w llms.txt
+(karty nie mają już leadu).
