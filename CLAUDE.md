@@ -1120,7 +1120,7 @@ współpraca” z akapitem o pakiecie Pełny. Lead z front matter użyty w llms.
 (karty nie mają już leadu).
 
 **Hero z trzema telefonami (10.12.2026).** `.hero__makieta` na index.html
-pokazuje `images/hero-telefony.webp`/`.png` (1120x1068, przezroczyste tło,
+pokazuje `images/hero-telefony.webp`/`.png` (1280x1171 od 14.12.2026, telefony już nieucięte; przezroczyste tło,
 cień w pliku, więc bez `drop-shadow`; dolne 4% wygaszone `mask-image`, bo cień
 dochodzi do krawędzi). Szerokość: 460px od 900px, 400px tablet, 320px do
 768px, 280px do 380px. `mockup1.png`/`.webp` zostają w repo i w allowliście.
@@ -1132,3 +1132,12 @@ odświeżone (zrzut 1440x900 bez plakietki, 800/400 JPG + WebP). `style.css?v=41
 hero kręci się bez przerwy: usunięty przycisk pauzy (HTML, CSS, script.js 5c)
 i pauza na hover/fokus. Przy prefers-reduced-motion pasek nadal stoi
 (statyczna lista). `style.css?v=42`, `script.js?v=13`.
+
+**Artykuł `strona-dla-instruktora-padla` (15.12.2026).** Ze szkicu
+`artykul-strona-dla-instruktora-padla-DRAFT.md`. Tło nagłówka z
+`artykul-strona-dla-instruktora-padla-hero.jpg` (już rozmyte, 1600x900):
+hero JPEG + WebP, scrim 0.65 daje min. 5.55:1 (najjaśniejszy piksel). OG
+1200x630 i kwadratowa okładka karty wycięte z tego samego zdjęcia. Tagi
+Strona + Padel i tenis (nowy tag), 3 min czytania. Lista kontrolna,
+„Zobacz też”: czy ChatGPT, wizytówka Google, pierwszy ekran. Lead z front
+matter użyty w llms.txt. Bez zmian w CSS (`style.css?v=42`).
