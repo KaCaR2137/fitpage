@@ -898,6 +898,15 @@
         ],
         "createdAt": "2026-11-30T12:58:02.046Z",
         "reason": "measured 30.11.2026: .faq__list is an open hairline list; first question text sits 24px below the line and 16px from the left edge (DESIGN.md lg/md); same component already excepted in strona-czy-booksy, strona-dla-dietetyka, strona-dla-studia-fitness"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "strona-dla-studia-fitness.html"
+        ],
+        "createdAt": "2026-12-15T14:39:17.707Z",
+        "reason": "fałszywy alarm, zmierzone 15.12.2026 przy 390px: .faq__list to hairline listy, pytania mają 20px paddingu (jak strona trenera i dietetyka); .ui__wiersz to wiersze makiety grafiku Studio Śliwka (aria-hidden) z 8px góra/dół i przerywanym separatorem; sekcje .oferta-proces i .cta-venn trzymają tekst 21 i 29px od krawędzi przez .container"
       }
     ]
   }
