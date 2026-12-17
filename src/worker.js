@@ -367,14 +367,13 @@ async function listaLimitGodzinowy(request) {
 
 // Potwierdzenie zapisu na listę. Jak buildEmailText/buildEmailHtml: stały
 // szablon, jedyna zmienna od użytkownika to imię (escapowane w HTML). Bez
-// linków w treści, jedyny link to fitpage.pl w stopce.
+// linków w treści, jedyny link to przycisk „FitPage” w stopce (fitpage.pl).
 function buildListaEmailText(imie) {
   return 'Cześć ' + imie + ',\n\n'
     + 'dzięki za zapis. Napiszę, kiedy pakiet szablonów Canva będzie gotowy (planuję styczeń 2027). '
     + 'Jako osoba z listy dostaniesz go za 139 zł zamiast 199 zł.\n\n'
     + 'Jeśli zmienisz zdanie, odpisz na tego maila, a usunę Cię z listy.\n\n'
-    + 'Kacper, FitPage\n\n'
-    + '--\nFitPage: strony internetowe dla trenerów personalnych\nfitpage.pl';
+    + 'Kacper, FitPage';
 }
 
 function buildListaEmailHtml(imie) {
@@ -398,8 +397,7 @@ function buildListaEmailHtml(imie) {
           </tr>
           <tr>
             <td style="background-color:#16211B;border-radius:0 0 14px 14px;padding:20px 32px;text-align:center;">
-              <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#FBF8F0;">FitPage</p>
-              <p style="margin:0;font-size:12px;line-height:1.5;color:rgba(251,248,240,0.72);">Strony internetowe dla trenerów personalnych<br><a href="https://fitpage.pl" style="color:#FBF8F0;text-decoration:underline;">fitpage.pl</a></p>
+              <a href="https://fitpage.pl" style="display:inline-block;padding:10px 22px;border:1px solid rgba(251,248,240,0.5);border-radius:8px;font-size:14px;font-weight:700;line-height:1.2;color:#FBF8F0;text-decoration:none;">FitPage</a>
             </td>
           </tr>
         </table>
@@ -487,8 +485,7 @@ function buildEmailText(imie) {
     + 'Dziękujemy za zgłoszenie przez formularz kontaktowy na fitpage.pl. '
     + 'Odezwę się w ciągu 24 godzin roboczych z propozycją zakresu i wyceną.\n\n'
     + 'Pozdrawiam,\n'
-    + 'Kacper, FitPage\n\n'
-    + 'FitPage: strony internetowe dla trenerów personalnych';
+    + 'Kacper, FitPage';
 }
 
 // Wygląd świadomie odwzorowuje realną paletę strony (DESIGN.md): kremowy
@@ -523,8 +520,7 @@ function buildEmailHtml(imie) {
           </tr>
           <tr>
             <td style="background-color:#16211B;border-radius:0 0 14px 14px;padding:20px 32px;text-align:center;">
-              <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#FBF8F0;">FitPage</p>
-              <p style="margin:0;font-size:12px;line-height:1.5;color:rgba(251,248,240,0.72);">Strony internetowe dla trenerów personalnych</p>
+              <a href="https://fitpage.pl" style="display:inline-block;padding:10px 22px;border:1px solid rgba(251,248,240,0.5);border-radius:8px;font-size:14px;font-weight:700;line-height:1.2;color:#FBF8F0;text-decoration:none;">FitPage</a>
             </td>
           </tr>
         </table>
