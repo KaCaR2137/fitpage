@@ -1182,4 +1182,8 @@ Imię (lista i formularz kontaktowy, 17.12.2026): `isValidImie` w workerze,
 max 40 znaków, bez „http”, „www”, „@”, „<”, „>” (bez względu na wielkość
 liter), inaczej 400 `invalid_fields`; ten sam warunek jako `pattern` +
 `maxlength="40"` w `kontakt.html` i `produkty.html`, komunikaty w
-`fieldErrorMessage` (script.js). `style.css?v=44`, `script.js?v=15`.
+`fieldErrorMessage` (script.js). Opcjonalne checkboxy „Co jeszcze by Ci się
+przydało?” (`name="przydatne"`, krótkie wartości bez przecinków, bo script.js
+łączy wybory po „, ”); worker filtruje je przez `LISTA_PRZYDATNE` i wpisuje
+pełne opisy do maila „Lista: pakiet Canva”, potwierdzenie bez zmian.
+`style.css?v=44`, `script.js?v=15`.

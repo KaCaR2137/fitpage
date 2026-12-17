@@ -227,6 +227,16 @@ async function handlePotwierdzKontakt(request, env) {
 const LISTA_ZGODA_TRESC = 'Wyrażam zgodę na otrzymanie na podany adres e-maila o premierze pakietu szablonów Canva i zniżce dla osób z listy.';
 const LISTA_ZAJECIA = ['Trener personalny', 'Instruktor', 'Dietetyk', 'Studio lub siłownia', 'Inne'];
 const LISTA_STYLE = ['Atlas', 'Puls', 'Lumi', 'Nurt', 'Rytm', 'Jeszcze nie wiem'];
+// „Co jeszcze by Ci się przydało?” (checkboxy name="przydatne"). Wartości
+// bez przecinków, bo script.js łączy zaznaczone opcje jednego pola w jeden
+// ciąg po „, ”; bez JS przeglądarka wysyła je jako osobne wpisy. W mailu
+// do administratora idą pełne opisy z tej mapy.
+const LISTA_PRZYDATNE = {
+  'Zbieranie opinii': 'Zbieranie opinii (prośby, karta QR, grafiki z opiniami)',
+  'Wizytówka Google': 'Wizytówka Google (instrukcja, posty, zdjęcia)',
+  'Materiały na recepcję studia': 'Materiały na recepcję studia (grafik, cennik, plakat z QR)',
+  'Pakiet dla nowego klienta': 'Pakiet dla nowego klienta (powitanie, ankieta, PDF przed pierwszym treningiem)'
+};
 
 async function handleLista(request, env) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
@@ -270,6 +280,12 @@ async function handleLista(request, env) {
   const zajecie = LISTA_ZAJECIA.includes(get('zajecie', 40)) ? get('zajecie', 40) : '';
   const styl = LISTA_STYLE.includes(get('styl', 40)) ? get('styl', 40) : '';
   const zgoda = get('zgoda_lista', 10) !== '';
+  const przydatne = [...new Set(form.getAll('przydatne')
+    .filter((v) => typeof v === 'string')
+    .flatMap((v) => v.split(','))
+    .map((v) => v.trim())
+    .filter((v) => Object.prototype.hasOwnProperty.call(LISTA_PRZYDATNE, v)))]
+    .map((v) => LISTA_PRZYDATNE[v]);
 
   if (!imie || !email || !isValidEmail(email) || !zgoda) {
     return reply(false, 400, 'invalid_fields');
@@ -288,6 +304,7 @@ async function handleLista(request, env) {
     ['E-mail', email],
     ['Czym się zajmuje', zajecie || 'nie wybrano'],
     ['Styl', styl || 'nie wybrano'],
+    ['Co jeszcze by się przydało', przydatne.length ? przydatne.join('; ') : 'nie wybrano'],
     ['Zgoda', 'Tak: „' + LISTA_ZGODA_TRESC + '”'],
     ['Zapis', kiedy + ' (czas polski), formularz na fitpage.pl/produkty.html']
   ];
