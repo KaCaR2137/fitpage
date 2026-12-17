@@ -135,10 +135,10 @@ async function handlePotwierdzKontakt(request, env) {
     return jsonResponse({ ok: true }, 200);
   }
 
-  const imie = typeof data.imie === 'string' ? data.imie.trim().slice(0, 100) : '';
+  const imie = typeof data.imie === 'string' ? data.imie.trim() : '';
   const email = typeof data.email === 'string' ? data.email.trim().slice(0, 254) : '';
 
-  if (!imie || !email || !isValidEmail(email)) {
+  if (!isValidImie(imie) || !email || !isValidEmail(email)) {
     return jsonResponse({ error: 'invalid_fields' }, 400);
   }
 
@@ -261,7 +261,11 @@ async function handleLista(request, env) {
   // Honeypot wypełniony = bot. Udajemy sukces, żeby go nie uczyć.
   if (get('_gotcha', 200) !== '') { return reply(true, 200); }
 
-  const imie = sanitizeHeaderValue(get('imie', 60));
+  const imieSurowe = typeof form.get('imie') === 'string' ? form.get('imie').trim() : '';
+  if (!isValidImie(imieSurowe)) {
+    return reply(false, 400, 'invalid_fields');
+  }
+  const imie = sanitizeHeaderValue(imieSurowe);
   const email = get('email', 254);
   const zajecie = LISTA_ZAJECIA.includes(get('zajecie', 40)) ? get('zajecie', 40) : '';
   const styl = LISTA_STYLE.includes(get('styl', 40)) ? get('styl', 40) : '';
@@ -458,6 +462,19 @@ function sanitizeHeaderValue(value) {
 // poczty. Pole email w kontakt.html ma już walidację HTML5
 // (type="email") po stronie przeglądarki; to jest druga, niezależna
 // warstwa po stronie serwera.
+// Imię trafia do treści maila wysyłanego na adres podany w formularzu
+// (potwierdzenie kontaktu i zapisu na listę), więc nie może nieść linku
+// ani znaczników: max 40 znaków, bez „http”, „www”, „@”, „<”, „>”
+// (wielkość liter bez znaczenia). Ten sam warunek jest w polach
+// formularzy (atrybut pattern, kontakt.html i produkty.html). W HTML maila
+// imię i tak przechodzi przez escapeHtml.
+function isValidImie(imie) {
+  return typeof imie === 'string'
+    && imie.length > 0
+    && imie.length <= 40
+    && !/http|www|[@<>]/i.test(imie);
+}
+
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }

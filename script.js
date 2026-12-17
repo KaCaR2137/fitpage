@@ -481,6 +481,12 @@
 
   function fieldErrorMessage(field) {
     if (isGroupField(field)) { return fieldMessages[field.name] || 'Wybierz jedną z opcji.'; }
+    if (field.validity.patternMismatch && field.id === 'imie-nazwisko') {
+      return 'Wpisz imię i nazwisko, bez linków i znaków @ < >.';
+    }
+    if (field.validity.patternMismatch && field.id === 'lista-imie') {
+      return 'Wpisz samo imię, bez linków i znaków @ < >.';
+    }
     if (field.type === 'email' && field.validity.typeMismatch) {
       return 'Podaj poprawny adres e-mail (np. jan@przyklad.pl).';
     }

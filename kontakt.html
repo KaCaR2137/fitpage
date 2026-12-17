@@ -147,7 +147,7 @@
 
             <div class="form__row">
               <label for="imie-nazwisko">Imię i nazwisko <span class="req">*</span></label>
-              <input type="text" id="imie-nazwisko" name="imie_nazwisko" required maxlength="100" autocomplete="name" aria-describedby="imie-nazwisko-error">
+              <input type="text" id="imie-nazwisko" name="imie_nazwisko" required maxlength="40" pattern="(?![\s\S]*([hH][tT][tT][pP]|[wW][wW][wW]))[^<>@]*" autocomplete="name" aria-describedby="imie-nazwisko-error">
               <small class="form__error" id="imie-nazwisko-error" aria-live="polite"></small>
             </div>
 
@@ -601,7 +601,7 @@
         </div>
 
         <p class="brief__back reveal">
-          <a href="/">&larr; Wróć na stronę główną</a>
+          <a href="/">Wróć na stronę główną</a>
         </p>
 
       </div>
@@ -650,6 +650,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
