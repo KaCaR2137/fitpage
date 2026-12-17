@@ -3865,8 +3865,8 @@ html:has(.podglad[open]) { overflow: hidden; }
 .scena--instruktor {
   --granat: #1B2A4A;
   --koral: #FF6B4A;
-  --biel-lamana: #F7F4EE;
-  --granat-szary: #5A6680;        /* tekst pomocniczy: 5.25:1 na --biel-lamana */
+  --biel-chlodna: #EEF2F7;
+  --granat-szary: #5A6680;        /* tekst pomocniczy: 5.12:1 na --biel-chlodna */
 }
 .scena__kort {
   position: absolute;
@@ -3876,12 +3876,12 @@ html:has(.podglad[open]) { overflow: hidden; }
   aspect-ratio: 1 / 2;           /* kort do padla 10 × 20 m */
   border-radius: var(--r-card);
   background:
-    linear-gradient(rgba(247, 244, 238, 0.75) 0 0) center / 100% 2px no-repeat,              /* siatka */
-    linear-gradient(rgba(247, 244, 238, 0.45) 0 0) 50% 50% / 2px 63% no-repeat,              /* linia środkowa pól serwisowych */
-    linear-gradient(rgba(247, 244, 238, 0.45) 0 0) 50% 18.5% / 100% 2px no-repeat,           /* linie serwisowe */
-    linear-gradient(rgba(247, 244, 238, 0.45) 0 0) 50% 81.5% / 100% 2px no-repeat,
+    linear-gradient(rgba(238, 242, 247, 0.75) 0 0) center / 100% 2px no-repeat,              /* siatka */
+    linear-gradient(rgba(238, 242, 247, 0.45) 0 0) 50% 50% / 2px 63% no-repeat,              /* linia środkowa pól serwisowych */
+    linear-gradient(rgba(238, 242, 247, 0.45) 0 0) 50% 18.5% / 100% 2px no-repeat,           /* linie serwisowe */
+    linear-gradient(rgba(238, 242, 247, 0.45) 0 0) 50% 81.5% / 100% 2px no-repeat,
     var(--granat);
-  box-shadow: inset 0 0 0 2px rgba(247, 244, 238, 0.75), 0 24px 40px rgba(27, 42, 74, 0.18);
+  box-shadow: inset 0 0 0 2px rgba(238, 242, 247, 0.75), 0 24px 40px rgba(27, 42, 74, 0.18);
   rotate: -8deg;
 }
 .scena__kort::after {              /* piłka */
@@ -3895,7 +3895,7 @@ html:has(.podglad[open]) { overflow: hidden; }
   background: var(--koral);
 }
 .scena--instruktor .telefon { left: 34%; width: 52%; }
-.scena--instruktor .telefon__ekran { background: var(--biel-lamana); color: var(--granat); }
+.scena--instruktor .telefon__ekran { background: var(--biel-chlodna); color: var(--granat); }
 .scena--instruktor .telefon__adres { background: rgba(27, 42, 74, 0.07); color: var(--granat-szary); }
 .scena--instruktor .telefon__pasek { color: var(--granat); }
 .scena--instruktor .telefon__haslo { font-size: 10.5cqi; }
@@ -3908,7 +3908,7 @@ html:has(.podglad[open]) { overflow: hidden; }
 .scena--instruktor .telefon__zajecia--pelne b { color: var(--granat-szary); }
 .scena--instruktor .telefon__zajecia--pelne small { background: transparent; box-shadow: inset 0 0 0 0.3cqi var(--granat-szary); color: var(--granat-szary); }
 .scena--instruktor .karta-ui { background: #FFFFFF; border-color: rgba(27, 42, 74, 0.16); color: var(--granat); box-shadow: 0 14px 30px rgba(27, 42, 74, 0.16); }
-.scena--instruktor .karta-ui--3 { background: var(--granat); border-color: var(--granat); color: var(--biel-lamana); }
+.scena--instruktor .karta-ui--3 { background: var(--granat); border-color: var(--granat); color: var(--biel-chlodna); }
 .scena--instruktor .karta-ui--1 { top: 6%; left: -4%; rotate: -3deg; }
 .scena--instruktor .karta-ui--2 { top: 64%; right: -8%; rotate: 3deg; }
 .scena--instruktor .karta-ui--3 { bottom: 5%; left: 2%; rotate: -2deg; }

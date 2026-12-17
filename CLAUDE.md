@@ -1146,7 +1146,7 @@ matter użyty w llms.txt. Bez zmian w CSS (`style.css?v=42`).
 **`strona-dla-instruktora.html` (17.12.2026).** Ze szkicu
 `strona-dla-instruktora-DRAFT.md`, układ i klasy jak `strona-dla-studia-fitness`.
 Makieta `.scena--instruktor`: fikcyjna marka „Smash Padel, Ania Lis”, granat
-`#1B2A4A`, koral `#FF6B4A`, złamana biel `#F7F4EE`; za telefonem
+`#1B2A4A`, koral `#FF6B4A`, chłodna biel `#EEF2F7` (17.12 zamiast złamanej bieli `#F7F4EE`, lista 16 oznak); za telefonem
 schematyczny kort `.scena__kort`; koral tylko jako tło z granatowym tekstem
 (5.05:1). Pod sceną `figcaption.scena__podpis` „Przykładowy projekt FitPage,
 marka fikcyjna” (szkic go wymagał; inne podstrony ofertowe podpisu nie mają).
@@ -1175,4 +1175,4 @@ wychodzi. Bez JS: 303 na `produkty.html#zapisano` / `#blad-zapisu`
 (komunikaty przez `:target`). Cel, podstawa i okres przechowywania opisane
 w `polityka-prywatnosci.html` (pkt 2 „Lista oczekujących na pakiet szablonów
 Canva”, Resend i Cloudflare dopisani w pkt 3). `_redirects`: `/produkty`.
-`style.css?v=43`, `script.js?v=14`.
+`style.css?v=44`, `script.js?v=14`.

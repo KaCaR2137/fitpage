@@ -925,6 +925,12 @@
         ],
         "createdAt": "2026-12-17T16:13:32.833Z",
         "reason": "fałszywy alarm: .faq__list to hairline listy, pytania mają 20px paddingu (jak na pozostałych stronach z FAQ)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "segoe ui',roboto,helvetica,arial,sans-serif",
+        "createdAt": "2026-12-17T17:32:11.217Z",
+        "reason": "Claude: systemowy stos fontów w HTML maila (src/worker.js), taki sam jak w istniejących szablonach maili w tym pliku; web fonty z DESIGN.md nie ładują się niezawodnie w klientach poczty"
       }
     ]
   }
