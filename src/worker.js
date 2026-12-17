@@ -203,10 +203,18 @@ async function handlePotwierdzKontakt(request, env) {
 // ---------------------------------------------------------------------------
 // POST /api/lista: zapis na listę oczekujących na pakiet szablonów Canva
 // (produkty.html, 17.12.2026). Jeden mail do administratora z tematem
-// „Lista: pakiet Canva”, Reply-To na adres zapisanej osoby. Do samej osoby
-// nic nie wychodzi (endpoint nie może służyć do wysyłania maili na cudze
-// adresy). Te same warstwy ochrony co /api/potwierdz-kontakt: Origin,
-// honeypot, limit na IP, walidacja pól.
+// „Lista: pakiet Canva”, Reply-To na adres zapisanej osoby, a po nim
+// (18.12.2026) potwierdzenie do osoby z tematem „Jesteś na liście”,
+// Reply-To kontakt@fitpage.pl, ten sam nadawca i wygląd co potwierdzenie
+// formularza kontaktowego. Kolejno, nie równolegle: potwierdzenie idzie
+// tylko wtedy, gdy zapis dotarł do administratora, żeby nikt nie dostał
+// „Jesteś na liście”, kiedy zapisu nigdzie nie ma.
+//
+// Ochrona: Origin, honeypot, RATE_LIMITER jak w /api/potwierdz-kontakt
+// (5 żądań/60 s na IP) i dodatkowo limit 3 zapisów z jednego IP na godzinę
+// (listaLimitGodzinowy niżej). Ten drugi jest potrzebny, bo endpoint wysyła
+// maila na podany adres, a binding [[ratelimits]] obsługuje tylko okres
+// 10 albo 60 s, więc godzinowego okna nie da się nim ustawić.
 //
 // Przyjmuje zwykły formularz (multipart albo urlencoded), bo wysyła go
 // wspólny handler formularzy w script.js (FormData + Accept: application/json),
@@ -266,6 +274,9 @@ async function handleLista(request, env) {
     console.error('RESEND_API_KEY nie jest ustawiony (wrangler secret put RESEND_API_KEY --name fitpage)');
     return reply(false, 500, 'server_misconfigured');
   }
+  if (!(await listaLimitGodzinowy(request))) {
+    return reply(false, 429, 'rate_limited');
+  }
 
   const kiedy = new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' });
   const rows = [
@@ -296,7 +307,103 @@ async function handleLista(request, env) {
     console.error('Zapis na listę (Resend) nie powiódł się:', result.detail);
     return reply(false, 502, 'send_failed');
   }
+
+  // Zapis już jest u administratora, więc błąd potwierdzenia tylko
+  // logujemy: osoba jest na liście, a ponowny zapis zdublowałby wpis.
+  const potwierdzenie = await sendResendEmail(env, {
+    to: [email],
+    replyTo: 'kontakt@fitpage.pl',
+    subject: 'Jesteś na liście',
+    text: buildListaEmailText(imie),
+    html: buildListaEmailHtml(imie)
+  });
+  if (!potwierdzenie.ok) {
+    console.error('Potwierdzenie zapisu na listę (Resend) nie powiodło się:', potwierdzenie.detail);
+  }
   return reply(true, 200);
+}
+
+// Max 3 zapisy z jednego IP na godzinę. Licznik w Cache API (caches.default),
+// bez dodatkowych zasobów na koncie: klucz to SHA-256 z IP (samego adresu
+// nie zapisujemy), wartość to liczba zapisów i początek okna. Cache jest
+// lokalny dla centrum danych Cloudflare i nie jest atomowy, więc to prosty
+// hamulec na spam z jednego adresu, nie twarda gwarancja. Gdy Cache API
+// nie działa, zapis przechodzi (zostaje RATE_LIMITER 5/60 s).
+const LISTA_LIMIT = 3;
+const LISTA_OKNO_S = 3600;
+
+async function listaLimitGodzinowy(request) {
+  try {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('lista:' + ip));
+    const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const key = new Request(ALLOWED_ORIGIN + '/__limit/lista/' + hash);
+    const cache = caches.default;
+    const now = Math.floor(Date.now() / 1000);
+
+    let stan = { n: 0, od: now };
+    const hit = await cache.match(key);
+    if (hit) {
+      const zapisany = await hit.json();
+      if (now - zapisany.od < LISTA_OKNO_S) { stan = zapisany; }
+    }
+    if (stan.n >= LISTA_LIMIT) { return false; }
+
+    stan.n += 1;
+    const pozostalo = Math.max(1, LISTA_OKNO_S - (now - stan.od));
+    await cache.put(key, new Response(JSON.stringify(stan), {
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=' + pozostalo }
+    }));
+    return true;
+  } catch (err) {
+    console.error('Limit godzinowy listy nie zadziałał:', err);
+    return true;
+  }
+}
+
+// Potwierdzenie zapisu na listę. Jak buildEmailText/buildEmailHtml: stały
+// szablon, jedyna zmienna od użytkownika to imię (escapowane w HTML). Bez
+// linków w treści, jedyny link to fitpage.pl w stopce.
+function buildListaEmailText(imie) {
+  return 'Cześć ' + imie + ',\n\n'
+    + 'dzięki za zapis. Napiszę, kiedy pakiet szablonów Canva będzie gotowy (planuję styczeń 2027). '
+    + 'Jako osoba z listy dostaniesz go za 139 zł zamiast 199 zł.\n\n'
+    + 'Jeśli zmienisz zdanie, odpisz na tego maila, a usunę Cię z listy.\n\n'
+    + 'Kacper, FitPage\n\n'
+    + '--\nFitPage: strony internetowe dla trenerów personalnych\nfitpage.pl';
+}
+
+function buildListaEmailHtml(imie) {
+  const safeImie = escapeHtml(imie);
+  const p = 'margin:0 0 16px;font-size:16px;line-height:1.6;color:#202821;';
+  return `<!doctype html>
+<html lang="pl">
+<body style="margin:0;padding:0;background-color:#F7F3EA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F7F3EA;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" style="max-width:480px;border-collapse:collapse;">
+          <tr>
+            <td style="background-color:#FBF8F0;border:1px solid rgba(31,61,43,0.16);border-bottom:none;border-radius:14px 14px 0 0;padding:32px;">
+              <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;color:#1F3D2B;">FitPage</p>
+              <p style="${p}">Cześć ${safeImie},</p>
+              <p style="${p}">dzięki za zapis. Napiszę, kiedy pakiet szablonów Canva będzie gotowy (planuję styczeń&nbsp;2027). Jako osoba z&nbsp;listy dostaniesz go za 139&nbsp;zł zamiast 199&nbsp;zł.</p>
+              <p style="${p}">Jeśli zmienisz zdanie, odpisz na tego maila, a&nbsp;usunę Cię z&nbsp;listy.</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;color:#202821;">Kacper, FitPage</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#16211B;border-radius:0 0 14px 14px;padding:20px 32px;text-align:center;">
+              <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#FBF8F0;">FitPage</p>
+              <p style="margin:0;font-size:12px;line-height:1.5;color:rgba(251,248,240,0.72);">Strony internetowe dla trenerów personalnych<br><a href="https://fitpage.pl" style="color:#FBF8F0;text-decoration:underline;">fitpage.pl</a></p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
 
 // Jedno wywołanie Resend API, dzielone przez oba maile (client/admin) —

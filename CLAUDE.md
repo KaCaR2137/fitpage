@@ -1168,10 +1168,13 @@ Od 900px zbiorczy podgląd, na telefonie dodatkowo te same grafiki osobno w
 przewijanym pasku `.produkt-galeria` (ukrytym od 900px). Formularz
 `data-form="lista"` idzie przez wspólny handler w `script.js` na
 **`POST /api/lista`** w `src/worker.js`: Origin, honeypot `_gotcha`, limit na
-IP, walidacja, wymagana osobna zgoda `zgoda_lista`; jeden mail przez Resend
-na kontakt@fitpage.pl, temat „Lista: pakiet Canva”, Reply-To = adres z
-formularza, w treści tekst zgody i czas zapisu. Do zapisującego nic nie
-wychodzi. Bez JS: 303 na `produkty.html#zapisano` / `#blad-zapisu`
+IP (RATE_LIMITER 5/60 s + `listaLimitGodzinowy`: 3 zapisy z IP na godzinę,
+licznik w Cache API pod hashem IP), walidacja, wymagana osobna zgoda
+`zgoda_lista`. Najpierw mail przez Resend na kontakt@fitpage.pl, temat
+„Lista: pakiet Canva”, Reply-To = adres z formularza, w treści tekst zgody
+i czas zapisu. Dopiero gdy ten przejdzie, potwierdzenie do osoby: temat
+„Jesteś na liście”, Reply-To kontakt@fitpage.pl, wygląd jak potwierdzenie
+formularza kontaktowego, jedyny link to fitpage.pl w stopce (od 18.12.2026). Bez JS: 303 na `produkty.html#zapisano` / `#blad-zapisu`
 (komunikaty przez `:target`). Cel, podstawa i okres przechowywania opisane
 w `polityka-prywatnosci.html` (pkt 2 „Lista oczekujących na pakiet szablonów
 Canva”, Resend i Cloudflare dopisani w pkt 3). `_redirects`: `/produkty`.
