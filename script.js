@@ -473,7 +473,10 @@
     'zgoda-kontakt': 'Zaznacz zgodę, żeby wysłać brief.',
     'tresc-opinii': 'Napisz treść swojej opinii.',
     'ocena': 'Wybierz ocenę w gwiazdkach.',
-    'zgoda-publikacja': 'Zaznacz zgodę, żeby opublikować opinię.'
+    'zgoda-publikacja': 'Zaznacz zgodę, żeby opublikować opinię.',
+    'lista-imie': 'Podaj imię.',
+    'lista-email': 'Podaj adres e-mail.',
+    'zgoda-lista': 'Zaznacz zgodę, żebym mógł napisać o premierze.'
   };
 
   function fieldErrorMessage(field) {
@@ -511,7 +514,8 @@
   // na wypadek, gdyby panel kiedyś zniknął z DOM na jakiejś stronie.
   var formSuccessMessages = {
     brief: 'Dziękuję! Brief dotarł, odezwę się wkrótce z propozycją zakresu i wyceną.',
-    opinia: 'Dziękuję za opinię! Po weryfikacji pojawi się na stronie.'
+    opinia: 'Dziękuję za opinię! Po weryfikacji pojawi się na stronie.',
+    lista: 'Dziękuję, jesteś na liście. Napiszę, gdy pakiet będzie gotowy.'
   };
   // Błąd briefu (04.10.2026): jeden, stały komunikat zamiast rozróżniania
   // timeoutu/treści błędu Formspree/przypadku ogólnego jak wcześniej — to
@@ -520,7 +524,8 @@
   // .catch niżej) — nikt nie zgłaszał tam tego samego problemu.
   var formGenericErrorMessages = {
     brief: 'Coś poszło nie tak. Spróbuj jeszcze raz albo napisz na kontakt@fitpage.pl',
-    opinia: 'Nie udało się wysłać opinii. Spróbuj ponownie albo zadzwoń: 535 721 592.'
+    opinia: 'Nie udało się wysłać opinii. Spróbuj ponownie albo zadzwoń: 535 721 592.',
+    lista: 'Nie udało się zapisać. Spróbuj jeszcze raz albo napisz na kontakt@fitpage.pl.'
   };
 
   if (form && status) {
@@ -1119,13 +1124,14 @@
         });
       }).catch(function (err) {
         if (window.console && console.warn) { console.warn('Wysyłka formularza nie powiodła się:', err); }
-        if (formType === 'brief') {
-          // Jeden, stały komunikat dla briefu (04.10.2026) — patrz
+        if (formType === 'brief' || formType === 'lista') {
+          // Jeden, stały komunikat dla briefu (i listy na produkty.html, której
+          // Worker zwraca tylko kody błędów, nie zdania dla człowieka) (04.10.2026) — patrz
           // formGenericErrorMessages wyżej, niezależnie od przyczyny
           // (timeout, błąd Formspree, cokolwiek innego). Dane w polach
           // zostają: nie ma tu form.reset(), submitBtn wraca do stanu
           // aktywnego w .finally() niżej.
-          status.textContent = formGenericErrorMessages.brief;
+          status.textContent = formGenericErrorMessages[formType];
         } else {
           var timedOut = err && err.name === 'AbortError';
           var serverMessage = (!timedOut && err && err.message && err.message !== 'formspree-error') ? err.message : null;

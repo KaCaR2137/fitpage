@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('fitpageSplashShown')) {
+          document.documentElement.classList.add('splash-repeat');
+        } else {
+          sessionStorage.setItem('fitpageSplashShown', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Strona internetowa dla instruktora jogi, pilatesu, padla i tańca | FitPage</title>
+  <meta name="description" content="Strona dla instruktora, który prowadzi zajęcia w klubie albo studiu: oferta, grafik, zapisy online i widoczność w Google. Od 990 zł netto, podgląd w 7 dni.">
+  <link rel="canonical" href="https://fitpage.pl/strona-dla-instruktora.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
+  <link rel="apple-touch-icon" href="images/favicon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=43">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="FitPage">
+  <meta property="og:title" content="Strona internetowa dla instruktora jogi, pilatesu, padla i tańca">
+  <meta property="og:description" content="Strona dla instruktora, który prowadzi zajęcia w klubie albo studiu: oferta, grafik, zapisy online i widoczność w Google. Od 990 zł netto, podgląd w 7 dni.">
+  <meta property="og:url" content="https://fitpage.pl/strona-dla-instruktora.html">
+  <meta property="og:image" content="https://fitpage.pl/images/og-image-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FitPage: strony internetowe dla trenerów, instruktorów, dietetyków i studiów">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Strona internetowa dla instruktora jogi, pilatesu, padla i tańca">
+  <meta name="twitter:description" content="Strona dla instruktora, który prowadzi zajęcia w klubie albo studiu: oferta, grafik, zapisy online i widoczność w Google. Od 990 zł netto, podgląd w 7 dni.">
+  <meta name="twitter:image" content="https://fitpage.pl/images/og-image-v2.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://fitpage.pl/strona-dla-instruktora.html#usluga",
+        "name": "Strona internetowa dla instruktora",
+        "serviceType": "Projektowanie i budowa stron internetowych",
+        "description": "Strona dla instruktora, który prowadzi zajęcia w klubie albo studiu: oferta, grafik, zapisy online i widoczność w Google. Od 990 zł netto, podgląd w 7 dni.",
+        "url": "https://fitpage.pl/strona-dla-instruktora.html",
+        "provider": {
+          "@type": "ProfessionalService",
+          "@id": "https://fitpage.pl/#organization",
+          "name": "FitPage",
+          "url": "https://fitpage.pl/"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Polska"
+        },
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Instruktorzy jogi, pilatesu, padla i tenisa, tańca, sztuk walki, biegania, pływania, stretchingu i mobility"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pakiet Start",
+            "url": "https://fitpage.pl/cennik.html",
+            "priceCurrency": "PLN",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 990,
+              "priceCurrency": "PLN",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pakiet Pełny",
+            "url": "https://fitpage.pl/cennik.html",
+            "priceCurrency": "PLN",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 1890,
+              "priceCurrency": "PLN",
+              "valueAddedTaxIncluded": false
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Strona główna",
+            "item": "https://fitpage.pl/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Strona internetowa dla instruktora",
+            "item": "https://fitpage.pl/strona-dla-instruktora.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Prowadzę zajęcia w klubie, który ma swój system zapisów. Czy mogę go podpiąć?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tak. Przycisk zapisu może prowadzić prosto do Twoich zajęć w systemie klubu, a strona pokazuje resztę: ofertę, poziomy i opinie."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Uczę w kilku miejscach. Jak to pokazać?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Każde miejsce dostaje swoją sekcję z adresem, mapą i godzinami. Klient od razu widzi, gdzie jest najbliżej."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Nie mam zdjęć z zajęć. Co wtedy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Na start wystarczy kilka zdjęć telefonem z prawdziwych zajęć. Przed sesją podpowiem, jakie ujęcia zrobić."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ile trwa zrobienie strony?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podgląd w 7 dni od kompletnego briefu, publikacja do 21 dni."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+  <!-- ============================ SPLASH (logo na wejściu) ============================ -->
+  <div class="splash splash--new" aria-hidden="true">
+    <div class="splash__inner">
+      <span class="splash__icon-stack">
+        <picture>
+          <source srcset="images/logo-fitpage-cream.webp" type="image/webp">
+          <img src="images/logo-fitpage-cream.png" alt="" width="56" height="56" class="splash__icon splash__icon--cream">
+        </picture>
+        <picture>
+          <source srcset="images/logo-fitpage.webp" type="image/webp">
+          <img src="images/logo-fitpage.png" alt="" width="56" height="56" class="splash__icon splash__icon--green">
+        </picture>
+      </span>
+      <span class="splash__text-stack">
+        <span class="splash__text splash__text--cream">FitPage</span>
+        <span class="splash__text splash__text--green">FitPage</span>
+      </span>
+    </div>
+  </div>
+  <div class="splash splash--old" aria-hidden="true">
+    <picture>
+      <source srcset="images/logo-fitpage.webp" type="image/webp">
+      <img src="images/logo-fitpage.png" alt="" width="125" height="125" class="splash__logo-old">
+    </picture>
+  </div>
+
+  <!-- ============================ NAV ============================ -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="/" class="nav__logo">
+        <picture>
+          <source srcset="images/logo-fitpage.webp" type="image/webp">
+          <img src="images/logo-fitpage.png" alt="" width="44" height="44" class="nav__logo-img">
+        </picture>
+        <span class="nav__logo-text">FitPage</span>
+      </a>
+
+      <div class="nav__right">
+        <nav id="nav-menu" class="nav__links" aria-label="Nawigacja główna">
+          <a href="/#o-mnie">O mnie</a>
+          <!-- <a href="/#portfolio">Portfolio</a> -->
+          <a href="proces.html">Proces</a>
+          <a href="cennik.html">Cennik</a>
+          <a href="faq.html">FAQ</a>
+          <a href="artykuly.html">Artykuły</a>
+        </nav>
+        <a href="kontakt.html" class="nav__cta">Umów konsultację</a>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Otwórz menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================ NAGŁÓWEK PODSTRONY ============================ -->
+    <section class="hero hero--compact hero--oferta">
+      <div class="hero__inner">
+        <div class="hero__tekst">
+          <h1 class="hero__title reveal">Strona internetowa dla instruktora</h1>
+          <p class="hero__subtitle reveal">Prowadzisz jogę, pilates, padla, taniec albo sztuki walki w klubie lub studiu? Klub ma swój grafik, ale nikt nie szuka „zajęć w klubie”, tylko konkretnej osoby. Strona pokazuje, kim jesteś, czego uczysz i jak się do Ciebie zapisać.</p>
+          <div class="hero__akcje reveal">
+            <a href="kontakt.html?pakiet=Pelny" class="btn btn--primary">Umów konsultację</a>
+            <a href="cennik.html" class="btn btn--secondary">Zobacz cennik</a>
+          </div>
+          <p class="hero__notka reveal">Zaczynasz od krótkiego briefu, ok. 5 minut. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        </div>
+        <!-- Makieta: fikcyjna marka „Smash Padel, Ania Lis” w palecie granat,
+             koral i złamana biel (style.css: .scena--instruktor), celowo bez
+             zieleni FitPage. Za telefonem schematyczny kort do padla. -->
+        <figure class="scena scena--instruktor reveal">
+          <div class="scena__plotno" aria-hidden="true">
+            <span class="scena__kort"></span>
+            <div class="telefon">
+              <div class="telefon__ekran">
+                <p class="telefon__adres">przyklad-ania.fitpage.pl</p>
+                <p class="telefon__pasek"><span>Smash Padel, Ania Lis</span><span class="telefon__menu"></span></p>
+                <p class="telefon__haslo">Padel od zera, w&nbsp;parach i&nbsp;czwórkach.</p>
+                <div class="telefon__grafik">
+                  <p class="telefon__zajecia"><b>pn 19:00</b><span>Padel od zera</span><small>2 miejsca</small></p>
+                  <p class="telefon__zajecia"><b>śr 18:30</b><span>Gra w czwórkach</span><small>1 miejsce</small></p>
+                  <p class="telefon__zajecia telefon__zajecia--pelne"><b>sob 10:00</b><span>Klinika weekendowa</span><small>komplet</small></p>
+                </div>
+                <span class="telefon__btn">Zapisz się na pierwszą lekcję</span>
+                <span class="telefon__linie"><i></i><i></i></span>
+              </div>
+            </div>
+            <p class="karta-ui karta-ui--1">Lekcja próbna, 60 minut</p>
+            <p class="karta-ui karta-ui--2">Rakietę pożyczysz na miejscu</p>
+            <p class="karta-ui karta-ui--3 karta-ui--mono">2 kluby, Poznań</p>
+          </div>
+          <figcaption class="scena__podpis">Przykładowy projekt FitPage, marka fikcyjna</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ DLACZEGO NIE WYSTARCZY ============================ -->
+    <section class="section potrzeby" aria-labelledby="potrzeby-tytul">
+      <div class="container">
+        <div class="potrzeby__glowa">
+          <h2 id="potrzeby-tytul" class="section__title reveal">Dlaczego profil w klubie i Instagram nie wystarczą</h2>
+          <p class="oferta__dopisek reveal">Na przykładzie padla i tenisa rozpisałem to w artykule <a href="artykuly/strona-dla-instruktora-padla.html">Strona dla instruktora padla i tenisa: co musi mieć</a>.</p>
+        </div>
+        <ul class="potrzeby__lista">
+          <li class="potrzeba potrzeba--szeroka potrzeba--bez-tla reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui">
+                <span class="ui__naglowek">Grafik klubu, poniedziałek</span>
+                <span class="ui__wiersz"><span>18:00 Joga, A. Nowak</span><small>sala 2</small></span>
+                <span class="ui__wiersz"><span>19:00 Padel, A. Lis</span><small>kort 3</small></span>
+                <span class="ui__wiersz"><span>20:00 Zumba, K. Wójcik</span><small>sala 1</small></span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Profil w klubie</h3>
+              <p>Profil w klubie pokazuje Twoje godziny, ale nie mówi, dla kogo są Twoje zajęcia i czym różnią się od innych.</p>
+            </div>
+          </li>
+          <li class="potrzeba potrzeba--piasek reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui">
+                <span class="ui__naglowek">Wiadomości</span>
+                <span class="ui__chipy"><span class="ui__chip">Ile kosztuje lekcja?</span><span class="ui__chip">Jaki to poziom?</span><span class="ui__chip">Jak się zapisać?</span></span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Instagram</h3>
+              <p>Instagram dobrze pokazuje atmosferę, ale nowa osoba nie znajdzie tam cennika, poziomów ani informacji, jak zapisać się na pierwszą lekcję.</p>
+            </div>
+          </li>
+          <li class="potrzeba potrzeba--bez-tla reveal">
+            <div class="potrzeba__ilustracja" aria-hidden="true">
+              <div class="ui ui--waska">
+                <span class="ui__pinezka"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 28s9-9.2 9-16a9 9 0 0 0-18 0c0 6.8 9 16 9 16z" fill="currentColor" fill-opacity=".12"/><circle cx="12" cy="12" r="3.2"/></svg><span><b>Klub na Jeżycach</b><small>poniedziałki i środy</small></span></span>
+                <span class="ui__pole">Od marca także Swarzędz, soboty</span>
+              </div>
+            </div>
+            <div class="potrzeba__tekst">
+              <h3>Kilka klubów albo przeprowadzka</h3>
+              <p>Kiedy zmieniasz klub albo prowadzisz zajęcia w kilku miejscach, klienci tracą Cię z oczu. Strona zostaje z Tobą.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ CO MA STRONA ============================ -->
+    <section class="section oferta-pakiet" aria-labelledby="co-ma-tytul">
+      <div class="container oferta-pakiet__grid">
+        <div class="reveal">
+          <h2 id="co-ma-tytul" class="section__title">Co ma strona instruktora od FitPage</h2>
+        </div>
+        <div class="reveal">
+          <ul class="przygotuj__lista przygotuj__lista--opis">
+            <li>Pierwszy ekran, który mówi, kogo uczysz i na jakim poziomie.</li>
+            <li>Oferta: zajęcia grupowe, lekcje indywidualne, warsztaty, obozy. Przy każdej formie: dla kogo, czas, cena.</li>
+            <li>Grafik z miejscami, w których prowadzisz zajęcia, z mapą i linkiem do zapisów.</li>
+            <li>Zapisy online: Twój kalendarz, system klubu albo Booksy, jedna główna ścieżka.</li>
+            <li>Opis pierwszej lekcji: co zabrać, w co się ubrać, czego się spodziewać.</li>
+            <li>Zdjęcia i krótkie wideo z prawdziwych zajęć.</li>
+            <li>Opinie uczniów z imieniem i poziomem.</li>
+            <li>Widoczność w Google i wizytówka z obszarem działania.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DLA KOGO ============================ -->
+    <section class="section oferta-dla-kogo" aria-labelledby="dla-kogo-tytul">
+      <div class="container">
+        <h2 id="dla-kogo-tytul" class="section__title reveal">Dla kogo</h2>
+        <ul class="oferta-dla-kogo__lista reveal">
+          <li>Joga</li>
+          <li>Pilates</li>
+          <li>Padel i tenis</li>
+          <li>Taniec</li>
+          <li>Sztuki walki</li>
+          <li>Bieganie</li>
+          <li>Pływanie</li>
+          <li>Stretching i mobility</li>
+        </ul>
+        <p class="oferta-dla-kogo__dopisek reveal">Także instruktorzy, którzy prowadzą zajęcia w kilku klubach naraz.</p>
+      </div>
+    </section>
+
+    <!-- ============================ PAKIET ============================ -->
+    <section class="section oferta-pakiet" aria-labelledby="pakiet-tytul">
+      <div class="container oferta-pakiet__grid">
+        <div class="reveal">
+          <h2 id="pakiet-tytul" class="section__title">Co dostajesz</h2>
+          <p class="oferta-pakiet__nazwa">Polecany pakiet: Pełny</p>
+          <p class="oferta-pakiet__cena"><span>od</span> 1890&nbsp;zł <span>netto</span></p>
+          <p class="oferta-pakiet__czas">Podgląd w 7 dni od kompletnego briefu, publikacja do 21 dni.</p>
+        </div>
+        <div class="reveal">
+          <ul class="przygotuj__lista">
+            <li>Wszystko, co jest w pakiecie Start</li>
+            <li>Podstrony: oferta, zajęcia, grafik</li>
+            <li>FAQ dla Twoich uczniów</li>
+            <li>Zapisy online</li>
+            <li>Widoczność w Google w Twoim mieście</li>
+          </ul>
+          <p class="oferta-pakiet__inne">Jeśli wystarczy Ci jedna strona, pakiet Start kosztuje od 990&nbsp;zł netto.</p>
+          <p class="cennik__style"><a href="cennik.html">Zobacz pełny cennik</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROCES (skrót) ============================ -->
+    <section class="section sekcja-ciemna oferta-proces" aria-labelledby="proces-tytul">
+      <div class="container">
+        <h2 id="proces-tytul" class="section__title reveal">Jak powstaje strona instruktora</h2>
+        <ol class="os">
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">1</span>
+            <div class="etap__tresc">
+              <h3 class="etap__nazwa"><a href="proces.html#etap-1">Rozmowa i wycena</a></h3>
+              <p class="etap__czas">Na start</p>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">2</span>
+            <div class="etap__tresc">
+              <h3 class="etap__nazwa"><a href="proces.html#etap-2">Zaliczka i brief</a></h3>
+              <p class="etap__czas">Dzień 0</p>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">3</span>
+            <div class="etap__tresc">
+              <h3 class="etap__nazwa"><a href="proces.html#etap-3">Podgląd strony</a></h3>
+              <p class="etap__czas">Do 7 dni (Online: do 14)</p>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">4</span>
+            <div class="etap__tresc">
+              <h3 class="etap__nazwa"><a href="proces.html#etap-4">Jedna runda poprawek</a></h3>
+              <p class="etap__czas">7 dni na uwagi</p>
+            </div>
+          </li>
+          <li class="etap reveal">
+            <span class="etap__nr" aria-hidden="true">5</span>
+            <div class="etap__tresc">
+              <h3 class="etap__nazwa"><a href="proces.html#etap-5">Publikacja</a></h3>
+              <p class="etap__czas">Do 21 dni (Online: do 28)</p>
+            </div>
+          </li>
+        </ol>
+        <p class="o-nas__wiecej reveal"><a href="proces.html">Zobacz, co dzieje się na każdym etapie</a></p>
+      </div>
+    </section>
+
+    <!-- ============================ STYLE ============================ -->
+    <section class="section style-pasek" aria-labelledby="style-tytul">
+      <div class="container">
+        <div class="style-pasek__glowa reveal">
+          <h2 id="style-tytul" class="section__title">Style dla instruktorów</h2>
+          <a href="szablony.html" class="style-pasek__link">Wszystkie style</a>
+        </div>
+        <ul class="oferta-style reveal">
+          <li>
+            <a href="szablony.html#dynamiczny">
+              <span class="przegladarka">
+                <span class="przegladarka__pasek" aria-hidden="true"><i></i><i></i><i></i><span class="przegladarka__adres">fitpage.pl/szablony/dynamiczny</span></span>
+                <picture>
+                  <source type="image/webp" srcset="images/szablony/dynamiczny-400.webp 400w, images/szablony/dynamiczny-800.webp 800w" sizes="(min-width: 1080px) 510px, (min-width: 700px) 46vw, 100vw">
+                  <img src="images/szablony/dynamiczny-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="">
+                </picture>
+              </span>
+              <span class="oferta-style__nazwa">Dynamiczny</span>
+            </a>
+          </li>
+          <li>
+            <a href="szablony.html#minimalny">
+              <span class="przegladarka">
+                <span class="przegladarka__pasek" aria-hidden="true"><i></i><i></i><i></i><span class="przegladarka__adres">fitpage.pl/szablony/minimalny</span></span>
+                <picture>
+                  <source type="image/webp" srcset="images/szablony/minimalny-400.webp 400w, images/szablony/minimalny-800.webp 800w" sizes="(min-width: 1080px) 510px, (min-width: 700px) 46vw, 100vw">
+                  <img src="images/szablony/minimalny-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="">
+                </picture>
+              </span>
+              <span class="oferta-style__nazwa">Minimalny</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section faq" aria-labelledby="faq-tytul">
+      <div class="container">
+        <h2 id="faq-tytul" class="section__title reveal">Pytania instruktorów</h2>
+        <div class="faq__list">
+          <details class="faq__item reveal" name="faq-strona-dla-instruktora">
+            <summary>Prowadzę zajęcia w klubie, który ma swój system zapisów. Czy mogę go podpiąć?</summary>
+            <p>Tak. Przycisk zapisu może prowadzić prosto do Twoich zajęć w systemie klubu, a strona pokazuje resztę: ofertę, poziomy i opinie.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-instruktora">
+            <summary>Uczę w kilku miejscach. Jak to pokazać?</summary>
+            <p>Każde miejsce dostaje swoją sekcję z adresem, mapą i godzinami. Klient od razu widzi, gdzie jest najbliżej.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-instruktora">
+            <summary>Nie mam zdjęć z zajęć. Co wtedy?</summary>
+            <p>Na start wystarczy kilka zdjęć telefonem z prawdziwych zajęć. Przed sesją podpowiem, jakie ujęcia zrobić.</p>
+          </details>
+          <details class="faq__item reveal" name="faq-strona-dla-instruktora">
+            <summary>Ile trwa zrobienie strony?</summary>
+            <p>Podgląd w 7 dni od kompletnego briefu, publikacja do 21 dni.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="section cta-closing cta-venn sekcja-ciemna sekcja-ciemna--do-stopki" aria-label="Umów konsultację">
+      <div class="container cta-closing__inner">
+        <h2 class="section__title reveal">Zaczynamy?</h2>
+        <p class="cta-closing__text reveal">Pokażę Ci, jak mogłaby wyglądać Twoja strona.</p>
+        <div class="venn reveal">
+          <svg class="venn__svg" viewBox="0 0 640 480" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs><clipPath id="venn-prawe"><circle cx="400" cy="240" r="230"/></clipPath></defs>
+            <circle class="venn__soczewka" cx="240" cy="240" r="230" fill="currentColor" fill-opacity=".1" stroke="none" clip-path="url(#venn-prawe)"/>
+            <g class="venn__kolo venn__kolo--l">
+              <circle cx="240" cy="240" r="230" stroke-width="2" opacity=".9"/>
+              <g transform="translate(90 236) scale(.6)" stroke-width="5.5">
+                <rect x="-84" y="-66" width="168" height="112" rx="9"/>
+                <path d="M-104 58 H104 L93 76 H-93 Z"/>
+                <path d="M-30 -27 L-50 -8 L-30 11"/>
+                <path d="M30 -27 L50 -8 L30 11"/>
+                <path d="M11 -33 L-11 17"/>
+              </g>
+            </g>
+            <g class="venn__kolo venn__kolo--p">
+              <circle cx="400" cy="240" r="230" stroke-width="2" opacity=".9"/>
+              <g transform="translate(550 240) scale(.6)" stroke-width="5.5">
+                <path d="M-52 0 H52"/>
+                <rect x="-70" y="-50" width="18" height="100" rx="5"/>
+                <rect x="-90" y="-36" width="16" height="72" rx="5"/>
+                <path d="M-104 0 H-92"/>
+                <rect x="52" y="-50" width="18" height="100" rx="5"/>
+                <rect x="74" y="-36" width="16" height="72" rx="5"/>
+                <path d="M92 0 H104"/>
+              </g>
+            </g>
+          </svg>
+          <a href="kontakt.html" class="btn venn__btn">Umów konsultację</a>
+        </div>
+        <div class="cta-closing__akcje reveal">
+          <a href="cennik.html" class="btn btn--secondary">Zobacz cennik</a>
+        </div>
+        <p class="cta-closing__podpis">Odpisuję osobiście. Wolisz napisać od razu? <a href="mailto:kontakt@fitpage.pl">kontakt@fitpage.pl</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container footer__kolumny">
+      <nav class="footer__kolumna" aria-labelledby="stopka-oferta">
+        <h2 id="stopka-oferta" class="footer__tytul">Oferta</h2>
+        <ul class="footer__lista">
+          <li><a href="strona-dla-trenera-personalnego.html">Strona dla trenera personalnego</a></li>
+          <li><a href="strona-dla-dietetyka.html">Strona dla dietetyka</a></li>
+          <li><a href="strona-dla-studia-fitness.html">Strona dla studia fitness</a></li>
+          <li><a href="strona-dla-instruktora.html">Strona dla instruktora</a></li>
+          <li><a href="cennik.html">Cennik</a></li>
+          <li><a href="szablony.html">Przykładowe style</a></li>
+          <li><a href="produkty.html">Szablony Canva</a></li>
+          <li><a href="opinie.html">Opinie klientów</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__kolumna" aria-labelledby="stopka-poradniki">
+        <h2 id="stopka-poradniki" class="footer__tytul">Poradniki</h2>
+        <ul class="footer__lista">
+          <li><a href="artykuly/instagram-czy-strona.html">Instagram czy strona internetowa?</a></li>
+          <li><a href="artykuly/o-mnie-trener-personalny.html">Co napisać w „O mnie”</a></li>
+          <li><a href="artykuly/wizytowka-google-trener-personalny.html">Wizytówka Google dla trenera</a></li>
+          <li><a href="artykuly/pierwszy-ekran-strony-trenera.html">Pierwszy ekran strony trenera</a></li>
+          <li><a href="artykuly.html">Wszystkie artykuły</a></li>
+        </ul>
+      </nav>
+      <div class="footer__kolumna footer__kolumna--kontakt">
+        <h2 class="footer__tytul">Kontakt</h2>
+        <ul class="footer__lista">
+          <li><a href="mailto:kontakt@fitpage.pl">kontakt@fitpage.pl</a></li>
+          <li><a href="tel:+48535721592">535 721 592</a></li>
+          <li class="footer__social"><a href="https://www.instagram.com/fitpage.pl/" rel="me">Instagram</a><a href="https://www.facebook.com/profile.php?id=61595516211350" rel="me">Facebook</a><a href="https://www.tiktok.com/@fitpage.pl" rel="me">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__dol">
+      <p><span class="footer__logo">FitPage</span> &copy; <span id="year"></span></p>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=14"></script>
+</body>
+</html>

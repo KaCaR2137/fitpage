@@ -3,9 +3,11 @@
  *
  * Statyczne strony obsługuje [assets] (patrz wrangler.toml) bez zmian
  * względem dotychczasowego zachowania. Ten skrypt przejmuje wyłącznie
- * trasy /api/* (run_worker_first w wrangler.toml) — jedna na razie:
+ * trasy /api/* (run_worker_first w wrangler.toml):
  *
- *   POST /api/potwierdz-kontakt
+ *   POST /api/potwierdz-kontakt   (brief z kontakt.html, opis niżej)
+ *   POST /api/lista               (zapis na listę z produkty.html, opis przy
+ *                                  handleLista)
  *
  * Wysyła przez Resend DWA niezależne maile po wypełnieniu formularza na
  * kontakt.html: podziękowanie do osoby, która wysłała brief, oraz kopię
@@ -88,6 +90,9 @@ export default {
 
     if (url.pathname === '/api/potwierdz-kontakt') {
       return handlePotwierdzKontakt(request, env);
+    }
+    if (url.pathname === '/api/lista') {
+      return handleLista(request, env);
     }
 
     // run_worker_first ogranicza się do /api/*, więc w praktyce ta gałąź
@@ -193,6 +198,105 @@ async function handlePotwierdzKontakt(request, env) {
   }
 
   return jsonResponse({ ok: clientOk || adminOk, client: clientOk, admin: adminOk }, (clientOk || adminOk) ? 200 : 502);
+}
+
+// ---------------------------------------------------------------------------
+// POST /api/lista: zapis na listę oczekujących na pakiet szablonów Canva
+// (produkty.html, 17.12.2026). Jeden mail do administratora z tematem
+// „Lista: pakiet Canva”, Reply-To na adres zapisanej osoby. Do samej osoby
+// nic nie wychodzi (endpoint nie może służyć do wysyłania maili na cudze
+// adresy). Te same warstwy ochrony co /api/potwierdz-kontakt: Origin,
+// honeypot, limit na IP, walidacja pól.
+//
+// Przyjmuje zwykły formularz (multipart albo urlencoded), bo wysyła go
+// wspólny handler formularzy w script.js (FormData + Accept: application/json),
+// a bez JS przeglądarka robi natywny POST. Z JS odpowiedź to JSON, bez JS
+// przekierowanie 303 na produkty.html#zapisano albo #blad-zapisu.
+//
+// Zgoda (osobny checkbox, wymagany) jest warunkiem zapisu: bez niej 400.
+// Treść zgody i czas zapisu idą w mailu, żeby był ślad, na co i kiedy
+// ktoś się zgodził.
+const LISTA_ZGODA_TRESC = 'Wyrażam zgodę na otrzymanie na podany adres e-maila o premierze pakietu szablonów Canva i zniżce dla osób z listy.';
+const LISTA_ZAJECIA = ['Trener personalny', 'Instruktor', 'Dietetyk', 'Studio lub siłownia', 'Inne'];
+const LISTA_STYLE = ['Atlas', 'Puls', 'Lumi', 'Nurt', 'Rytm', 'Jeszcze nie wiem'];
+
+async function handleLista(request, env) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const reply = (ok, status, error) => {
+    if (wantsJson) { return jsonResponse(ok ? { ok: true } : { error }, status); }
+    return Response.redirect(ALLOWED_ORIGIN + '/produkty.html' + (ok ? '#zapisano' : '#blad-zapisu'), 303);
+  };
+
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'method_not_allowed' }, 405);
+  }
+  if (request.headers.get('Origin') !== ALLOWED_ORIGIN) {
+    return jsonResponse({ error: 'forbidden_origin' }, 403);
+  }
+  if (env.RATE_LIMITER) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const { success } = await env.RATE_LIMITER.limit({ key: ip });
+    if (!success) { return reply(false, 429, 'rate_limited'); }
+  }
+
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return reply(false, 400, 'invalid_body');
+  }
+  const get = (key, max) => {
+    const v = form.get(key);
+    return typeof v === 'string' ? v.trim().slice(0, max) : '';
+  };
+
+  // Honeypot wypełniony = bot. Udajemy sukces, żeby go nie uczyć.
+  if (get('_gotcha', 200) !== '') { return reply(true, 200); }
+
+  const imie = sanitizeHeaderValue(get('imie', 60));
+  const email = get('email', 254);
+  const zajecie = LISTA_ZAJECIA.includes(get('zajecie', 40)) ? get('zajecie', 40) : '';
+  const styl = LISTA_STYLE.includes(get('styl', 40)) ? get('styl', 40) : '';
+  const zgoda = get('zgoda_lista', 10) !== '';
+
+  if (!imie || !email || !isValidEmail(email) || !zgoda) {
+    return reply(false, 400, 'invalid_fields');
+  }
+  if (!env.RESEND_API_KEY) {
+    console.error('RESEND_API_KEY nie jest ustawiony (wrangler secret put RESEND_API_KEY --name fitpage)');
+    return reply(false, 500, 'server_misconfigured');
+  }
+
+  const kiedy = new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' });
+  const rows = [
+    ['Imię', imie],
+    ['E-mail', email],
+    ['Czym się zajmuje', zajecie || 'nie wybrano'],
+    ['Styl', styl || 'nie wybrano'],
+    ['Zgoda', 'Tak: „' + LISTA_ZGODA_TRESC + '”'],
+    ['Zapis', kiedy + ' (czas polski), formularz na fitpage.pl/produkty.html']
+  ];
+  const text = 'Nowy zapis na listę: pakiet szablonów Canva\n\n'
+    + rows.map(([k, v]) => k + ': ' + v).join('\n')
+    + '\n\nReply-To jest ustawiony na adres z formularza.';
+  const html = '<!doctype html><html lang="pl"><body style="margin:0;padding:24px;background-color:#F7F3EA;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#202821;">'
+    + '<p style="margin:0 0 16px;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;font-weight:700;color:#1F3D2B;">Nowy zapis na listę: pakiet Canva</p>'
+    + '<table role="presentation" style="border-collapse:collapse;max-width:600px;">'
+    + rows.map(([k, v]) => '<tr><td style="padding:8px 16px 8px 0;border-top:1px solid rgba(31,61,43,0.12);font-size:13px;font-weight:700;color:#52594F;vertical-align:top;">' + escapeHtml(k) + '</td><td style="padding:8px 0;border-top:1px solid rgba(31,61,43,0.12);font-size:15px;">' + escapeHtml(v) + '</td></tr>').join('')
+    + '</table></body></html>';
+
+  const result = await sendResendEmail(env, {
+    to: [ADMIN_EMAIL],
+    replyTo: email,
+    subject: 'Lista: pakiet Canva',
+    text,
+    html
+  });
+  if (!result.ok) {
+    console.error('Zapis na listę (Resend) nie powiódł się:', result.detail);
+    return reply(false, 502, 'send_failed');
+  }
+  return reply(true, 200);
 }
 
 // Jedno wywołanie Resend API, dzielone przez oba maile (client/admin) —

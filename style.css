@@ -1412,6 +1412,7 @@ p.hero__title {
 
 .artykul__cta { margin-top: 32px; }
 .artykul__cta p { margin-bottom: 12px; color: var(--muted); }
+.artykul__cta p a { color: var(--accent-strong); font-weight: 600; }
 .artykul__back { margin-top: 18px; font-size: var(--fs-sm); }
 /* cel dotyku 44px na każdej szerokości (było 24px); margin-top 28 → 18
    oddaje 10px, o które tekst zszedł przez wyśrodkowanie w 44px */
@@ -3854,3 +3855,143 @@ html:has(.podglad[open]) { overflow: hidden; }
 @media (max-width: 380px) {
   .hero__makieta { max-width: 280px; }
 }
+
+/* ============================== STRONA DLA INSTRUKTORA ============================== */
+/* Makieta (17.12.2026): fikcyjna marka „Smash Padel, Ania Lis” w palecie
+   granat, koral i złamana biel, celowo bez zieleni FitPage. Za telefonem
+   schematyczny kort do padla zamiast koła/talerza z innych podstron.
+   Koral tylko jako tło z granatowym tekstem (5.05:1): jasny tekst na
+   koralu ma 2.6:1, więc nigdzie go nie ma. */
+.scena--instruktor {
+  --granat: #1B2A4A;
+  --koral: #FF6B4A;
+  --biel-lamana: #F7F4EE;
+  --granat-szary: #5A6680;        /* tekst pomocniczy: 5.25:1 na --biel-lamana */
+}
+.scena__kort {
+  position: absolute;
+  top: 16%;
+  left: 2%;
+  width: 38%;
+  aspect-ratio: 1 / 2;           /* kort do padla 10 × 20 m */
+  border-radius: var(--r-card);
+  background:
+    linear-gradient(rgba(247, 244, 238, 0.75) 0 0) center / 100% 2px no-repeat,              /* siatka */
+    linear-gradient(rgba(247, 244, 238, 0.45) 0 0) 50% 50% / 2px 63% no-repeat,              /* linia środkowa pól serwisowych */
+    linear-gradient(rgba(247, 244, 238, 0.45) 0 0) 50% 18.5% / 100% 2px no-repeat,           /* linie serwisowe */
+    linear-gradient(rgba(247, 244, 238, 0.45) 0 0) 50% 81.5% / 100% 2px no-repeat,
+    var(--granat);
+  box-shadow: inset 0 0 0 2px rgba(247, 244, 238, 0.75), 0 24px 40px rgba(27, 42, 74, 0.18);
+  rotate: -8deg;
+}
+.scena__kort::after {              /* piłka */
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 26%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--koral);
+}
+.scena--instruktor .telefon { left: 34%; width: 52%; }
+.scena--instruktor .telefon__ekran { background: var(--biel-lamana); color: var(--granat); }
+.scena--instruktor .telefon__adres { background: rgba(27, 42, 74, 0.07); color: var(--granat-szary); }
+.scena--instruktor .telefon__pasek { color: var(--granat); }
+.scena--instruktor .telefon__haslo { font-size: 10.5cqi; }
+.scena--instruktor .telefon__btn { background: var(--koral); color: var(--granat); font-size: 4.4cqi; }
+.scena--instruktor .telefon__linie i { background: rgba(27, 42, 74, 0.12); }
+.scena--instruktor .telefon__zajecia { color: var(--granat); }
+.scena--instruktor .telefon__zajecia b { color: var(--granat); }
+.scena--instruktor .telefon__zajecia small { background: var(--koral); color: var(--granat); }
+.scena--instruktor .telefon__zajecia--pelne { color: var(--granat-szary); }
+.scena--instruktor .telefon__zajecia--pelne b { color: var(--granat-szary); }
+.scena--instruktor .telefon__zajecia--pelne small { background: transparent; box-shadow: inset 0 0 0 0.3cqi var(--granat-szary); color: var(--granat-szary); }
+.scena--instruktor .karta-ui { background: #FFFFFF; border-color: rgba(27, 42, 74, 0.16); color: var(--granat); box-shadow: 0 14px 30px rgba(27, 42, 74, 0.16); }
+.scena--instruktor .karta-ui--3 { background: var(--granat); border-color: var(--granat); color: var(--biel-lamana); }
+.scena--instruktor .karta-ui--1 { top: 6%; left: -4%; rotate: -3deg; }
+.scena--instruktor .karta-ui--2 { top: 64%; right: -8%; rotate: 3deg; }
+.scena--instruktor .karta-ui--3 { bottom: 5%; left: 2%; rotate: -2deg; }
+.scena__podpis {
+  margin: 14px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-align: center;
+}
+.hero--oferta .hero__akcje { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) {
+  .scena--instruktor .telefon { left: 22px; width: 188px; }
+  .scena--instruktor .karta-ui--3 { display: none; }
+  .scena--instruktor .karta-ui--1 { top: auto; bottom: 8%; left: calc(50% - 172px); rotate: -3deg; }
+  .scena__kort { top: 10%; left: calc(50% - 150px); width: 130px; }
+}
+
+/* Dla kogo: dyscypliny jako spokojne pigułki z obrysem, bez akcentu */
+.oferta-dla-kogo__lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.oferta-dla-kogo__lista li {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.oferta-dla-kogo__dopisek { margin: 20px 0 0; max-width: var(--measure); color: var(--muted); }
+
+/* Lista „co ma strona”: dłuższe zdania, więc zwykła waga i kropka przy
+   pierwszej linii zamiast na środku wiersza */
+.przygotuj__lista--opis li { align-items: baseline; font-weight: 400; }
+.przygotuj__lista--opis li::before { transform: translateY(-2px); }
+
+/* ============================== PRODUKTY (szablony Canva) ============================== */
+/* produkty.html (17.12.2026): strona zapisów na listę przed premierą,
+   noindex. Grafiki pakietu mają własną paletę (czerń + limonka), więc
+   siedzą w neutralnej ramie bez zieleni FitPage dookoła. */
+.produkt-hero .hero__akcje { display: flex; justify-content: center; margin-top: 28px; }
+.produkt-podglad { max-width: var(--maxw); margin: 48px auto 0; }
+.produkt-podglad img { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+
+.produkt-zawartosc__grid { display: grid; gap: 24px; }
+.produkt-zawartosc__styl { margin: 0; max-width: 40ch; color: var(--muted); }
+@media (min-width: 900px) {
+  .produkt-zawartosc__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+}
+
+/* Telefon: grafiki osobno, w przewijanym pasku; od 900px wystarcza zbiorczy podgląd */
+.produkt-galeria {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0 20px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+}
+.produkt-galeria li { flex: 0 0 auto; scroll-snap-align: start; }
+.produkt-galeria img { display: block; height: 320px; width: auto; border-radius: var(--r-card); }
+.produkt-galeria__okladki { margin: 16px 20px 0; }
+.produkt-galeria__okladki img { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+@media (min-width: 900px) {
+  .produkt-galeria,
+  .produkt-galeria__okladki { display: none; }
+}
+
+.produkt-cena__lista { margin: 8px 0 0; color: var(--muted); }
+.produkt-cena__lista strong { color: var(--text); }
+
+.produkt-lista__lead { max-width: var(--measure); margin: 0 0 28px; color: var(--muted); }
+.produkt-lista__rodo { margin: 20px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.produkt-lista__rodo a { color: var(--accent-strong); font-weight: 600; }
+/* Wynik zapisu bez JS: Worker przekierowuje na #zapisano albo #blad-zapisu */
+.produkt-lista__wynik { display: none; max-width: 560px; margin: 0 0 24px; padding: 14px 16px; border-radius: var(--r-card); font-weight: 600; }
+.produkt-lista__wynik:target { display: block; }
+.produkt-lista__wynik--ok { background: rgba(44, 107, 71, 0.12); color: var(--accent); }
+.produkt-lista__wynik--blad { background: rgba(161, 51, 51, 0.1); color: var(--error); }
+.produkt-powiazane { margin: 32px 0 0; color: var(--muted); }
+.produkt-powiazane a { color: var(--accent-strong); font-weight: 600; }

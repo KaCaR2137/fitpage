@@ -1141,3 +1141,38 @@ hero JPEG + WebP, scrim 0.65 daje min. 5.55:1 (najjaśniejszy piksel). OG
 Strona + Padel i tenis (nowy tag), 3 min czytania. Lista kontrolna,
 „Zobacz też”: czy ChatGPT, wizytówka Google, pierwszy ekran. Lead z front
 matter użyty w llms.txt. Bez zmian w CSS (`style.css?v=42`).
+
+
+**`strona-dla-instruktora.html` (17.12.2026).** Ze szkicu
+`strona-dla-instruktora-DRAFT.md`, układ i klasy jak `strona-dla-studia-fitness`.
+Makieta `.scena--instruktor`: fikcyjna marka „Smash Padel, Ania Lis”, granat
+`#1B2A4A`, koral `#FF6B4A`, złamana biel `#F7F4EE`; za telefonem
+schematyczny kort `.scena__kort`; koral tylko jako tło z granatowym tekstem
+(5.05:1). Pod sceną `figcaption.scena__podpis` „Przykładowy projekt FitPage,
+marka fikcyjna” (szkic go wymagał; inne podstrony ofertowe podpisu nie mają).
+Sekcje: hero (dwa przyciski, „Umów konsultację” → `kontakt.html?pakiet=Pelny`),
+„Dlaczego profil w klubie i Instagram nie wystarczą” (3 × `.potrzeba`),
+„Co ma strona instruktora” (`.przygotuj__lista--opis`), „Dla kogo”
+(`.oferta-dla-kogo`, dyscypliny jako pigułki), pakiet Pełny, proces, style
+(Dynamiczny, Minimalny), 4 FAQ, CTA. JSON-LD: Service + BreadcrumbList +
+FAQPage. Linki: „Dla kogo” na głównej (4. pozycja; pozycja trenera
+przemianowana na „Strona dla trenera personalnego”), stopka Oferta na
+wszystkich stronach, CTA artykułu `strona-dla-instruktora-padla`, sitemap,
+llms.txt, `_redirects`. Wyjątek detektora `cramped-padding` jak przy studiu.
+
+**`produkty.html` (17.12.2026), szablony Canva, lista oczekujących.** Ze
+szkicu `produkty-strona-DRAFT.md`. `noindex`, poza sitemap i llms.txt, bez
+linku w nav; w stopce (Oferta) jako „Szablony Canva”. Grafiki w
+`images/produkty/` (JPG od klienta + WebP; podgląd także w wersji 1200 px).
+Od 900px zbiorczy podgląd, na telefonie dodatkowo te same grafiki osobno w
+przewijanym pasku `.produkt-galeria` (ukrytym od 900px). Formularz
+`data-form="lista"` idzie przez wspólny handler w `script.js` na
+**`POST /api/lista`** w `src/worker.js`: Origin, honeypot `_gotcha`, limit na
+IP, walidacja, wymagana osobna zgoda `zgoda_lista`; jeden mail przez Resend
+na kontakt@fitpage.pl, temat „Lista: pakiet Canva”, Reply-To = adres z
+formularza, w treści tekst zgody i czas zapisu. Do zapisującego nic nie
+wychodzi. Bez JS: 303 na `produkty.html#zapisano` / `#blad-zapisu`
+(komunikaty przez `:target`). Cel, podstawa i okres przechowywania opisane
+w `polityka-prywatnosci.html` (pkt 2 „Lista oczekujących na pakiet szablonów
+Canva”, Resend i Cloudflare dopisani w pkt 3). `_redirects`: `/produkty`.
+`style.css?v=43`, `script.js?v=14`.

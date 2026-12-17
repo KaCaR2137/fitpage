@@ -907,6 +907,24 @@
         ],
         "createdAt": "2026-12-15T14:39:17.707Z",
         "reason": "fałszywy alarm, zmierzone 15.12.2026 przy 390px: .faq__list to hairline listy, pytania mają 20px paddingu (jak strona trenera i dietetyka); .ui__wiersz to wiersze makiety grafiku Studio Śliwka (aria-hidden) z 8px góra/dół i przerywanym separatorem; sekcje .oferta-proces i .cta-venn trzymają tekst 21 i 29px od krawędzi przez .container"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "strona-dla-instruktora.html"
+        ],
+        "createdAt": "2026-12-17T16:13:32.811Z",
+        "reason": "fałszywy alarm, ten sam układ co strona-dla-studia-fitness (zrzut 390px 17.12.2026): .faq__list to hairline listy z 20px paddingu pytań; .ui__wiersz to wiersze makiety grafiku klubu (aria-hidden) z 8px góra/dół i przerywanym separatorem; .oferta-proces i .cta-venn trzymają tekst w .container"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "produkty.html"
+        ],
+        "createdAt": "2026-12-17T16:13:32.833Z",
+        "reason": "fałszywy alarm: .faq__list to hairline listy, pytania mają 20px paddingu (jak na pozostałych stronach z FAQ)"
       }
     ]
   }
